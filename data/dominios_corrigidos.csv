@@ -47,6 +47,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 1301001,Carauari,AM,,www.carauari.am.gov.br,sem site no Wikidata
 1301100,Careiro,AM,,www.careiro.am.gov.br,sem site no Wikidata
 1301159,Careiro da Várzea,AM,www.aam.org.br,www.careirodavarzea.am.gov.br,"portal genérico, não é da prefeitura"
+1301209,Coari,AM,www.coari.am.gov.br,coari.am.gov.br,domínio do Wikidata não existe no DNS
 1301308,Codajás,AM,www.ale.am.gov.br,www.codajas.am.gov.br,domínio do Wikidata não existe no DNS
 1301506,Envira,AM,,www.envira.am.gov.br,sem site no Wikidata
 1301704,Humaitá,AM,www.humaita-am.com,www.humaita.am.gov.br,fora do .gov.br
@@ -1130,7 +1131,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2905156,Caetanos,BA,www.caetanos.ba.io.org.br,www.caetanos.ba.gov.br,fora do .gov.br
 2905305,Cafarnaum,BA,,www.cafarnaum.ba.gov.br,sem site no Wikidata
 2905404,Cairu,BA,cairu.ba.io.org.br,www.cairu.ba.gov.br,fora do .gov.br
-2906006,Campo Formoso,BA,www.portalcampoformoso.com.br,campoformoso.ba.gov.br,fora do .gov.br
+2906006,Campo Formoso,BA,www.portalcampoformoso.com.br,www.campoformoso.ba.gov.br,fora do .gov.br
 2906105,Canápolis,BA,,www.canapolis.ba.gov.br,sem site no Wikidata
 2906204,Canarana,BA,,www.canarana.ba.gov.br,sem site no Wikidata
 2906501,Candeias,BA,www.candeias.ba.io.org.br,www.candeias.ba.gov.br,fora do .gov.br
@@ -1145,6 +1146,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2907707,Chorrochó,BA,,www.chorrocho.ba.gov.br,sem site no Wikidata
 2908200,Conceição da Feira,BA,,www.conceicaodafeira.ba.gov.br,sem site no Wikidata
 2908309,Conceição do Almeida,BA,,www.conceicaodoalmeida.ba.gov.br,sem site no Wikidata
+2908408,Conceição do Coité,BA,www.conceicaodocoite.ba.gov.br,conceicaodocoite.ba.gov.br,domínio do Wikidata não existe no DNS
 2908507,Conceição do Jacuípe,BA,,www.conceicaodojacuipe.ba.gov.br,sem site no Wikidata
 2908606,Conde,BA,,www.conde.ba.gov.br,sem site no Wikidata
 2908705,Condeúba,BA,,www.condeuba.ba.gov.br,sem site no Wikidata
@@ -1169,6 +1171,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2911253,Gavião,BA,,www.gaviao.ba.gov.br,sem site no Wikidata
 2911402,Glória,BA,,www.gloria.ba.gov.br,sem site no Wikidata
 2911501,Gongogi,BA,,www.gongogi.ba.gov.br,sem site no Wikidata
+2911808,Guaratinga,BA,www.guaratinga.ba.gov.br,guaratinga.ba.gov.br,domínio do Wikidata não existe no DNS
 2911907,Iaçu,BA,,www.iacu.ba.gov.br,sem site no Wikidata
 2912004,Ibiassucê,BA,,www.ibiassuce.ba.gov.br,sem site no Wikidata
 2912400,Ibipeba,BA,,www.ibipeba.ba.gov.br,sem site no Wikidata

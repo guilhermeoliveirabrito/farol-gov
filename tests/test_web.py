@@ -311,11 +311,15 @@ def test_privacidade():
     limpo = b'<html><footer><a href="/lgpd">LGPD</a> Encarregado: Fulano</footer></html>'
     r = avaliar_privacidade(resp(HTTPS, corpo=limpo))
     assert r.status == PASS
-    assert r.detalhe == "sem rastreadores; com link de privacidade; encarregado indicado"
-    sujo = b"<html><script async src='https://www.googletagmanager.com/gtag/js?id=G-1'></script><a href='/x'>Inicio</a></html>"
+    assert r.detalhe == "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido"
+    sujo = (
+        b"<html><script async src='https://www.googletagmanager.com/gtag/js?id=G-1'></script><a href='/x'>Inicio</a>"
+        b"<iframe src='https://www.youtube.com/embed/x'></iframe><iframe src='https://www.facebook.com/plugins/page.php'></iframe></html>"
+    )
     r = avaliar_privacidade(resp(HTTPS, corpo=sujo))
     assert r.status == FAIL
     assert r.detalhe.startswith("rastreadores: Google Tag Manager; sem link de privacidade")
+    assert r.detalhe.endswith("2 site(s) de fora embutido(s)")
 
 
 def test_versao_jquery():

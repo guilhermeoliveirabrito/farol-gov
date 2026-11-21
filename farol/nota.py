@@ -89,11 +89,11 @@ def conceito(nota):
 DETALHES = (
     ("tls13", "TLS 1.3", 1.0),
     ("csp", "Content-Security-Policy na página", 1.0),
-    ("dmarc_reject", "DMARC com p=reject: o e-mail falso é recusado, não vai para o spam", 1.0),
+    ("dmarc_reject", "DMARC bloqueando e-mail falso: reject vale 1, quarantine 0,4, proporcional ao pct", 1.0),
     ("versao_oculta", "Não mostra a versão do servidor nem do sistema do site", 1.0),
     ("mta_sts", "MTA-STS: exige criptografia no e-mail enviado para a prefeitura", 1.0),
     ("scripts_de_fora", "Poucos scripts de outros sites: cada site de fora tira 0,15", 0.75),
-    ("sem_rastreadores", "Nenhum rastreador de terceiros (Google Analytics, pixel do Facebook...) na página inicial", 0.5),
+    ("sem_rastreadores", "Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 0,15", 0.5),
     ("politica_privacidade", "Link para a política de privacidade / LGPD na página inicial", 0.5),
     ("hsts_subdominios", "HSTS cobrindo os subdomínios", 0.5),
     ("hsts_preload", "HSTS pronto para a lista de preload dos navegadores", 0.5),
@@ -104,7 +104,9 @@ DETALHES = (
     ("caa_proprio", "CAA no próprio domínio, sem depender do registro do estado", 0.5),
     ("tls_rpt", "TLS-RPT: recebe relatório quando o e-mail chega sem criptografia", 0.5),
     ("encarregado", "Encarregado de dados (LGPD) indicado na página inicial", 0.25),
-    ("jquery_atual", "Sem jQuery antigo (anterior ao 3.5, com XSS conhecido)", 0.25),
+    ("jquery_atual", "jQuery atual: cheio a partir do 3.5 (antes tem XSS conhecido), 0,15 no 3.0 a 3.4, 0,05 no 2.x", 0.25),
+    ("sem_midia_http", "Nenhuma imagem ou vídeo por http://: cada arquivo tira 0,025", 0.25),
+    ("iframes_de_fora", "Poucos sites de fora embutidos (vídeo, rede social, mapa): cada um tira 0,05", 0.25),
     ("hsts_idade", "HSTS longo: proporcional ao max-age, cheio a partir de 2 anos", 0.25),
     ("sri", "Scripts de fora com SRI: o navegador recusa se alguém trocar o arquivo", 0.25),
     ("csp_estrita", "CSP sem unsafe-inline nem unsafe-eval", 0.25),
@@ -112,7 +114,7 @@ DETALHES = (
     ("ipv6", "Site com IPv6", 0.25),
     ("dns_dois_provedores", "Servidores DNS em pelo menos dois provedores", 0.25),
     ("coop", "Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites", 0.25),
-    ("cookies_samesite", "Cookies com SameSite (ou nenhum cookie na página inicial)", 0.25),
+    ("cookies_samesite", "Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem", 0.25),
     ("security_txt_expires", "security.txt com validade (Expires)", 0.25),
     ("nome_oculto", "Não mostra nem o nome do software do servidor", 0.25),
     ("redirect_permanente", "Redirecionamento para HTTPS permanente (301/308): o navegador nem tenta mais o HTTP", 0.1),
@@ -165,6 +167,9 @@ def detalhes_obtidos(checks):
                 ganha(chave)
     misto = cumpre("conteudo_misto", "pass", "warn")
     if misto is not None:
+        m = re.match(r"(\d+) imagem", misto)
+        # cada imagem/video por http tira 0,025; 10 ou mais zera
+        ganha("sem_midia_http", 1 - (int(m.group(1)) / 10 if m else 0))
         if "nenhum script de fora" in misto:
             ganha("scripts_de_fora")
         m = re.search(r"scripts de (\d+) site", misto)
@@ -180,6 +185,10 @@ def detalhes_obtidos(checks):
             versao_jq = tuple(int(x) for x in jq.group(1).split(".") if x)
             if versao_jq >= (3, 5):
                 ganha("jquery_atual")
+            elif versao_jq >= (3,):
+                ganha("jquery_atual", 0.6)
+            elif versao_jq >= (2,):
+                ganha("jquery_atual", 0.2)
     https = cumpre("https", "pass", "warn")
     if https is not None:
         m = re.search(r"certificado de (\d+) dias", https)
@@ -197,8 +206,13 @@ def detalhes_obtidos(checks):
     if m and int(m.group(1)) >= 2:
         ganha("dns_dois_provedores")
     if dmarc is not None:
-        if dmarc.startswith("p=reject") and "pct=" not in dmarc:
-            ganha("dmarc_reject")
+        # reject recusa o e-mail falso; quarantine manda pro spam (vale menos); pct aplica so numa parte
+        m = re.search(r"pct=(\d+)", dmarc)
+        pct = int(m.group(1)) / 100 if m else 1
+        if dmarc.startswith("p=reject"):
+            ganha("dmarc_reject", pct)
+        elif dmarc.startswith("p=quarantine"):
+            ganha("dmarc_reject", 0.4 * pct)
         if "com relatorios" in dmarc:
             ganha("dmarc_relatorios")
         if "alinhamento estrito" in dmarc:
@@ -212,8 +226,11 @@ def detalhes_obtidos(checks):
             ganha("caa_iodef")
         if "sem curinga" in caa:
             ganha("caa_sem_curinga")
-    if cookies is not None and "sem SameSite" not in cookies:
-        ganha("cookies_samesite")
+    if cookies is not None:
+        m = re.match(r"(\d+) cookie", cookies)
+        sem = re.search(r"(\d+) sem SameSite", cookies)
+        total = int(m.group(1)) if m else 0
+        ganha("cookies_samesite", 1 - (int(sem.group(1)) / total if sem and total else 0))
     if sec is not None and "e Expires" in sec:
         ganha("security_txt_expires")
     if versao is not None:
@@ -231,6 +248,14 @@ def detalhes_obtidos(checks):
         d = str(priv.get("detalhe", ""))
         if "sem rastreadores" in d:
             ganha("sem_rastreadores")
+        m = re.search(r"rastreadores: ([^;]+)", d)
+        if m:
+            ganha("sem_rastreadores", 1 - 0.3 * len(m.group(1).split(", ")))
+        if "nada de fora embutido" in d:
+            ganha("iframes_de_fora")
+        m = re.search(r"(\d+) site\(s\) de fora embutido", d)
+        if m:
+            ganha("iframes_de_fora", 1 - 0.2 * int(m.group(1)))
         if "com link de privacidade" in d:
             ganha("politica_privacidade")
         if "encarregado indicado" in d:

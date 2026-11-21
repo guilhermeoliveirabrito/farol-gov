@@ -434,7 +434,7 @@ def test_detalhes():
         "security_txt": {"status": "pass", "detalhe": "arquivo com Contact e Expires"},
         "versao_exposta": {"status": "pass", "detalhe": "nao mostra o software"},
         "email_tls": {"status": "pass", "detalhe": "MTA-STS e TLS-RPT"},
-        "privacidade": {"status": "pass", "detalhe": "sem rastreadores; com link de privacidade; encarregado indicado"},
+        "privacidade": {"status": "pass", "detalhe": "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido"},
     }
     # tudo menos SRI, que so existe quando ha script de fora
     esperado = [c for c, _, _ in DETALHES if c != "sri"]
@@ -445,19 +445,33 @@ def test_detalhes():
         "conteudo_misto": {"status": "pass", "detalhe": "nenhum recurso carregado sem criptografia; scripts de 2 site(s) de fora, todos com SRI; jQuery 1.12.4"},
         "hsts": {"status": "pass", "detalhe": "max-age=31536000"},
     }
-    assert detalhes_obtidos(com_scripts) == {"scripts_de_fora": 0.45, "sri": 0.25, "hsts_idade": 0.12}
+    assert detalhes_obtidos(com_scripts) == {"scripts_de_fora": 0.45, "sri": 0.25, "sem_midia_http": 0.25, "hsts_idade": 0.12}
+    # jquery 3.4 e quase la; 1.x nao ganha nada
+    assert detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.4.1"}})["jquery_atual"] == 0.15
+    assert "jquery_atual" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 1.12.4"}})
+    # 4 imagens por http tiram 0,1
+    assert detalhes_obtidos({"conteudo_misto": {"status": "warn", "detalhe": "4 imagem(ns) ou midia(s) por http://; nenhum script de fora"}})["sem_midia_http"] == 0.15
+    # DMARC: quarantine vale 0,4; pct corta proporcional
+    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=quarantine"}})["dmarc_reject"] == 0.4
+    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=reject; pct=50"}})["dmarc_reject"] == 0.5
+    # metade dos cookies sem SameSite, metade dos pontos
+    assert detalhes_obtidos({"cookies": {"status": "pass", "detalhe": "4 cookie(s) com Secure e HttpOnly; 2 sem SameSite"}})["cookies_samesite"] == 0.12
+    # cada rastreador tira 0,15; cada site embutido tira 0,05
+    rastro = {"privacidade": {"status": "fail", "detalhe": "rastreadores: Google Analytics, Facebook; sem link de privacidade; sem encarregado na pagina; 3 site(s) de fora embutido(s)"}}
+    assert detalhes_obtidos(rastro) == {"sem_rastreadores": 0.2, "iframes_de_fora": 0.1}
     assert "scripts_de_fora" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; scripts de 6 site(s) de fora"}})
     assert "jquery_atual" in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.7.1"}})
     assert "jquery_atual" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery sem versao"}})
     # item que nao cumpre nao da detalhe, e dmarc com pct nao conta como reject
     checks["tls"]["status"] = "fail"
-    checks["dmarc"]["detalhe"] = "p=reject; pct=50"
+    checks["dmarc"]["detalhe"] = "p=none"
+    checks["dmarc"]["status"] = "warn"
     checks["redirect"]["detalhe"] = "redireciona para https://x/ (temporario, 302)"
     feitos = detalhes_feitos(checks)
     assert "tls13" not in feitos and "dmarc_reject" not in feitos and "redirect_permanente" not in feitos
     # so TLS-RPT (parcial) ainda vale o detalhe dele
     assert detalhes_feitos({"email_tls": {"status": "warn", "detalhe": "so TLS-RPT"}}) == ["tls_rpt"]
-    priv = {"privacidade": {"status": "fail", "detalhe": "rastreadores: Google Analytics; sem link de privacidade; encarregado indicado"}}
+    priv = {"privacidade": {"status": "fail", "detalhe": "rastreadores: A, B, C, D; sem link de privacidade; encarregado indicado"}}
     assert detalhes_feitos(priv) == ["encarregado"]
 
 

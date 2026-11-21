@@ -98,7 +98,8 @@ def test_detalhes_somam_por_cima_e_desempatam():
     c2["tls"]["detalhe"], c2["dmarc"]["detalhe"] = "TLSv1.2", "p=quarantine"
     aval = historico.avaliar_snapshot(historico.compactar(dados))
     assert aval["1"][0] == aval["2"][0] == 100.0  # a nota base nao cai por causa dos detalhes
-    assert aval["1"][4] == aval["2"][4] + 2.0
+    # TLS 1.3 vale 1; reject 1 contra 0,4 do quarantine
+    assert aval["1"][4] == round(aval["2"][4] + 1.6, 2)
     assert (aval["1"][2], aval["2"][2]) == (1, 2)
 
 

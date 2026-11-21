@@ -408,6 +408,22 @@ RASTREADORES = {
 }
 LINK = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
 PRIVACIDADE = re.compile(r"privacidade|lgpd|prote[cç][aã]o\s+de\s+dados|protecao-de-dados|protecao_de_dados", re.I)
+IFRAME = re.compile(r"<iframe\b[^>]*?\ssrc\s*=\s*[\"']?(?:https?:)?//([^/\"'>\s:]+)", re.I)
+
+
+def iframes_de_fora(html, url):
+    """Sites de fora embutidos na pagina (video, rede social, mapa...). Cada um
+    ja recebe a visita do cidadao, com cookie dele, antes de ele clicar em nada."""
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    fora = set()
+    for h in IFRAME.findall(html):
+        h = h.lower()
+        if h == host or h.endswith("." + host) or host.endswith("." + h.removeprefix("www.")):
+            continue
+        fora.add(h)
+    return fora
+
+
 ENCARREGADO = re.compile(r"encarregad[oa]|\bDPO\b|data protection officer", re.I)
 
 
@@ -422,10 +438,12 @@ def avaliar_privacidade(resp):
     rastreadores = sorted({nome for chave, nome in RASTREADORES.items() if chave in baixo})
     politica = any(PRIVACIDADE.search(attrs + " " + texto) for attrs, texto in LINK.findall(html))
     encarregado = bool(ENCARREGADO.search(html))
+    iframes = len(iframes_de_fora(html, resp.url))
     partes = [
         "rastreadores: " + ", ".join(rastreadores) if rastreadores else "sem rastreadores",
         "com link de privacidade" if politica else "sem link de privacidade",
         "encarregado indicado" if encarregado else "sem encarregado na pagina",
+        f"{iframes} site(s) de fora embutido(s)" if iframes else "nada de fora embutido",
     ]
     falhas = bool(rastreadores) + (not politica)
     status = PASS if not falhas else WARN if falhas == 1 else FAIL

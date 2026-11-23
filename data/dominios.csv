@@ -674,33 +674,34 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2806701,São Cristóvão,SE,www.saocristovao.se.gov.br,-11.015,-37.2058,95612,
 2807105,Simão Dias,SE,www.simaodias.se.gov.br,-10.7378,-37.8108,42578,
 2807600,Umbaúba,SE,www.umbauba.se.gov.br,-11.3828,-37.6578,23917,
-2900108,Abaíra,BA,abaira.ba.gov.br,-13.25,-41.6639,7301,
-2900207,Abaré,BA,abare.ba.gov.br,-8.7208,-39.115,17639,
-2900306,Acajutiba,BA,acajutiba.ba.gov.br,-11.6619,-38.0169,13795,
-2900355,Adustina,BA,www.adustina.ba.gov.br,-10.5328,-38.1,17349,
+2900108,Abaíra,BA,abaira.ba.gov.br,-13.25,-41.6639,7407,
+2900207,Abaré,BA,abare.ba.gov.br,-8.7208,-39.115,18269,
+2900306,Acajutiba,BA,acajutiba.ba.gov.br,-11.6619,-38.0169,14200,
+2900355,Adustina,BA,www.adustina.ba.gov.br,-10.5328,-38.1,14510,
 2900405,Água Fria,BA,www.aguafria.ba.gov.br,-11.8669,-38.7669,14497,
-2900603,Aiquara,BA,www.aiquara.ba.gov.br,-14.1289,-39.8878,7290,
+2900603,Aiquara,BA,www.aiquara.ba.gov.br,-14.1289,-39.8878,4583,
 2900702,Alagoinhas,BA,www.alagoinhas.ba.gov.br,-12.1356,-38.4189,161196,
-2900801,Alcobaça,BA,www.alcobaca.ba.gov.br,-17.5189,-39.1958,24530,inferido
-2900900,Almadina,BA,almadina.ba.gov.br,-14.705,-39.6369,5218,
-2901106,Amélia Rodrigues,BA,www.ameliarodrigues.ba.gov.br,-12.4089,-38.7589,24138,
+2900801,Alcobaça,BA,www.alcobaca.ba.gov.br,-17.5189,-39.1958,25601,inferido
+2900900,Almadina,BA,almadina.ba.gov.br,-14.705,-39.6369,5296,
+2901007,Amargosa,BA,www.amargosa.ba.gov.br,-13.03,-39.605,38585,
+2901106,Amélia Rodrigues,BA,www.ameliarodrigues.ba.gov.br,-12.4089,-38.7589,24830,
 2901155,América Dourada,BA,www.americadourada.ba.gov.br,-11.455,-41.4358,15137,
 2901205,Anagé,BA,www.anage.ba.gov.br,-14.6119,-41.1358,25438,
 2901304,Andaraí,BA,www.andarai.ba.gov.br,-12.8069,-41.3308,13080,
 2901403,Angical,BA,angical.ba.gov.br,-12.0069,-44.6939,13732,
-2901502,Anguera,BA,anguera.ba.gov.br,-12.1508,-39.2458,11031,
-2901601,Antas,BA,www.antas.ba.gov.br,-10.4,-38.3328,14206,
-2901700,Antônio Cardoso,BA,www.antoniocardoso.ba.gov.br,-12.435,-39.12,11146,
+2901502,Anguera,BA,anguera.ba.gov.br,-12.1508,-39.2458,11490,
+2901601,Antas,BA,www.antas.ba.gov.br,-10.4,-38.3328,14984,
+2901700,Antônio Cardoso,BA,www.antoniocardoso.ba.gov.br,-12.435,-39.12,11498,
 2901809,Antônio Gonçalves,BA,www.antoniogoncalves.ba.gov.br,-10.5728,-40.2739,10862,
-2901908,Aporá,BA,www.apora.ba.gov.br,-11.66,-38.0808,19223,
-2901957,Apuarema,BA,apuarema.ba.gov.br,-13.8558,-39.7439,6913,
-2902005,Aracatu,BA,www.aracatu.ba.gov.br,-14.4278,-41.4619,13936,
+2901908,Aporá,BA,www.apora.ba.gov.br,-11.66,-38.0808,16361,
+2901957,Apuarema,BA,apuarema.ba.gov.br,-13.8558,-39.7439,7101,
+2902005,Aracatu,BA,www.aracatu.ba.gov.br,-14.4278,-41.4619,14440,
 2902054,Araçás,BA,www.aracas.ba.gov.br,-12.22,-38.2028,11557,
-2902104,Araci,BA,www.araci.ba.gov.br,-11.3328,-38.9669,56370,inferido
-2902203,Aramari,BA,aramari.ba.gov.br,-12.0819,-38.4989,9833,
-2902252,Arataca,BA,arataca.ba.gov.br,-15.2628,-39.4139,10191,
-2902302,Aratuípe,BA,www.aratuipe.ba.gov.br,-13.0789,-39.0019,8677,
-2902401,Aurelino Leal,BA,aurelinoleal.ba.gov.br,-14.3169,-39.3269,11179,
+2902104,Araci,BA,www.araci.ba.gov.br,-11.3328,-38.9669,50308,inferido
+2902203,Aramari,BA,aramari.ba.gov.br,-12.0819,-38.4989,10106,
+2902252,Arataca,BA,arataca.ba.gov.br,-15.2628,-39.4139,10433,
+2902302,Aratuípe,BA,www.aratuipe.ba.gov.br,-13.0789,-39.0019,8993,
+2902401,Aurelino Leal,BA,aurelinoleal.ba.gov.br,-14.3169,-39.3269,11339,
 2902500,Baianópolis,BA,www.baianopolis.ba.gov.br,-12.3058,-44.535,13614,
 2902609,Baixa Grande,BA,www.baixagrande.ba.gov.br,-11.96,-40.1678,18220,inferido
 2902658,Banzaê,BA,www.banzae.ba.gov.br,-10.5769,-38.615,11958,
@@ -759,7 +760,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2907905,Cipó,BA,cipo.ba.gov.br,-11.1,-38.5169,17230,
 2908002,Coaraci,BA,coaraci.ba.gov.br,-14.6408,-39.5508,31064,
 2908101,Cocos,BA,www.cocos.ba.gov.br,-14.1839,-44.5339,19151,
-2908408,Conceição do Coité,BA,conceicaodocoite.ba.gov.br,-11.5639,-39.2828,67825,inferido
+2908408,Conceição do Coité,BA,www.conceicaodocoite.ba.gov.br,-11.5639,-39.2828,67825,
 2909307,Correntina,BA,www.correntina.ba.gov.br,-13.3428,-44.6369,34783,
 2909505,Cravolândia,BA,www.cravolandia.ba.gov.br,-13.3589,-39.815,4415,
 2909604,Crisópolis,BA,crisopolis.ba.gov.br,-11.5108,-38.15,19729,
@@ -777,7 +778,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2911303,Gentio do Ouro,BA,www.gentiodoouro.ba.gov.br,-11.4289,-42.5058,10884,
 2911600,Governador Mangabeira,BA,governadormangabeira.ba.gov.br,-12.6019,-39.0428,20605,
 2911709,Guanambi,BA,www.guanambi.ba.gov.br,-14.2228,-42.7808,87817,
-2911808,Guaratinga,BA,guaratinga.ba.gov.br,-16.5839,-39.7828,19049,inferido
+2911808,Guaratinga,BA,www.guaratinga.ba.gov.br,-16.5839,-39.7828,19049,
 2911857,Heliópolis,BA,www.heliopolis.ba.gov.br,-10.6828,-38.2858,12309,
 2912103,Ibicaraí,BA,www.ibicarai.ba.gov.br,-14.865,-39.5878,21665,
 2912202,Ibicoara,BA,ibicoara.ba.gov.br,-13.4108,-41.285,20785,
@@ -848,7 +849,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2925303,Porto Seguro,BA,www.portoseguro.ba.gov.br,-16.45,-39.065,182630,
 2925501,Prado,BA,www.prado.ba.gov.br,-17.3408,-39.2208,35003,
 2925600,Presidente Dutra,BA,www.presidentedutra.ba.gov.br,-11.2958,-41.9869,15130,
-2925808,Queimadas,BA,www.queimadas.ba.gov.br,-10.9778,-39.6239,28729,
+2925808,Queimadas,BA,www.queimadas.ba.gov.br,-10.9778,-39.6239,27429,
 2925907,Quijingue,BA,quijingue.ba.gov.br,-10.7528,-39.21,25272,
 2925931,Quixabeira,BA,www.quixabeira.ba.gov.br,-11.4119,-40.1278,9461,
 2926004,Remanso,BA,www.remanso.ba.gov.br,-9.6219,-42.0808,40586,
@@ -2087,7 +2088,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3528601,Manduri,SP,www.manduri.sp.gov.br,-23.0033,-49.3219,9910,
 3528700,Marabá Paulista,SP,www.marabapaulista.sp.gov.br,-22.1081,-51.9625,5435,
 3528809,Maracaí,SP,www.maracai.sp.gov.br,-22.6106,-50.6672,13913,
-3528858,Marapoama,SP,www.marapoama.sp.gov.br,-21.25,-49.1333,3292,
+3528858,Marapoama,SP,marapoama.sp.gov.br,-21.25,-49.1333,3292,inferido
 3528908,Mariápolis,SP,www.marinopolis.sp.gov.br,-21.7989,-51.1814,4072,
 3529005,Marília,SP,www.marilia.sp.gov.br,-22.2139,-49.9458,240590,
 3529104,Marinópolis,SP,www.marinopolis.sp.gov.br,-20.4406,-50.8231,2150,
@@ -4701,7 +4702,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2807402,Tobias Barreto,SE,www.tobiasbarreto.se.gov.br,-11.1839,-37.9978,50905,inferido
 2807501,Tomar do Geru,SE,www.tomardogeru.se.gov.br,-11.3728,-37.8408,12012,inferido
 2900504,Érico Cardoso,BA,www.ericocardoso.ba.gov.br,-13.4178,-42.14,10604,inferido
-2901007,Amargosa,BA,www.amargosa.ba.gov.br,-13.03,-39.605,38585,inferido
 2901353,Andorinha,BA,www.andorinha.ba.gov.br,-10.345,-39.8328,15012,inferido
 2903235,Barro Alto,BA,www.barroalto.ba.gov.br,-11.7608,-41.9119,13453,inferido
 2903409,Belmonte,BA,www.belmonte.ba.gov.br,-15.8628,-38.8828,20121,inferido
@@ -4742,6 +4742,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2911907,Iaçu,BA,www.iacu.ba.gov.br,-12.7669,-40.2119,24607,inferido
 2912004,Ibiassucê,BA,www.ibiassuce.ba.gov.br,-14.2589,-42.2569,10429,inferido
 2912400,Ibipeba,BA,www.ibipeba.ba.gov.br,-11.6408,-42.0108,16603,inferido
+2913002,Ibitiara,BA,www.ibitiara.ba.gov.br,-12.6519,-42.2178,21171,inferido
 2913101,Ibititá,BA,www.ibitita.ba.gov.br,-11.5469,-41.9778,16969,inferido
 2913309,Ichu,BA,www.ichu.ba.gov.br,-11.7489,-39.1919,6190,inferido
 2913408,Igaporã,BA,www.igapora.ba.gov.br,-13.7728,-42.7139,15527,inferido
@@ -4749,6 +4750,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2913507,Iguaí,BA,www.iguai.ba.gov.br,-14.7558,-40.0889,29449,inferido
 2913804,Ipecaetá,BA,www.ipecaeta.ba.gov.br,-12.3,-39.3078,13709,inferido
 2914208,Irajuba,BA,www.irajuba.ba.gov.br,-13.2508,-40.0839,6101,inferido
+2914406,Iraquara,BA,www.iraquara.ba.gov.br,-12.2489,-41.6189,23879,inferido
 2914703,Itaberaba,BA,www.itaberaba.ba.gov.br,-12.5278,-40.3069,65073,inferido
 2915106,Itagi,BA,www.itagi.ba.gov.br,-14.1628,-40.0058,13803,inferido
 2915205,Itagibá,BA,www.itagiba.ba.gov.br,-14.2839,-39.8428,15310,inferido

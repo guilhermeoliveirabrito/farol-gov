@@ -1117,7 +1117,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2807501,Tomar do Geru,SE,,www.tomardogeru.se.gov.br,sem site no Wikidata
 2900504,Érico Cardoso,BA,,www.ericocardoso.ba.gov.br,sem site no Wikidata
 2900801,Alcobaça,BA,www.alcobaca-bahia.com,www.alcobaca.ba.gov.br,fora do .gov.br
-2901007,Amargosa,BA,,www.amargosa.ba.gov.br,sem site no Wikidata
 2901353,Andorinha,BA,,www.andorinha.ba.gov.br,sem site no Wikidata
 2902104,Araci,BA,www.araci-ba.org,www.araci.ba.gov.br,fora do .gov.br
 2902609,Baixa Grande,BA,www.baixagrande.net,www.baixagrande.ba.gov.br,fora do .gov.br
@@ -1146,7 +1145,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2907707,Chorrochó,BA,,www.chorrocho.ba.gov.br,sem site no Wikidata
 2908200,Conceição da Feira,BA,,www.conceicaodafeira.ba.gov.br,sem site no Wikidata
 2908309,Conceição do Almeida,BA,,www.conceicaodoalmeida.ba.gov.br,sem site no Wikidata
-2908408,Conceição do Coité,BA,www.conceicaodocoite.ba.gov.br,conceicaodocoite.ba.gov.br,domínio do Wikidata não existe no DNS
 2908507,Conceição do Jacuípe,BA,,www.conceicaodojacuipe.ba.gov.br,sem site no Wikidata
 2908606,Conde,BA,,www.conde.ba.gov.br,sem site no Wikidata
 2908705,Condeúba,BA,,www.condeuba.ba.gov.br,sem site no Wikidata
@@ -1171,10 +1169,10 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2911253,Gavião,BA,,www.gaviao.ba.gov.br,sem site no Wikidata
 2911402,Glória,BA,,www.gloria.ba.gov.br,sem site no Wikidata
 2911501,Gongogi,BA,,www.gongogi.ba.gov.br,sem site no Wikidata
-2911808,Guaratinga,BA,www.guaratinga.ba.gov.br,guaratinga.ba.gov.br,domínio do Wikidata não existe no DNS
 2911907,Iaçu,BA,,www.iacu.ba.gov.br,sem site no Wikidata
 2912004,Ibiassucê,BA,,www.ibiassuce.ba.gov.br,sem site no Wikidata
 2912400,Ibipeba,BA,,www.ibipeba.ba.gov.br,sem site no Wikidata
+2913002,Ibitiara,BA,,www.ibitiara.ba.gov.br,sem site no Wikidata
 2913101,Ibititá,BA,,www.ibitita.ba.gov.br,sem site no Wikidata
 2913200,Ibotirama,BA,www.ibotirama.ba.io.org.br,www.ibotirama.ba.gov.br,fora do .gov.br
 2913309,Ichu,BA,,www.ichu.ba.gov.br,sem site no Wikidata
@@ -1185,6 +1183,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2913903,Ipiaú,BA,www.ipiauhoje.com.br,www.ipiau.ba.gov.br,fora do .gov.br
 2914208,Irajuba,BA,,www.irajuba.ba.gov.br,sem site no Wikidata
 2914307,Iramaia,BA,www.iramaia.ba.io.org.br,www.iramaia.ba.gov.br,fora do .gov.br
+2914406,Iraquara,BA,,www.iraquara.ba.gov.br,sem site no Wikidata
 2914703,Itaberaba,BA,,www.itaberaba.ba.gov.br,sem site no Wikidata
 2915106,Itagi,BA,,www.itagi.ba.gov.br,sem site no Wikidata
 2915205,Itagibá,BA,,www.itagiba.ba.gov.br,sem site no Wikidata
@@ -1524,6 +1523,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 3515004,Embu das Artes,SP,www.embu.sp.gov.br,www.embudasartes.sp.gov.br,domínio do Wikidata não existe no DNS
 3518800,Guarulhos,SP,www.guarulhos.sp.leg.br,www.guarulhos.sp.gov.br,site da câmara municipal (.leg.br)
 3520905,Ipaussu,SP,,www.ipaussu.sp.gov.br,sem site no Wikidata
+3528858,Marapoama,SP,www.marapoama.sp.gov.br,marapoama.sp.gov.br,domínio do Wikidata não existe no DNS
 3533403,Nova Odessa,SP,camaranovaodessa.sp.gov.br,www.novaodessa.sp.gov.br,site da câmara municipal
 3534401,Osasco,SP,www.osasco.sp.gov.br,www.osasco.sp.gov.br,correção manual: o Wikidata estava sem o nome em portugues
 3542503,Reginópolis,SP,www.camarareginopolis.sp.gov.br,www.reginopolis.sp.gov.br,site da câmara municipal

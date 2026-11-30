@@ -1117,10 +1117,10 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2807501,Tomar do Geru,SE,,www.tomardogeru.se.gov.br,sem site no Wikidata
 2900504,Érico Cardoso,BA,,www.ericocardoso.ba.gov.br,sem site no Wikidata
 2900801,Alcobaça,BA,www.alcobaca-bahia.com,www.alcobaca.ba.gov.br,fora do .gov.br
-2901353,Andorinha,BA,,www.andorinha.ba.gov.br,sem site no Wikidata
 2902104,Araci,BA,www.araci-ba.org,www.araci.ba.gov.br,fora do .gov.br
 2902609,Baixa Grande,BA,www.baixagrande.net,www.baixagrande.ba.gov.br,fora do .gov.br
 2903102,Barra do Rocha,BA,www.barradorocha.ba.io.org.br,www.barradorocha.ba.gov.br,fora do .gov.br
+2903201,Barreiras,BA,www.barreiras.ba.gov.br,barreiras.ba.gov.br,domínio do Wikidata não existe no DNS
 2903235,Barro Alto,BA,,www.barroalto.ba.gov.br,sem site no Wikidata
 2903300,Barro Preto,BA,www.barropreto.ba.io.org.br,www.barropreto.ba.gov.br,fora do .gov.br
 2903409,Belmonte,BA,,www.belmonte.ba.gov.br,sem site no Wikidata
@@ -1518,12 +1518,12 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 3302700,Maricá,RJ,conhecamarica.com.br,www.marica.rj.gov.br,fora do .gov.br
 3303302,Niterói,RJ,www.prefeituradeniteroi.org,www.niteroi.rj.gov.br,fora do .gov.br
 3303807,Paraty,RJ,www.pmparaty.rj.gov.br,www.paraty.rj.gov.br,domínio do Wikidata não existe no DNS
+3303856,Paty do Alferes,RJ,www.patydoalferes.rj.gov.br,patydoalferes.rj.gov.br,domínio do Wikidata não existe no DNS
 3304524,Rio das Ostras,RJ,,www.riodasostras.rj.gov.br,sem site no Wikidata
 3304557,Rio de Janeiro,RJ,riotur.rio,prefeitura.rio,correção manual: o Wikidata aponta o site de turismo (riotur.rio)
 3515004,Embu das Artes,SP,www.embu.sp.gov.br,www.embudasartes.sp.gov.br,domínio do Wikidata não existe no DNS
 3518800,Guarulhos,SP,www.guarulhos.sp.leg.br,www.guarulhos.sp.gov.br,site da câmara municipal (.leg.br)
 3520905,Ipaussu,SP,,www.ipaussu.sp.gov.br,sem site no Wikidata
-3528858,Marapoama,SP,www.marapoama.sp.gov.br,marapoama.sp.gov.br,domínio do Wikidata não existe no DNS
 3533403,Nova Odessa,SP,camaranovaodessa.sp.gov.br,www.novaodessa.sp.gov.br,site da câmara municipal
 3534401,Osasco,SP,www.osasco.sp.gov.br,www.osasco.sp.gov.br,correção manual: o Wikidata estava sem o nome em portugues
 3542503,Reginópolis,SP,www.camarareginopolis.sp.gov.br,www.reginopolis.sp.gov.br,site da câmara municipal
@@ -1952,7 +1952,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 5212956,Matrinchã,GO,,www.matrincha.go.gov.br,sem site no Wikidata
 5213004,Maurilândia,GO,,www.maurilandia.go.gov.br,sem site no Wikidata
 5213053,Mimoso de Goiás,GO,,www.mimosodegoias.go.gov.br,sem site no Wikidata
-5213087,Minaçu,GO,www.minacunet.com,www.minacu.go.gov.br,fora do .gov.br
 5213400,Moiporá,GO,,www.moipora.go.gov.br,sem site no Wikidata
 5213707,Montes Claros de Goiás,GO,,www.montesclarosdegoias.go.gov.br,sem site no Wikidata
 5213772,Montividiu do Norte,GO,,www.montividiudonorte.go.gov.br,sem site no Wikidata

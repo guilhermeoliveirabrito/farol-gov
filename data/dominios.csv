@@ -685,10 +685,11 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2900900,Almadina,BA,almadina.ba.gov.br,-14.705,-39.6369,5296,
 2901007,Amargosa,BA,www.amargosa.ba.gov.br,-13.03,-39.605,38585,
 2901106,Amélia Rodrigues,BA,www.ameliarodrigues.ba.gov.br,-12.4089,-38.7589,24830,
-2901155,América Dourada,BA,www.americadourada.ba.gov.br,-11.455,-41.4358,15137,
-2901205,Anagé,BA,www.anage.ba.gov.br,-14.6119,-41.1358,25438,
-2901304,Andaraí,BA,www.andarai.ba.gov.br,-12.8069,-41.3308,13080,
-2901403,Angical,BA,angical.ba.gov.br,-12.0069,-44.6939,13732,
+2901155,América Dourada,BA,www.americadourada.ba.gov.br,-11.455,-41.4358,15572,
+2901205,Anagé,BA,www.anage.ba.gov.br,-14.6119,-41.1358,26745,
+2901304,Andaraí,BA,www.andarai.ba.gov.br,-12.8069,-41.3308,13545,
+2901353,Andorinha,BA,www.andorinha.ba.gov.br,-10.345,-39.8328,15012,
+2901403,Angical,BA,angical.ba.gov.br,-12.0069,-44.6939,14178,
 2901502,Anguera,BA,anguera.ba.gov.br,-12.1508,-39.2458,11490,
 2901601,Antas,BA,www.antas.ba.gov.br,-10.4,-38.3328,14984,
 2901700,Antônio Cardoso,BA,www.antoniocardoso.ba.gov.br,-12.435,-39.12,11498,
@@ -710,7 +711,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2902906,Barra do Choça,BA,www.barradochoca.ba.gov.br,-14.8808,-40.5789,36539,
 2903003,Barra do Mendes,BA,barradomendes.ba.gov.br,-11.81,-42.0589,13836,
 2903102,Barra do Rocha,BA,www.barradorocha.ba.gov.br,-14.2108,-39.6019,9690,inferido
-2903201,Barreiras,BA,www.barreiras.ba.gov.br,-12.1528,-44.99,171634,
+2903201,Barreiras,BA,barreiras.ba.gov.br,-12.1528,-44.99,171634,inferido
 2903276,Barrocas,BA,www.barrocas.ba.gov.br,-11.5289,-39.0778,15203,
 2903300,Barro Preto,BA,www.barropreto.ba.gov.br,-14.81,-39.4708,10601,inferido
 2903508,Belo Campo,BA,www.belocampo.ba.gov.br,-15.0378,-41.26,18412,
@@ -1727,7 +1728,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3303609,Paracambi,RJ,paracambi.rj.gov.br,-22.6108,-43.7089,41375,
 3303708,Paraíba do Sul,RJ,www.paraibadosul.rj.gov.br,-22.1619,-43.2928,42063,
 3303807,Paraty,RJ,www.paraty.rj.gov.br,-23.2194,-44.7147,47668,inferido
-3303856,Paty do Alferes,RJ,www.patydoalferes.rj.gov.br,-22.4289,-43.4189,29619,
+3303856,Paty do Alferes,RJ,patydoalferes.rj.gov.br,-22.4289,-43.4189,29619,inferido
 3303906,Petrópolis,RJ,www.petropolis.rj.gov.br,-22.505,-43.1789,278881,
 3303955,Pinheiral,RJ,www.pinheiral.rj.gov.br,-22.5128,-44.0008,24298,
 3304003,Piraí,RJ,www.pirai.rj.gov.br,-22.6287,-43.8982,27474,
@@ -1982,7 +1983,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3518909,Guzolândia,SP,www.guzolandia.sp.gov.br,-20.6497,-50.6619,5307,
 3519006,Herculândia,SP,www.herculandia.sp.gov.br,-22.0036,-50.3853,9278,
 3519055,Holambra,SP,www.holambra.sp.gov.br,-22.62,-47.06,15718,
-3519071,Hortolândia,SP,www.hortolandia.sp.gov.br,-22.8583,-47.22,215819,
+3519071,Hortolândia,SP,www.hortolandia.sp.gov.br,-22.8583,-47.22,248842,
 3519105,Iacanga,SP,www.iacanga.sp.gov.br,-21.89,-49.0247,11858,
 3519204,Iacri,SP,www.iacri.sp.gov.br,-21.8583,-50.6894,6481,
 3519253,Iaras,SP,www.iaras.sp.gov.br,-22.8667,-49.1667,8010,
@@ -2088,7 +2089,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3528601,Manduri,SP,www.manduri.sp.gov.br,-23.0033,-49.3219,9910,
 3528700,Marabá Paulista,SP,www.marabapaulista.sp.gov.br,-22.1081,-51.9625,5435,
 3528809,Maracaí,SP,www.maracai.sp.gov.br,-22.6106,-50.6672,13913,
-3528858,Marapoama,SP,marapoama.sp.gov.br,-21.25,-49.1333,3292,inferido
+3528858,Marapoama,SP,www.marapoama.sp.gov.br,-21.25,-49.1333,3292,
 3528908,Mariápolis,SP,www.marinopolis.sp.gov.br,-21.7989,-51.1814,4072,
 3529005,Marília,SP,www.marilia.sp.gov.br,-22.2139,-49.9458,240590,
 3529104,Marinópolis,SP,www.marinopolis.sp.gov.br,-20.4406,-50.8231,2150,
@@ -3597,7 +3598,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 5212303,Leopoldo de Bulhões,GO,www.leopoldodebulhoes.go.gov.br,-16.6189,-48.7439,8745,
 5212501,Luziânia,GO,www.luziania.go.gov.br,-16.2528,-47.95,221262,
 5212709,Mambaí,GO,www.mambai.go.gov.br,-14.4878,-46.1128,8124,inferido
-5213087,Minaçu,GO,www.minacu.go.gov.br,-13.5328,-48.22,27075,inferido
+5213087,Minaçu,GO,www.minacunet.com,-13.5328,-48.22,27075,
 5213103,Mineiros,GO,www.mineiros.go.gov.br,-17.5689,-52.5508,74999,
 5213756,Montividiu,GO,www.montividiu.go.gov.br,-17.4439,-51.175,12521,
 5213806,Morrinhos,GO,morrinhos.go.gov.br,-17.7319,-49.1008,51351,
@@ -4702,7 +4703,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2807402,Tobias Barreto,SE,www.tobiasbarreto.se.gov.br,-11.1839,-37.9978,50905,inferido
 2807501,Tomar do Geru,SE,www.tomardogeru.se.gov.br,-11.3728,-37.8408,12012,inferido
 2900504,Érico Cardoso,BA,www.ericocardoso.ba.gov.br,-13.4178,-42.14,10604,inferido
-2901353,Andorinha,BA,www.andorinha.ba.gov.br,-10.345,-39.8328,15012,inferido
 2903235,Barro Alto,BA,www.barroalto.ba.gov.br,-11.7608,-41.9119,13453,inferido
 2903409,Belmonte,BA,www.belmonte.ba.gov.br,-15.8628,-38.8828,20121,inferido
 2904050,Bonito,BA,www.bonito.ba.gov.br,-11.9658,-41.2669,15844,inferido

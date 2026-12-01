@@ -115,11 +115,20 @@ def preparar(entidade, resolver):
         dns = [
             dnssec,
             checks_dns.checar_caa(email, resolver, zona_responde=existe and bool(ips)),
-            checks_dns.checar_spf(email, resolver),
+            _com_dkim(checks_dns.checar_spf(email, resolver), email, resolver),
             checks_dns.checar_dmarc(email, resolver),
             checks_dns.checar_email_tls(email, resolver),
         ]
     return Preparo(entidade, host, existe, list(ips or []), avisos, dns, reserva)
+
+
+def _com_dkim(spf, email, resolver):
+    """DKIM vai de carona no detalhe do SPF (os dois dizem quem pode mandar e-mail
+    pela prefeitura). Nao muda o status do SPF: so vira ponto de detalhe."""
+    seletor = checks_dns.achar_dkim(email, resolver)
+    if not seletor:
+        return spf
+    return Resultado("spf", spf.status, f"{spf.detalhe}; DKIM no seletor {seletor}")
 
 
 def visitar(prep, cliente):

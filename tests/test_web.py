@@ -311,15 +311,17 @@ def test_privacidade():
     limpo = b'<html><footer><a href="/lgpd">LGPD</a> Encarregado: Fulano</footer></html>'
     r = avaliar_privacidade(resp(HTTPS, corpo=limpo))
     assert r.status == PASS
-    assert r.detalhe == "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido"
+    assert r.detalhe == "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido; estilo e fonte da propria prefeitura"
     sujo = (
         b"<html><script async src='https://www.googletagmanager.com/gtag/js?id=G-1'></script><a href='/x'>Inicio</a>"
-        b"<iframe src='https://www.youtube.com/embed/x'></iframe><iframe src='https://www.facebook.com/plugins/page.php'></iframe></html>"
+        b"<iframe src='https://www.youtube.com/embed/x'></iframe><iframe src='https://www.facebook.com/plugins/page.php'></iframe>"
+        b"<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter'><link rel=preconnect href='https://fonts.gstatic.com'>"
+        b"<link rel='stylesheet' href='/css/site.css'></html>"
     )
     r = avaliar_privacidade(resp(HTTPS, corpo=sujo))
     assert r.status == FAIL
     assert r.detalhe.startswith("rastreadores: Google Tag Manager; sem link de privacidade")
-    assert r.detalhe.endswith("2 site(s) de fora embutido(s)")
+    assert r.detalhe.endswith("2 site(s) de fora embutido(s); estilo/fonte de 1 site(s) de fora")
 
 
 def test_versao_jquery():

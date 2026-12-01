@@ -411,17 +411,31 @@ PRIVACIDADE = re.compile(r"privacidade|lgpd|prote[cç][aã]o\s+de\s+dados|protec
 IFRAME = re.compile(r"<iframe\b[^>]*?\ssrc\s*=\s*[\"']?(?:https?:)?//([^/\"'>\s:]+)", re.I)
 
 
-def iframes_de_fora(html, url):
-    """Sites de fora embutidos na pagina (video, rede social, mapa...). Cada um
-    ja recebe a visita do cidadao, com cookie dele, antes de ele clicar em nada."""
+ESTILO = re.compile(r"<link\b(?=[^>]*rel\s*=\s*[\"']?(?:stylesheet|preload))[^>]*?\shref\s*=\s*[\"']?(?:https?:)?//([^/\"'>\s:]+)", re.I)
+IMPORT_CSS = re.compile(r"@import\s+(?:url\()?[\"']?(?:https?:)?//([^/\"'>\s:)]+)", re.I)
+
+
+def _de_fora(hosts, url):
     host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
     fora = set()
-    for h in IFRAME.findall(html):
+    for h in hosts:
         h = h.lower()
         if h == host or h.endswith("." + host) or host.endswith("." + h.removeprefix("www.")):
             continue
         fora.add(h)
     return fora
+
+
+def estilos_de_fora(html, url):
+    """Sites de fora de onde vem CSS e fonte (Google Fonts e afins). Cada um recebe o
+    IP de quem abre a pagina, sem aviso nenhum."""
+    return _de_fora(ESTILO.findall(html) + IMPORT_CSS.findall(html), url)
+
+
+def iframes_de_fora(html, url):
+    """Sites de fora embutidos na pagina (video, rede social, mapa...). Cada um
+    ja recebe a visita do cidadao, com cookie dele, antes de ele clicar em nada."""
+    return _de_fora(IFRAME.findall(html), url)
 
 
 ENCARREGADO = re.compile(r"encarregad[oa]|\bDPO\b|data protection officer", re.I)
@@ -439,11 +453,13 @@ def avaliar_privacidade(resp):
     politica = any(PRIVACIDADE.search(attrs + " " + texto) for attrs, texto in LINK.findall(html))
     encarregado = bool(ENCARREGADO.search(html))
     iframes = len(iframes_de_fora(html, resp.url))
+    estilos = len(estilos_de_fora(html, resp.url))
     partes = [
         "rastreadores: " + ", ".join(rastreadores) if rastreadores else "sem rastreadores",
         "com link de privacidade" if politica else "sem link de privacidade",
         "encarregado indicado" if encarregado else "sem encarregado na pagina",
         f"{iframes} site(s) de fora embutido(s)" if iframes else "nada de fora embutido",
+        f"estilo/fonte de {estilos} site(s) de fora" if estilos else "estilo e fonte da propria prefeitura",
     ]
     falhas = bool(rastreadores) + (not politica)
     status = PASS if not falhas else WARN if falhas == 1 else FAIL

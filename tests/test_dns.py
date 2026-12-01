@@ -222,3 +222,21 @@ def test_infra_dns():
 
     assert infra_dns("www.cidade.sp.gov.br", "cidade.sp.gov.br", R()) == "IPv6; 3 servidores DNS em 2 provedor(es)"
     assert infra_dns("www.cidade.sp.gov.br", "cidade.sp.gov.br", FakeResolver()) == ""
+
+
+def test_dkim_nos_seletores_comuns():
+    from farol.checks.dns import ErroDNS, achar_dkim
+
+    class R:
+        def __init__(self, txt):
+            self._txt = txt
+
+        def txt(self, nome):
+            if nome not in self._txt:
+                raise ErroDNS("NXDOMAIN")
+            return self._txt[nome]
+
+    assert achar_dkim("x.gov.br", R({"selector1._domainkey.x.gov.br": ["v=DKIM1; k=rsa; p=MIGfMA0"]})) == "selector1"
+    # chave revogada (p vazio) nao conta
+    assert achar_dkim("x.gov.br", R({"google._domainkey.x.gov.br": ["v=DKIM1; p="]})) is None
+    assert achar_dkim("x.gov.br", R({})) is None

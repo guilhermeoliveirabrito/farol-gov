@@ -211,6 +211,31 @@ def checar_spf(dominio, resolver):
         return Resultado("spf", ERROR, str(e))
 
 
+# seletores DKIM mais comuns: Google Workspace, Microsoft 365, cPanel/Zimbra/genericos.
+# nao da pra listar os seletores de um dominio, entao nao achar aqui NAO quer dizer que nao tem
+SELETORES_DKIM = ("google", "selector1", "default", "mail", "dkim", "k1")
+
+
+def achar_dkim(dominio, resolver):
+    """Primeiro seletor comum com chave DKIM publicada, ou None.
+
+    DKIM assina o e-mail: quem recebe confere que saiu mesmo da prefeitura e nao foi
+    alterado no caminho. Chave vazia (p=) e chave revogada, nao conta."""
+    for seletor in SELETORES_DKIM:
+        try:
+            registros = resolver.txt(f"{seletor}._domainkey.{dominio}")
+        except ErroDNS as e:
+            # DNS lento: nao gasta mais 5 timeouts nos outros seletores
+            if "a tempo" in str(e):
+                return None
+            continue
+        for r in registros:
+            tags = dict(t.strip().split("=", 1) for t in r.split(";") if "=" in t)
+            if tags.get("p", "").strip() and ("v" not in tags or tags["v"].strip().upper() == "DKIM1"):
+                return seletor
+    return None
+
+
 def checar_dmarc(dominio, resolver):
     try:
         return avaliar_dmarc(resolver.txt(f"_dmarc.{dominio}"))

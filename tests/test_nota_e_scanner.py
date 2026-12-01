@@ -428,13 +428,13 @@ def test_detalhes():
         "https": {"status": "pass", "detalhe": "certificado valido por mais 60 dias; certificado de 90 dias; vale com e sem www"},
         "dnssec": {"status": "fail", "detalhe": "dominio sem DNSSEC; IPv6; 4 servidores DNS em 2 provedor(es)"},
         "dmarc": {"status": "pass", "detalhe": "p=reject; com relatorios; alinhamento estrito"},
-        "spf": {"status": "pass", "detalhe": "via _spf.x: -all"},
+        "spf": {"status": "pass", "detalhe": "via _spf.x: -all; DKIM no seletor google"},
         "caa": {"status": "pass", "detalhe": "2 registro(s) CAA com iodef, sem curinga"},
         "cookies": {"status": "pass", "detalhe": "a pagina inicial nao define cookies"},
         "security_txt": {"status": "pass", "detalhe": "arquivo com Contact e Expires"},
         "versao_exposta": {"status": "pass", "detalhe": "nao mostra o software"},
         "email_tls": {"status": "pass", "detalhe": "MTA-STS e TLS-RPT"},
-        "privacidade": {"status": "pass", "detalhe": "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido"},
+        "privacidade": {"status": "pass", "detalhe": "sem rastreadores; com link de privacidade; encarregado indicado; nada de fora embutido; estilo e fonte da propria prefeitura"},
     }
     # tudo menos SRI, que so existe quando ha script de fora
     esperado = [c for c, _, _ in DETALHES if c != "sri"]
@@ -457,6 +457,11 @@ def test_detalhes():
     # metade dos cookies sem SameSite, metade dos pontos
     assert detalhes_obtidos({"cookies": {"status": "pass", "detalhe": "4 cookie(s) com Secure e HttpOnly; 2 sem SameSite"}})["cookies_samesite"] == 0.12
     # cada rastreador tira 0,15; cada site embutido tira 0,05
+    # 2 cookies tiram 0,1; 3 servidores DNS dao metade do detalhe
+    assert detalhes_obtidos({"cookies": {"status": "fail", "detalhe": "1 de 2 cookie(s) sem Secure: x"}})["cookies_na_entrada"] == 0.15
+    assert detalhes_obtidos({"dnssec": {"status": "fail", "detalhe": "sem DNSSEC; 3 servidores DNS em 1 provedor(es)"}})["dns_redundante"] == 0.05
+    # DKIM conta mesmo com SPF ruim
+    assert detalhes_obtidos({"spf": {"status": "warn", "detalhe": "~all; DKIM no seletor selector1"}}) == {"dkim": 0.5}
     rastro = {"privacidade": {"status": "fail", "detalhe": "rastreadores: Google Analytics, Facebook; sem link de privacidade; sem encarregado na pagina; 3 site(s) de fora embutido(s)"}}
     assert detalhes_obtidos(rastro) == {"sem_rastreadores": 0.2, "iframes_de_fora": 0.1}
     assert "scripts_de_fora" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; scripts de 6 site(s) de fora"}})

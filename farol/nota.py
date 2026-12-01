@@ -101,18 +101,21 @@ DETALHES = (
     ("permissions_policy", "Permissions-Policy: desliga câmera, microfone e afins que o site não usa", 0.5),
     ("dmarc_relatorios", "DMARC mandando relatórios (rua=)", 0.5),
     ("spf_hardfail", "SPF terminando em -all: recusa quem não está na lista", 0.5),
+    ("dkim", "DKIM: o e-mail sai assinado (procurado nos seletores mais comuns)", 0.5),
     ("caa_proprio", "CAA no próprio domínio, sem depender do registro do estado", 0.5),
     ("tls_rpt", "TLS-RPT: recebe relatório quando o e-mail chega sem criptografia", 0.5),
     ("encarregado", "Encarregado de dados (LGPD) indicado na página inicial", 0.25),
     ("jquery_atual", "jQuery atual: cheio a partir do 3.5 (antes tem XSS conhecido), 0,15 no 3.0 a 3.4, 0,05 no 2.x", 0.25),
     ("sem_midia_http", "Nenhuma imagem ou vídeo por http://: cada arquivo tira 0,025", 0.25),
     ("iframes_de_fora", "Poucos sites de fora embutidos (vídeo, rede social, mapa): cada um tira 0,05", 0.25),
+    ("estilos_de_fora", "CSS e fontes servidos pela própria prefeitura (Google Fonts recebe o IP de quem visita): cada site de fora tira 0,05", 0.25),
     ("hsts_idade", "HSTS longo: proporcional ao max-age, cheio a partir de 2 anos", 0.25),
     ("sri", "Scripts de fora com SRI: o navegador recusa se alguém trocar o arquivo", 0.25),
     ("csp_estrita", "CSP sem unsafe-inline nem unsafe-eval", 0.25),
     ("cert_automatico", "Certificado de até 100 dias (renovação automática)", 0.25),
     ("ipv6", "Site com IPv6", 0.25),
     ("dns_dois_provedores", "Servidores DNS em pelo menos dois provedores", 0.25),
+    ("cookies_na_entrada", "Poucos cookies gravados só de abrir a página inicial: cada um tira 0,05", 0.25),
     ("coop", "Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites", 0.25),
     ("cookies_samesite", "Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem", 0.25),
     ("security_txt_expires", "security.txt com validade (Expires)", 0.25),
@@ -122,6 +125,7 @@ DETALHES = (
     ("corp", "Cross-Origin-Resource-Policy: outro site não embute os arquivos da prefeitura", 0.1),
     ("coep", "Cross-Origin-Embedder-Policy", 0.1),
     ("caa_sem_curinga", "CAA proíbe certificado curinga (*.dominio)", 0.1),
+    ("dns_redundante", "Mais de dois servidores DNS: 0,05 com três, 0,1 com quatro ou mais", 0.1),
     ("dmarc_estrito", "DMARC com alinhamento estrito (adkim=s ou aspf=s)", 0.1),
     ("caa_iodef", "CAA com iodef: avisa a prefeitura se alguém pedir certificado indevido", 0.1),
 )
@@ -205,6 +209,9 @@ def detalhes_obtidos(checks):
     m = re.search(r"em (\d+) provedor", dns)
     if m and int(m.group(1)) >= 2:
         ganha("dns_dois_provedores")
+    m = re.search(r"(\d+) servidores DNS", dns)
+    if m and int(m.group(1)) > 2:
+        ganha("dns_redundante", (int(m.group(1)) - 2) / 2)
     if dmarc is not None:
         # reject recusa o e-mail falso; quarantine manda pro spam (vale menos); pct aplica so numa parte
         m = re.search(r"pct=(\d+)", dmarc)
@@ -217,8 +224,11 @@ def detalhes_obtidos(checks):
             ganha("dmarc_relatorios")
         if "alinhamento estrito" in dmarc:
             ganha("dmarc_estrito")
-    if spf is not None and spf.endswith("-all"):
+    if spf is not None and re.search(r"(?:^|: )-all\b", spf):
         ganha("spf_hardfail")
+    # DKIM vem no detalhe do SPF, qualquer que seja o status dele
+    if "DKIM no seletor" in str((checks.get("spf") or {}).get("detalhe", "")):
+        ganha("dkim")
     if caa is not None:
         if "herdado" not in caa:
             ganha("caa_proprio")
@@ -231,6 +241,13 @@ def detalhes_obtidos(checks):
         sem = re.search(r"(\d+) sem SameSite", cookies)
         total = int(m.group(1)) if m else 0
         ganha("cookies_samesite", 1 - (int(sem.group(1)) / total if sem and total else 0))
+    # cookie gravado so de abrir a pagina, antes de qualquer aceite (LGPD). conta pelo
+    # total, inclusive os que falham no item cookies
+    c = checks.get("cookies") or {}
+    if c.get("status") in ("pass", "warn", "fail"):
+        d = str(c.get("detalhe", ""))
+        m = re.search(r"de (\d+) cookie", d) or re.match(r"(\d+) cookie", d)
+        ganha("cookies_na_entrada", 1 - (int(m.group(1)) / 5 if m else 0))
     if sec is not None and "e Expires" in sec:
         ganha("security_txt_expires")
     if versao is not None:
@@ -251,6 +268,11 @@ def detalhes_obtidos(checks):
         m = re.search(r"rastreadores: ([^;]+)", d)
         if m:
             ganha("sem_rastreadores", 1 - 0.3 * len(m.group(1).split(", ")))
+        if "estilo e fonte da propria prefeitura" in d:
+            ganha("estilos_de_fora")
+        m = re.search(r"estilo/fonte de (\d+) site", d)
+        if m:
+            ganha("estilos_de_fora", 1 - 0.2 * int(m.group(1)))
         if "nada de fora embutido" in d:
             ganha("iframes_de_fora")
         m = re.search(r"(\d+) site\(s\) de fora embutido", d)

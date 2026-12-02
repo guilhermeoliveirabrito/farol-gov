@@ -902,7 +902,7 @@ function blocoDetalhes(r, obtidos) {
     "details",
     { class: "excelencia" },
     el("summary", {}, el("b", { text: "Detalhes" }), ` +${fmtPontos(r.detalhes ?? 0)} de ${fmtPontos(total)} possíveis`),
-    el("p", { text: "Cada detalhe é um passo além do essencial e vale pouco: de 0,1 a 1 ponto, somado à nota no ranking. Alguns dão parte dos pontos, conforme o quanto a cidade chegou perto. Servem para separar quem fez o essencial igual." }),
+    el("p", { text: "Cada detalhe é um passo além do essencial e vale pouco, de 0,06 a 1,2 ponto conforme a importância, somado à nota no ranking. Alguns dão parte dos pontos, conforme o quanto a cidade chegou perto. Servem para separar quem fez o essencial igual." }),
     el(
       "ul",
       {},

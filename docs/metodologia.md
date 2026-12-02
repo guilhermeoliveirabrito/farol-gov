@@ -76,65 +76,66 @@ nota = 100 * soma(peso * valor) / soma(pesos dos itens verificados)
 
 Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de peso vale 5 da nota base (são 20 pontos de peso ao todo). É ela que define o conceito.
 
-**Detalhes**: passos além do essencial, que valem pouco (de 0,1 a 1 ponto cada) e somam por cima da nota base no ranking. Não derrubam ninguém: quem não tem o detalhe só não ganha o ponto extra. Servem para separar quem fez o essencial igual.
+**Detalhes**: passos além do essencial, que valem pouco (de 0,06 a 1,2 ponto cada, conforme a importância) e somam por cima da nota base no ranking. Não derrubam ninguém: quem não tem o detalhe só não ganha o ponto extra. Servem para separar quem fez o essencial igual.
 
 | Detalhe | Pontos |
 |---|---|
-| TLS 1.3 | +1 |
-| Content-Security-Policy na página | +1 |
-| DMARC bloqueando e-mail falso: reject vale 1, quarantine 0,4, proporcional ao pct | +1 |
-| Não mostra a versão do servidor nem do sistema do site | +1 |
-| MTA-STS: exige criptografia no e-mail enviado para a prefeitura | +1 |
-| Poucos scripts de outros sites: cada site de fora tira 0,15 | +0,75 |
-| Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 0,15 | +0,5 |
-| Link para a política de privacidade / LGPD na página inicial | +0,5 |
-| HSTS cobrindo os subdomínios | +0,5 |
-| HSTS pronto para a lista de preload dos navegadores | +0,5 |
-| Referrer-Policy: não vaza o endereço da página para outros sites | +0,5 |
-| Permissions-Policy: desliga câmera, microfone e afins que o site não usa | +0,5 |
-| DMARC mandando relatórios (rua=) | +0,5 |
-| SPF terminando em -all: recusa quem não está na lista | +0,5 |
-| DKIM: o e-mail sai assinado (procurado nos seletores mais comuns) | +0,5 |
-| CAA no próprio domínio, sem depender do registro do estado | +0,5 |
-| TLS-RPT: recebe relatório quando o e-mail chega sem criptografia | +0,5 |
-| Encarregado de dados (LGPD) indicado na página inicial | +0,25 |
-| jQuery atual: cheio a partir do 3.5 (antes tem XSS conhecido), 0,15 no 3.0 a 3.4, 0,05 no 2.x | +0,25 |
-| Nenhuma imagem ou vídeo por http://: cada arquivo tira 0,025 | +0,25 |
-| Poucos sites de fora embutidos (vídeo, rede social, mapa): cada um tira 0,05 | +0,25 |
-| CSS e fontes servidos pela própria prefeitura (Google Fonts recebe o IP de quem visita): cada site de fora tira 0,05 | +0,25 |
-| HSTS longo: proporcional ao max-age, cheio a partir de 2 anos | +0,25 |
-| Scripts de fora com SRI: o navegador recusa se alguém trocar o arquivo | +0,25 |
-| CSP sem unsafe-inline nem unsafe-eval | +0,25 |
-| Certificado de até 100 dias (renovação automática) | +0,25 |
-| Site com IPv6 | +0,25 |
-| Servidores DNS em pelo menos dois provedores | +0,25 |
-| Poucos cookies gravados só de abrir a página inicial: cada um tira 0,05 | +0,25 |
-| Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites | +0,25 |
-| Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem | +0,25 |
-| security.txt com validade (Expires) | +0,25 |
-| Não mostra nem o nome do software do servidor | +0,25 |
-| Redirecionamento para HTTPS permanente (301/308): o navegador nem tenta mais o HTTP | +0,1 |
-| Certificado vale com e sem www | +0,1 |
-| Cross-Origin-Resource-Policy: outro site não embute os arquivos da prefeitura | +0,1 |
-| Cross-Origin-Embedder-Policy | +0,1 |
-| CAA proíbe certificado curinga (*.dominio) | +0,1 |
-| Mais de dois servidores DNS: 0,05 com três, 0,1 com quatro ou mais | +0,1 |
-| DMARC com alinhamento estrito (adkim=s ou aspf=s) | +0,1 |
-| CAA com iodef: avisa a prefeitura se alguém pedir certificado indevido | +0,1 |
+| DMARC bloqueando e-mail falso: reject vale tudo, quarantine 40%, proporcional ao pct | +1,20 |
+| Content-Security-Policy na página | +1,10 |
+| Não mostra a versão do servidor nem do sistema do site | +0,95 |
+| TLS 1.3 | +0,90 |
+| jQuery atual: tudo a partir do 3.5 (antes tem XSS conhecido), 60% no 3.0 a 3.4, 20% no 2.x | +0,85 |
+| MTA-STS: exige criptografia no e-mail enviado para a prefeitura | +0,80 |
+| DKIM: o e-mail sai assinado (procurado nos seletores mais comuns) | +0,75 |
+| Poucos scripts de outros sites: cada site de fora tira um quinto | +0,70 |
+| Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 30% | +0,65 |
+| SPF terminando em -all: recusa quem não está na lista | +0,60 |
+| HSTS cobrindo os subdomínios | +0,55 |
+| CSP sem unsafe-inline nem unsafe-eval | +0,50 |
+| Link para a política de privacidade / LGPD na página inicial | +0,48 |
+| Scripts de fora com SRI: o navegador recusa se alguém trocar o arquivo | +0,45 |
+| HSTS pronto para a lista de preload dos navegadores | +0,42 |
+| Referrer-Policy: não vaza o endereço da página para outros sites | +0,40 |
+| CAA no próprio domínio, sem depender do registro do estado | +0,38 |
+| DMARC mandando relatórios (rua=) | +0,36 |
+| Permissions-Policy: desliga câmera, microfone e afins que o site não usa | +0,34 |
+| TLS-RPT: recebe relatório quando o e-mail chega sem criptografia | +0,32 |
+| Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem | +0,30 |
+| Encarregado de dados (LGPD) indicado na página inicial | +0,28 |
+| Nenhuma imagem ou vídeo por http://: cada arquivo tira 10% | +0,26 |
+| HSTS longo: proporcional ao max-age, cheio a partir de 2 anos | +0,24 |
+| Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites | +0,22 |
+| Certificado de até 100 dias (renovação automática) | +0,21 |
+| Poucos sites de fora embutidos (vídeo, rede social, mapa): cada um tira 20% | +0,20 |
+| CSS e fontes servidos pela própria prefeitura (Google Fonts recebe o IP de quem visita): cada site de fora tira 20% | +0,19 |
+| Poucos cookies gravados só de abrir a página inicial: cada um tira 20% | +0,18 |
+| Servidores DNS em pelo menos dois provedores | +0,17 |
+| Site com IPv6 | +0,16 |
+| Não mostra nem o nome do software do servidor | +0,15 |
+| security.txt com validade (Expires) | +0,14 |
+| Redirecionamento para HTTPS permanente (301/308): o navegador nem tenta mais o HTTP | +0,13 |
+| Certificado vale com e sem www | +0,12 |
+| Cross-Origin-Resource-Policy: outro site não embute os arquivos da prefeitura | +0,11 |
+| DMARC com alinhamento estrito (adkim=s ou aspf=s) | +0,10 |
+| Cross-Origin-Embedder-Policy | +0,09 |
+| Mais de dois servidores DNS: metade com três, tudo com quatro ou mais | +0,08 |
+| CAA proíbe certificado curinga (*.dominio) | +0,07 |
+| CAA com iodef: avisa a prefeitura se alguém pedir certificado indevido | +0,06 |
 
-Vários detalhes são graduais e dão parte dos pontos, para que "quase" e "nada" não fiquem iguais:
+Cada detalhe vale um tanto diferente, do mais importante (DMARC bloqueando e-mail falso, 1,20) ao menos importante (CAA com iodef, 0,06). Não há dois detalhes com o mesmo valor: quando vários valiam 0,5 ou 0,25, configurações diferentes caíam no mesmo total por coincidência.
 
-- **Scripts de outros sites**: 0,75 sem nenhum; cada site de fora de onde a página inicial puxa script tira 0,15 (1 site: 0,6; 3 sites: 0,3; 5 ou mais: 0). Cada um é mais alguém que, se for invadido, roda código na página da prefeitura.
-- **Rastreadores**: 0,5 sem nenhum; cada rastreador encontrado tira 0,15.
-- **Sites de fora embutidos** (vídeo, rede social, mapa em `<iframe>`): 0,25 sem nenhum; cada site tira 0,05.
-- **CSS e fontes de outros sites** (Google Fonts e afins): 0,25 se vêm da própria prefeitura; cada site de fora tira 0,05.
-- **Cookies gravados só de abrir a página inicial**, antes de qualquer aceite: 0,25 sem nenhum; cada cookie tira 0,05.
-- **Servidores DNS**: além do detalhe de dois provedores, ter mais de dois servidores vale 0,05 com três e 0,1 com quatro ou mais.
-- **Imagens e vídeos por `http://`**: 0,25 sem nenhum; cada arquivo tira 0,025.
-- **DMARC**: `p=reject` vale 1 e `p=quarantine` vale 0,4, os dois multiplicados pelo `pct` (reject com pct=50 dá 0,5).
-- **jQuery**: 0,25 a partir do 3.5, 0,15 do 3.0 ao 3.4, 0,05 no 2.x e nada no 1.x.
-- **Cookies com SameSite**: proporcional à parte dos cookies que tem SameSite.
-- **HSTS longo**: proporcional ao `max-age`, até 0,25 com 2 anos ou mais (1 ano dá 0,12).
+Vários detalhes são graduais e dão só parte dos pontos, para que "quase" e "nada" não fiquem iguais:
+
+- **Scripts de outros sites**: cada site de fora de onde a página inicial puxa script tira um quinto (5 ou mais: nada). Cada um é mais alguém que, se for invadido, roda código na página da prefeitura.
+- **Rastreadores**: cada rastreador encontrado tira 30%.
+- **Sites de fora embutidos** (vídeo, rede social, mapa em `<iframe>`) e **CSS e fontes de outros sites** (Google Fonts e afins): cada site tira 20%.
+- **Cookies gravados só de abrir a página inicial**, antes de qualquer aceite: cada cookie tira 20%.
+- **Imagens e vídeos por `http://`**: cada arquivo tira 10%.
+- **DMARC**: `p=reject` vale tudo e `p=quarantine` 40%, os dois multiplicados pelo `pct` (reject com pct=50 dá metade).
+- **jQuery**: tudo a partir do 3.5, 60% do 3.0 ao 3.4, 20% no 2.x e nada no 1.x.
+- **Cookies com SameSite**: proporcional à parte dos cookies que tem.
+- **HSTS longo**: proporcional ao `max-age`, inteiro com 2 anos ou mais (1 ano dá metade).
+- **Servidores DNS**: mais de dois dá metade com três e tudo com quatro ou mais.
 
 Mesmo assim sobram empates: são, quase sempre, prefeituras no mesmo servidor ou na mesma plataforma de uma empresa, com o site montado igual. Aí não há diferença técnica a medir e quem decide é a população.
 

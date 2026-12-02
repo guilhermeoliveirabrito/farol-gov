@@ -417,7 +417,7 @@ def test_repescagem_do_dns_nao_refaz_a_visita():
 
 
 def test_detalhes():
-    from farol.nota import DETALHES, detalhes_feitos, detalhes_obtidos, pontos_de_detalhe
+    from farol.nota import DETALHES, PONTOS_DETALHE, detalhes_feitos, detalhes_obtidos, pontos_de_detalhe
 
     checks = {
         "tls": {"status": "pass", "detalhe": "TLSv1.3"},
@@ -445,25 +445,31 @@ def test_detalhes():
         "conteudo_misto": {"status": "pass", "detalhe": "nenhum recurso carregado sem criptografia; scripts de 2 site(s) de fora, todos com SRI; jQuery 1.12.4"},
         "hsts": {"status": "pass", "detalhe": "max-age=31536000"},
     }
-    assert detalhes_obtidos(com_scripts) == {"scripts_de_fora": 0.45, "sri": 0.25, "sem_midia_http": 0.25, "hsts_idade": 0.12}
-    # jquery 3.4 e quase la; 1.x nao ganha nada
-    assert detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.4.1"}})["jquery_atual"] == 0.15
+    P = PONTOS_DETALHE
+    assert detalhes_obtidos(com_scripts) == {
+        "scripts_de_fora": round(P["scripts_de_fora"] * 0.6, 2),
+        "sri": P["sri"],
+        "sem_midia_http": P["sem_midia_http"],
+        "hsts_idade": round(P["hsts_idade"] * 0.5, 2),
+    }
+    # jquery 3.4 e quase la (60%); 1.x nao ganha nada
+    assert detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.4.1"}})["jquery_atual"] == round(P["jquery_atual"] * 0.6, 2)
     assert "jquery_atual" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 1.12.4"}})
-    # 4 imagens por http tiram 0,1
-    assert detalhes_obtidos({"conteudo_misto": {"status": "warn", "detalhe": "4 imagem(ns) ou midia(s) por http://; nenhum script de fora"}})["sem_midia_http"] == 0.15
-    # DMARC: quarantine vale 0,4; pct corta proporcional
-    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=quarantine"}})["dmarc_reject"] == 0.4
-    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=reject; pct=50"}})["dmarc_reject"] == 0.5
+    # 4 imagens por http tiram 40%
+    assert detalhes_obtidos({"conteudo_misto": {"status": "warn", "detalhe": "4 imagem(ns) ou midia(s) por http://; nenhum script de fora"}})["sem_midia_http"] == round(P["sem_midia_http"] * 0.6, 2)
+    # DMARC: quarantine vale 40%; pct corta proporcional
+    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=quarantine"}})["dmarc_reject"] == round(P["dmarc_reject"] * 0.4, 2)
+    assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=reject; pct=50"}})["dmarc_reject"] == round(P["dmarc_reject"] * 0.5, 2)
     # metade dos cookies sem SameSite, metade dos pontos
-    assert detalhes_obtidos({"cookies": {"status": "pass", "detalhe": "4 cookie(s) com Secure e HttpOnly; 2 sem SameSite"}})["cookies_samesite"] == 0.12
-    # cada rastreador tira 0,15; cada site embutido tira 0,05
-    # 2 cookies tiram 0,1; 3 servidores DNS dao metade do detalhe
-    assert detalhes_obtidos({"cookies": {"status": "fail", "detalhe": "1 de 2 cookie(s) sem Secure: x"}})["cookies_na_entrada"] == 0.15
-    assert detalhes_obtidos({"dnssec": {"status": "fail", "detalhe": "sem DNSSEC; 3 servidores DNS em 1 provedor(es)"}})["dns_redundante"] == 0.05
+    assert detalhes_obtidos({"cookies": {"status": "pass", "detalhe": "4 cookie(s) com Secure e HttpOnly; 2 sem SameSite"}})["cookies_samesite"] == round(P["cookies_samesite"] * 0.5, 2)
+    # 2 cookies tiram 40%; 3 servidores DNS dao metade do detalhe
+    assert detalhes_obtidos({"cookies": {"status": "fail", "detalhe": "1 de 2 cookie(s) sem Secure: x"}})["cookies_na_entrada"] == round(P["cookies_na_entrada"] * 0.6, 2)
+    assert detalhes_obtidos({"dnssec": {"status": "fail", "detalhe": "sem DNSSEC; 3 servidores DNS em 1 provedor(es)"}})["dns_redundante"] == round(P["dns_redundante"] * 0.5, 2)
     # DKIM conta mesmo com SPF ruim
-    assert detalhes_obtidos({"spf": {"status": "warn", "detalhe": "~all; DKIM no seletor selector1"}}) == {"dkim": 0.5}
+    assert detalhes_obtidos({"spf": {"status": "warn", "detalhe": "~all; DKIM no seletor selector1"}}) == {"dkim": P["dkim"]}
+    # cada rastreador tira 30%; cada site embutido tira 20%
     rastro = {"privacidade": {"status": "fail", "detalhe": "rastreadores: Google Analytics, Facebook; sem link de privacidade; sem encarregado na pagina; 3 site(s) de fora embutido(s)"}}
-    assert detalhes_obtidos(rastro) == {"sem_rastreadores": 0.2, "iframes_de_fora": 0.1}
+    assert detalhes_obtidos(rastro) == {"sem_rastreadores": round(P["sem_rastreadores"] * 0.4, 2), "iframes_de_fora": round(P["iframes_de_fora"] * 0.4, 2)}
     assert "scripts_de_fora" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; scripts de 6 site(s) de fora"}})
     assert "jquery_atual" in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.7.1"}})
     assert "jquery_atual" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery sem versao"}})

@@ -437,7 +437,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2200954,Aroeiras do Itaim,PI,,www.aroeirasdoitaim.pi.gov.br,sem site no Wikidata
 2201002,Arraial,PI,,www.arraial.pi.gov.br,sem site no Wikidata
 2201150,Baixa Grande do Ribeiro,PI,,www.baixagrandedoribeiro.pi.gov.br,sem site no Wikidata
-2201176,Barra d'Alcântara,PI,,www.barradalcantara.pi.gov.br,sem site no Wikidata
 2201309,Barreiras do Piauí,PI,,www.barreirasdopiaui.pi.gov.br,sem site no Wikidata
 2201408,Barro Duro,PI,,www.barroduro.pi.gov.br,sem site no Wikidata
 2201507,Batalha,PI,,www.batalha.pi.gov.br,sem site no Wikidata
@@ -479,7 +478,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2203255,Curralinhos,PI,,www.curralinhos.pi.gov.br,sem site no Wikidata
 2203305,Demerval Lobão,PI,,www.demervallobao.pi.gov.br,sem site no Wikidata
 2203354,Dirceu Arcoverde,PI,,www.dirceuarcoverde.pi.gov.br,sem site no Wikidata
-2203404,Dom Expedito Lopes,PI,,www.domexpeditolopes.pi.gov.br,sem site no Wikidata
 2203420,Domingos Mourão,PI,,www.domingosmourao.pi.gov.br,sem site no Wikidata
 2203453,Dom Inocêncio,PI,,www.dominocencio.pi.gov.br,sem site no Wikidata
 2203602,Eliseu Martins,PI,,www.eliseumartins.pi.gov.br,sem site no Wikidata
@@ -516,12 +514,10 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2205607,Landri Sales,PI,,www.landrisales.pi.gov.br,sem site no Wikidata
 2205706,Luís Correia,PI,,www.luiscorreia.pi.gov.br,sem site no Wikidata
 2205805,Luzilândia,PI,,www.luzilandia.pi.gov.br,sem site no Wikidata
-2205854,Madeiro,PI,,www.madeiro.pi.gov.br,sem site no Wikidata
 2205904,Manoel Emídio,PI,,www.manoelemidio.pi.gov.br,sem site no Wikidata
 2205953,Marcolândia,PI,,www.marcolandia.pi.gov.br,sem site no Wikidata
 2206001,Marcos Parente,PI,,www.marcosparente.pi.gov.br,sem site no Wikidata
 2206050,Massapê do Piauí,PI,,www.massapedopiaui.pi.gov.br,sem site no Wikidata
-2206100,Matias Olímpio,PI,,www.matiasolimpio.pi.gov.br,sem site no Wikidata
 2206209,Miguel Alves,PI,,www.miguelalves.pi.gov.br,sem site no Wikidata
 2206308,Miguel Leão,PI,,www.miguelleao.pi.gov.br,sem site no Wikidata
 2206357,Milton Brandão,PI,,www.miltonbrandao.pi.gov.br,sem site no Wikidata
@@ -541,9 +537,8 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2207355,Pajeú do Piauí,PI,,www.pajeudopiaui.pi.gov.br,sem site no Wikidata
 2207504,Palmeirais,PI,,palmeirais.pi.gov.br,sem site no Wikidata
 2207553,Paquetá,PI,,www.paqueta.pi.gov.br,sem site no Wikidata
-2207603,Parnaguá,PI,,www.parnagua.pi.gov.br,sem site no Wikidata
+2207603,Parnaguá,PI,,parnagua.pi.gov.br,sem site no Wikidata
 2207777,Patos do Piauí,PI,,www.patosdopiaui.pi.gov.br,sem site no Wikidata
-2207793,Pau d'Arco do Piauí,PI,,www.paudarcodopiaui.pi.gov.br,sem site no Wikidata
 2207801,Paulistana,PI,,www.paulistana.pi.gov.br,sem site no Wikidata
 2207850,Pavussu,PI,,www.pavussu.pi.gov.br,sem site no Wikidata
 2207900,Pedro II,PI,,www.pedroii.pi.gov.br,sem site no Wikidata
@@ -1120,7 +1115,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2902104,Araci,BA,www.araci-ba.org,www.araci.ba.gov.br,fora do .gov.br
 2902609,Baixa Grande,BA,www.baixagrande.net,www.baixagrande.ba.gov.br,fora do .gov.br
 2903102,Barra do Rocha,BA,www.barradorocha.ba.io.org.br,www.barradorocha.ba.gov.br,fora do .gov.br
-2903201,Barreiras,BA,www.barreiras.ba.gov.br,barreiras.ba.gov.br,domínio do Wikidata não existe no DNS
 2903235,Barro Alto,BA,,www.barroalto.ba.gov.br,sem site no Wikidata
 2903300,Barro Preto,BA,www.barropreto.ba.io.org.br,www.barropreto.ba.gov.br,fora do .gov.br
 2903409,Belmonte,BA,,www.belmonte.ba.gov.br,sem site no Wikidata
@@ -1146,11 +1140,11 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2908200,Conceição da Feira,BA,,www.conceicaodafeira.ba.gov.br,sem site no Wikidata
 2908309,Conceição do Almeida,BA,,www.conceicaodoalmeida.ba.gov.br,sem site no Wikidata
 2908507,Conceição do Jacuípe,BA,,www.conceicaodojacuipe.ba.gov.br,sem site no Wikidata
-2908606,Conde,BA,,www.conde.ba.gov.br,sem site no Wikidata
+2908606,Conde,BA,,conde.ba.gov.br,sem site no Wikidata
 2908705,Condeúba,BA,,www.condeuba.ba.gov.br,sem site no Wikidata
 2908804,Contendas do Sincorá,BA,,www.contendasdosincora.ba.gov.br,sem site no Wikidata
 2908903,Coração de Maria,BA,,www.coracaodemaria.ba.gov.br,sem site no Wikidata
-2909000,Cordeiros,BA,,www.cordeiros.ba.gov.br,sem site no Wikidata
+2909000,Cordeiros,BA,,cordeiros.ba.gov.br,sem site no Wikidata
 2909109,Coribe,BA,,www.coribe.ba.gov.br,sem site no Wikidata
 2909208,Coronel João Sá,BA,,www.coroneljoaosa.ba.gov.br,sem site no Wikidata
 2909406,Cotegipe,BA,,www.cotegipe.ba.gov.br,sem site no Wikidata
@@ -1158,7 +1152,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2910008,Dário Meira,BA,,www.dariomeira.ba.gov.br,sem site no Wikidata
 2910305,Elísio Medrado,BA,www.elisiomedrado.ba.io.org.br,www.elisiomedrado.ba.gov.br,fora do .gov.br
 2910404,Encruzilhada,BA,,www.encruzilhada.ba.gov.br,sem site no Wikidata
-2910503,Entre Rios,BA,,www.entrerios.ba.gov.br,sem site no Wikidata
+2910503,Entre Rios,BA,,entrerios.ba.gov.br,sem site no Wikidata
 2910602,Esplanada,BA,,www.esplanada.ba.gov.br,sem site no Wikidata
 2910776,Feira da Mata,BA,,www.feiradamata.ba.gov.br,sem site no Wikidata
 2910859,Filadélfia,BA,,www.filadelfia.ba.gov.br,sem site no Wikidata
@@ -1383,7 +1377,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 3120102,Couto de Magalhães de Minas,MG,,www.coutodemagalhaesdeminas.mg.gov.br,sem site no Wikidata
 3120151,Crisólita,MG,,www.crisolita.mg.gov.br,sem site no Wikidata
 3120300,Cristália,MG,,www.cristalia.mg.gov.br,sem site no Wikidata
-3121258,Delta,MG,,www.delta.mg.gov.br,sem site no Wikidata
+3121258,Delta,MG,,delta.mg.gov.br,sem site no Wikidata
 3121407,Desterro de Entre Rios,MG,,www.desterrodeentrerios.mg.gov.br,sem site no Wikidata
 3121803,Dionísio,MG,,www.dionisio.mg.gov.br,sem site no Wikidata
 3122207,Divinolândia de Minas,MG,,www.divinolandiademinas.mg.gov.br,sem site no Wikidata
@@ -1518,9 +1512,8 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 3302700,Maricá,RJ,conhecamarica.com.br,www.marica.rj.gov.br,fora do .gov.br
 3303302,Niterói,RJ,www.prefeituradeniteroi.org,www.niteroi.rj.gov.br,fora do .gov.br
 3303807,Paraty,RJ,www.pmparaty.rj.gov.br,www.paraty.rj.gov.br,domínio do Wikidata não existe no DNS
-3303856,Paty do Alferes,RJ,www.patydoalferes.rj.gov.br,patydoalferes.rj.gov.br,domínio do Wikidata não existe no DNS
 3304524,Rio das Ostras,RJ,,www.riodasostras.rj.gov.br,sem site no Wikidata
-3304557,Rio de Janeiro,RJ,riotur.rio,prefeitura.rio,correção manual: o Wikidata aponta o site de turismo (riotur.rio)
+3304557,Rio de Janeiro,RJ,www.rio.rj.gov.br,prefeitura.rio,correção manual: o Wikidata aponta o site de turismo (riotur.rio)
 3515004,Embu das Artes,SP,www.embu.sp.gov.br,www.embudasartes.sp.gov.br,domínio do Wikidata não existe no DNS
 3518800,Guarulhos,SP,www.guarulhos.sp.leg.br,www.guarulhos.sp.gov.br,site da câmara municipal (.leg.br)
 3520905,Ipaussu,SP,,www.ipaussu.sp.gov.br,sem site no Wikidata
@@ -1952,6 +1945,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 5212956,Matrinchã,GO,,www.matrincha.go.gov.br,sem site no Wikidata
 5213004,Maurilândia,GO,,www.maurilandia.go.gov.br,sem site no Wikidata
 5213053,Mimoso de Goiás,GO,,www.mimosodegoias.go.gov.br,sem site no Wikidata
+5213087,Minaçu,GO,www.minacunet.com,www.minacu.go.gov.br,fora do .gov.br
 5213400,Moiporá,GO,,www.moipora.go.gov.br,sem site no Wikidata
 5213707,Montes Claros de Goiás,GO,,www.montesclarosdegoias.go.gov.br,sem site no Wikidata
 5213772,Montividiu do Norte,GO,,www.montividiudonorte.go.gov.br,sem site no Wikidata

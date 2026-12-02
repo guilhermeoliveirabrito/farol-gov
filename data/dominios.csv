@@ -711,7 +711,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2902906,Barra do Choça,BA,www.barradochoca.ba.gov.br,-14.8808,-40.5789,36539,
 2903003,Barra do Mendes,BA,barradomendes.ba.gov.br,-11.81,-42.0589,13836,
 2903102,Barra do Rocha,BA,www.barradorocha.ba.gov.br,-14.2108,-39.6019,9690,inferido
-2903201,Barreiras,BA,barreiras.ba.gov.br,-12.1528,-44.99,171634,inferido
+2903201,Barreiras,BA,www.barreiras.ba.gov.br,-12.1528,-44.99,171634,
 2903276,Barrocas,BA,www.barrocas.ba.gov.br,-11.5289,-39.0778,15203,
 2903300,Barro Preto,BA,www.barropreto.ba.gov.br,-14.81,-39.4708,10601,inferido
 2903508,Belo Campo,BA,www.belocampo.ba.gov.br,-15.0378,-41.26,18412,
@@ -1728,7 +1728,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3303609,Paracambi,RJ,paracambi.rj.gov.br,-22.6108,-43.7089,41375,
 3303708,Paraíba do Sul,RJ,www.paraibadosul.rj.gov.br,-22.1619,-43.2928,42063,
 3303807,Paraty,RJ,www.paraty.rj.gov.br,-23.2194,-44.7147,47668,inferido
-3303856,Paty do Alferes,RJ,patydoalferes.rj.gov.br,-22.4289,-43.4189,29619,inferido
+3303856,Paty do Alferes,RJ,www.patydoalferes.rj.gov.br,-22.4289,-43.4189,29619,
 3303906,Petrópolis,RJ,www.petropolis.rj.gov.br,-22.505,-43.1789,278881,
 3303955,Pinheiral,RJ,www.pinheiral.rj.gov.br,-22.5128,-44.0008,24298,
 3304003,Piraí,RJ,www.pirai.rj.gov.br,-22.6287,-43.8982,27474,
@@ -3598,7 +3598,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 5212303,Leopoldo de Bulhões,GO,www.leopoldodebulhoes.go.gov.br,-16.6189,-48.7439,8745,
 5212501,Luziânia,GO,www.luziania.go.gov.br,-16.2528,-47.95,221262,
 5212709,Mambaí,GO,www.mambai.go.gov.br,-14.4878,-46.1128,8124,inferido
-5213087,Minaçu,GO,www.minacunet.com,-13.5328,-48.22,27075,
+5213087,Minaçu,GO,www.minacu.go.gov.br,-13.5328,-48.22,27075,inferido
 5213103,Mineiros,GO,www.mineiros.go.gov.br,-17.5689,-52.5508,74999,
 5213756,Montividiu,GO,www.montividiu.go.gov.br,-17.4439,-51.175,12521,
 5213806,Morrinhos,GO,morrinhos.go.gov.br,-17.7319,-49.1008,51351,
@@ -4045,7 +4045,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2200954,Aroeiras do Itaim,PI,www.aroeirasdoitaim.pi.gov.br,-7.2801,-41.5625,2690,inferido
 2201002,Arraial,PI,www.arraial.pi.gov.br,-6.655,-42.5319,4520,inferido
 2201150,Baixa Grande do Ribeiro,PI,www.baixagrandedoribeiro.pi.gov.br,-7.85,-45.2139,13272,inferido
-2201176,Barra d'Alcântara,PI,www.barradalcantara.pi.gov.br,-6.5169,-42.1139,3995,inferido
 2201309,Barreiras do Piauí,PI,www.barreirasdopiaui.pi.gov.br,-9.925,-45.475,3264,inferido
 2201408,Barro Duro,PI,www.barroduro.pi.gov.br,-5.8178,-42.5128,6640,inferido
 2201507,Batalha,PI,www.batalha.pi.gov.br,-4.0239,-42.0778,26300,inferido
@@ -4087,7 +4086,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2203255,Curralinhos,PI,www.curralinhos.pi.gov.br,-5.5828,-42.7778,4413,inferido
 2203305,Demerval Lobão,PI,www.demervallobao.pi.gov.br,-5.3578,-42.6758,16352,inferido
 2203354,Dirceu Arcoverde,PI,www.dirceuarcoverde.pi.gov.br,-9.3378,-42.4278,7054,inferido
-2203404,Dom Expedito Lopes,PI,www.domexpeditolopes.pi.gov.br,-6.9589,-41.6408,6320,inferido
 2203420,Domingos Mourão,PI,www.domingosmourao.pi.gov.br,-4.2539,-41.27,4075,inferido
 2203453,Dom Inocêncio,PI,www.dominocencio.pi.gov.br,-9.0019,-41.9739,9159,inferido
 2203602,Eliseu Martins,PI,www.eliseumartins.pi.gov.br,-8.0969,-43.6639,4377,inferido
@@ -4124,12 +4122,10 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2205607,Landri Sales,PI,www.landrisales.pi.gov.br,-7.2658,-43.93,5213,inferido
 2205706,Luís Correia,PI,www.luiscorreia.pi.gov.br,-2.8789,-41.6669,30641,inferido
 2205805,Luzilândia,PI,www.luzilandia.pi.gov.br,-3.4578,-42.37,25375,inferido
-2205854,Madeiro,PI,www.madeiro.pi.gov.br,-3.4828,-42.5039,8032,inferido
 2205904,Manoel Emídio,PI,www.manoelemidio.pi.gov.br,-8.0128,-43.8719,5209,inferido
 2205953,Marcolândia,PI,www.marcolandia.pi.gov.br,-7.4428,-40.6608,8533,inferido
 2206001,Marcos Parente,PI,www.marcosparente.pi.gov.br,-7.1208,-43.8939,4724,inferido
 2206050,Massapê do Piauí,PI,www.massapedopiaui.pi.gov.br,-7.4628,-41.1258,5218,inferido
-2206100,Matias Olímpio,PI,www.matiasolimpio.pi.gov.br,-3.7158,-42.5558,10641,inferido
 2206209,Miguel Alves,PI,www.miguelalves.pi.gov.br,-4.1658,-42.895,32150,inferido
 2206308,Miguel Leão,PI,www.miguelleao.pi.gov.br,-5.6808,-42.7389,1318,inferido
 2206357,Milton Brandão,PI,www.miltonbrandao.pi.gov.br,-4.6839,-41.4219,6542,inferido
@@ -4149,9 +4145,8 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2207355,Pajeú do Piauí,PI,www.pajeudopiaui.pi.gov.br,-7.8558,-42.8219,3000,inferido
 2207504,Palmeirais,PI,palmeirais.pi.gov.br,-5.9778,-43.0628,13264,inferido
 2207553,Paquetá,PI,www.paqueta.pi.gov.br,-7.1039,-41.7039,3813,inferido
-2207603,Parnaguá,PI,www.parnagua.pi.gov.br,-10.2269,-44.6389,10103,inferido
+2207603,Parnaguá,PI,parnagua.pi.gov.br,-10.2269,-44.6389,10103,inferido
 2207777,Patos do Piauí,PI,www.patosdopiaui.pi.gov.br,-7.6678,-41.2439,5425,inferido
-2207793,Pau d'Arco do Piauí,PI,www.paudarcodopiaui.pi.gov.br,-5.2533,-42.3881,3880,inferido
 2207801,Paulistana,PI,www.paulistana.pi.gov.br,-8.1439,-41.15,21055,inferido
 2207850,Pavussu,PI,www.pavussu.pi.gov.br,-7.9658,-43.2228,3628,inferido
 2207900,Pedro II,PI,www.pedroii.pi.gov.br,-4.4338,-41.4534,37894,inferido
@@ -4718,17 +4713,17 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2908200,Conceição da Feira,BA,www.conceicaodafeira.ba.gov.br,-12.5058,-38.9989,20800,inferido
 2908309,Conceição do Almeida,BA,www.conceicaodoalmeida.ba.gov.br,-12.8089,-39.1639,15794,inferido
 2908507,Conceição do Jacuípe,BA,www.conceicaodojacuipe.ba.gov.br,-12.3269,-38.765,35308,inferido
-2908606,Conde,BA,www.conde.ba.gov.br,-11.8139,-37.6108,26412,inferido
+2908606,Conde,BA,conde.ba.gov.br,-11.8139,-37.6108,26412,inferido
 2908705,Condeúba,BA,www.condeuba.ba.gov.br,-14.895,-41.9689,17053,inferido
 2908804,Contendas do Sincorá,BA,www.contendasdosincora.ba.gov.br,-13.7628,-41.0408,4333,inferido
 2908903,Coração de Maria,BA,www.coracaodemaria.ba.gov.br,-12.2328,-38.75,26692,inferido
-2909000,Cordeiros,BA,www.cordeiros.ba.gov.br,-15.0389,-41.935,7546,inferido
+2909000,Cordeiros,BA,cordeiros.ba.gov.br,-15.0389,-41.935,7546,inferido
 2909109,Coribe,BA,www.coribe.ba.gov.br,-13.8289,-44.4539,13990,inferido
 2909208,Coronel João Sá,BA,www.coroneljoaosa.ba.gov.br,-10.2839,-37.9258,17056,inferido
 2909406,Cotegipe,BA,www.cotegipe.ba.gov.br,-12.0278,-44.2578,13063,inferido
 2910008,Dário Meira,BA,www.dariomeira.ba.gov.br,-14.4358,-39.9078,15222,inferido
 2910404,Encruzilhada,BA,www.encruzilhada.ba.gov.br,-15.5308,-40.9089,19107,inferido
-2910503,Entre Rios,BA,www.entrerios.ba.gov.br,-11.9419,-38.0839,38098,inferido
+2910503,Entre Rios,BA,entrerios.ba.gov.br,-11.9419,-38.0839,38098,inferido
 2910602,Esplanada,BA,www.esplanada.ba.gov.br,-11.7958,-37.945,37902,inferido
 2910776,Feira da Mata,BA,www.feiradamata.ba.gov.br,-14.2069,-44.2808,5631,inferido
 2910859,Filadélfia,BA,www.filadelfia.ba.gov.br,-10.7408,-40.1328,17897,inferido
@@ -4931,7 +4926,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3120102,Couto de Magalhães de Minas,MG,www.coutodemagalhaesdeminas.mg.gov.br,-18.0708,-43.4708,4245,inferido
 3120151,Crisólita,MG,www.crisolita.mg.gov.br,-17.2369,-40.9119,5265,inferido
 3120300,Cristália,MG,www.cristalia.mg.gov.br,-16.8,-42.8619,5121,inferido
-3121258,Delta,MG,www.delta.mg.gov.br,-19.9769,-47.7708,10494,inferido
+3121258,Delta,MG,delta.mg.gov.br,-19.9769,-47.7708,10494,inferido
 3121407,Desterro de Entre Rios,MG,www.desterrodeentrerios.mg.gov.br,-20.66,-44.3328,7653,inferido
 3121803,Dionísio,MG,www.dionisio.mg.gov.br,-19.8428,-42.7769,6847,inferido
 3122207,Divinolândia de Minas,MG,www.divinolandiademinas.mg.gov.br,-18.8039,-42.5978,6516,inferido

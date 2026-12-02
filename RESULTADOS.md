@@ -1,8 +1,8 @@
 # Resultados
 
-Varredura de 2026-12-01. 5444 domínios verificados, 5050 acessíveis (394 não responderam e ficaram fora da nota).
+Varredura de 2026-12-02. 5439 domínios verificados, 5092 acessíveis (347 não responderam e ficaram fora da nota).
 
-52 municípios acessíveis ficaram fora do ranking porque o domínio cadastrado precisa de revisão (fora do `.gov.br` ou repetido em mais de um município). Lista em [data/revisar_wikidata.csv](data/revisar_wikidata.csv).
+48 municípios acessíveis ficaram fora do ranking porque o domínio cadastrado precisa de revisão (fora do `.gov.br` ou repetido em mais de um município). Lista em [data/revisar_wikidata.csv](data/revisar_wikidata.csv).
 
 Metodologia: [docs/metodologia.md](docs/metodologia.md). Dados completos: [data/resultados/latest.json](data/resultados/latest.json).
 
@@ -11,31 +11,31 @@ Metodologia: [docs/metodologia.md](docs/metodologia.md). Dados completos: [data/
 | Conceito | Municípios | % |
 |---|---|---|
 | A | 30 | 0.6% |
-| B | 397 | 7.9% |
-| C | 3209 | 64.2% |
-| D | 1272 | 25.5% |
-| F | 90 | 1.8% |
+| B | 398 | 7.9% |
+| C | 3224 | 63.9% |
+| D | 1294 | 25.7% |
+| F | 98 | 1.9% |
 
 ## Adoção de cada item
 
 | Item | Atende | Parcial |
 |---|---|---|
-| HTTPS com certificado válido | 94.9% | 2.1% |
-| HTTP redireciona para HTTPS | 66.7% | 0.0% |
-| TLS 1.2 ou superior | 99.5% | 0.0% |
-| Recusa TLS 1.0 e 1.1 | 68.5% | 0.0% |
-| HSTS (1 ano ou mais) | 28.0% | 2.1% |
-| Headers de segurança | 32.0% | 19.5% |
-| Sem conteúdo misto | 92.3% | 3.4% |
-| Cookies com Secure e HttpOnly | 67.0% | 4.7% |
+| HTTPS com certificado válido | 93.4% | 3.3% |
+| HTTP redireciona para HTTPS | 66.8% | 0.0% |
+| TLS 1.2 ou superior | 99.2% | 0.0% |
+| Recusa TLS 1.0 e 1.1 | 67.9% | 0.0% |
+| HSTS (1 ano ou mais) | 27.7% | 2.1% |
+| Headers de segurança | 31.7% | 19.3% |
+| Sem conteúdo misto | 92.0% | 3.5% |
+| Cookies com Secure e HttpOnly | 66.6% | 4.7% |
 | security.txt | 0.4% | 0.0% |
-| Não mostra a versão do software | 65.9% | 0.0% |
+| Não mostra a versão do software | 66.2% | 0.0% |
 | DNSSEC | 1.9% | 0.0% |
-| CAA (quem pode emitir certificado) | 25.7% | 0.0% |
+| CAA (quem pode emitir certificado) | 25.4% | 0.0% |
 | SPF | 87.9% | 7.8% |
-| DMARC bloqueando e-mail falso | 28.9% | 37.2% |
+| DMARC bloqueando e-mail falso | 29.4% | 36.8% |
 | E-mail com TLS obrigatório (MTA-STS) | 0.3% | 0.2% |
-| Privacidade (LGPD) na página inicial | 28.9% | 58.7% |
+| Privacidade (LGPD) na página inicial | 28.5% | 59.0% |
 
 ## Ranking por estado
 
@@ -46,27 +46,27 @@ Metodologia: [docs/metodologia.md](docs/metodologia.md). Dados completos: [data/
 | 3 | PA | 67.7 | 126 |
 | 4 | CE | 66.1 | 181 |
 | 5 | RR | 66.0 | 13 |
-| 6 | GO | 65.2 | 232 |
-| 7 | AP | 65.0 | 14 |
-| 8 | PR | 63.9 | 299 |
+| 6 | AP | 65.5 | 14 |
+| 7 | GO | 65.3 | 233 |
+| 8 | PR | 64.0 | 298 |
 | 9 | RO | 62.9 | 42 |
 | 10 | BA | 61.6 | 411 |
 | 11 | AM | 60.8 | 56 |
-| 12 | ES | 60.3 | 70 |
-| 13 | RN | 60.1 | 165 |
-| 14 | RJ | 59.8 | 89 |
+| 12 | RN | 60.2 | 165 |
+| 13 | ES | 59.7 | 70 |
+| 14 | RJ | 59.5 | 88 |
 | 15 | PE | 59.0 | 181 |
 | 16 | MA | 58.4 | 200 |
-| 17 | AL | 57.9 | 100 |
+| 17 | AL | 57.8 | 100 |
 | 18 | SP | 57.7 | 632 |
 | 19 | TO | 57.7 | 121 |
 | 20 | MS | 57.3 | 76 |
 | 21 | MT | 56.8 | 141 |
 | 22 | RS | 56.8 | 429 |
-| 23 | MG | 56.6 | 846 |
-| 24 | SC | 56.2 | 98 |
-| 25 | PI | 55.2 | 164 |
-| 26 | PB | 53.1 | 217 |
+| 23 | MG | 56.1 | 846 |
+| 24 | SC | 54.9 | 138 |
+| 25 | PI | 54.5 | 171 |
+| 26 | PB | 53.0 | 217 |
 
 ## Top 20 municípios
 
@@ -97,51 +97,51 @@ Metodologia: [docs/metodologia.md](docs/metodologia.md). Dados completos: [data/
 
 | Item | Erros | Motivo mais comum |
 |---|---|---|
-| https | 420 | timeout |
-| redirect | 378 | timeout |
-| tls | 420 | timeout |
-| tls_antigo | 421 | timeout |
-| hsts | 15 | dominio nao resolve |
-| headers | 433 | timeout |
-| conteudo_misto | 467 | timeout |
-| cookies | 433 | timeout |
-| security_txt | 26 | dominio nao resolve |
-| versao_exposta | 433 | timeout |
-| dnssec | 22 | dominio nao resolve |
+| https | 389 | timeout |
+| redirect | 337 | timeout |
+| tls | 389 | timeout |
+| tls_antigo | 390 | timeout |
+| hsts | 14 | dominio nao resolve |
+| headers | 376 | timeout |
+| conteudo_misto | 411 | timeout |
+| cookies | 376 | timeout |
+| security_txt | 33 | timeout |
+| versao_exposta | 376 | timeout |
+| dnssec | 40 | LifetimeTimeout |
 | caa | 6 | NoNameservers |
 | spf | 7 | NoNameservers |
 | dmarc | 7 | NoNameservers |
 | email_tls | 7 | NoNameservers |
-| privacidade | 475 | timeout |
+| privacidade | 435 | timeout |
 
-Comparação com a varredura de 2026-11-30: 4809 cidades mudaram de posição.
+Comparação com a varredura de 2026-11-30: 4821 cidades mudaram de posição.
 
 ## Quem mais subiu
 
 | Município | UF | Posição | Variação |
 |---|---|---|---|
-| Santana | AP | 4716º → 894º | ↑ 3822 |
-| Alto Alegre do Maranhão | MA | 4794º → 1960º | ↑ 2834 |
-| Governador Archer | MA | 4794º → 1960º | ↑ 2834 |
-| Conceição da Feira | BA | 3563º → 1645º | ↑ 1918 |
-| Meridiano | SP | 3367º → 1650º | ↑ 1717 |
-| Birigui | SP | 4862º → 3219º | ↑ 1643 |
-| Sairé | PE | 3413º → 2064º | ↑ 1349 |
-| Lagoa Grande | PE | 3407º → 2062º | ↑ 1345 |
-| São Benedito do Sul | PE | 3438º → 2102º | ↑ 1336 |
-| Varzelândia | MG | 3502º → 2192º | ↑ 1310 |
+| Santana | AP | 4716º → 887º | ↑ 3829 |
+| Alto Alegre do Maranhão | MA | 4794º → 1859º | ↑ 2935 |
+| Governador Archer | MA | 4794º → 1859º | ↑ 2935 |
+| Conceição da Feira | BA | 3563º → 1638º | ↑ 1925 |
+| Meridiano | SP | 3367º → 1734º | ↑ 1633 |
+| Birigui | SP | 4862º → 3274º | ↑ 1588 |
+| Sairé | PE | 3413º → 1915º | ↑ 1498 |
+| Lagoa Grande | PE | 3407º → 1918º | ↑ 1489 |
+| São Benedito do Sul | PE | 3438º → 1963º | ↑ 1475 |
+| Varzelândia | MG | 3502º → 2100º | ↑ 1402 |
 
 ## Quem mais caiu
 
 | Município | UF | Posição | Variação |
 |---|---|---|---|
-| Ipê | RS | 847º → 4922º | ↓ 4075 |
-| Mesquita | RJ | 2237º → 3878º | ↓ 1641 |
-| Lajedo | PE | 781º → 2052º | ↓ 1271 |
-| Parnamirim | PE | 786º → 2052º | ↓ 1266 |
-| Naque | MG | 3129º → 4390º | ↓ 1261 |
-| Machados | PE | 843º → 2064º | ↓ 1221 |
-| Apodi | RN | 427º → 1130º | ↓ 703 |
-| Jaboatão dos Guararapes | PE | 417º → 1037º | ↓ 620 |
-| Porto Calvo | AL | 3961º → 4569º | ↓ 608 |
-| Camaquã | RS | 4230º → 4792º | ↓ 562 |
+| Ipê | RS | 847º → 4947º | ↓ 4100 |
+| Naque | MG | 3129º → 4846º | ↓ 1717 |
+| Mesquita | RJ | 2237º → 3846º | ↓ 1609 |
+| Morada Nova de Minas | MG | 2616º → 3928º | ↓ 1312 |
+| Pingo-d'Água | MG | 2616º → 3928º | ↓ 1312 |
+| Santana do Riacho | MG | 2616º → 3928º | ↓ 1312 |
+| Caeté | MG | 2699º → 4008º | ↓ 1309 |
+| Joanésia | MG | 2699º → 4008º | ↓ 1309 |
+| Felixlândia | MG | 2699º → 3915º | ↓ 1216 |
+| Senador Cortes | MG | 2699º → 3915º | ↓ 1216 |

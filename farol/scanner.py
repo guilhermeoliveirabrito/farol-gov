@@ -8,7 +8,7 @@ from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
-from .checks import ERROR, Resultado
+from .checks import ERROR, PASS, WARN, Resultado
 from .checks import dns as checks_dns
 from .checks import web as checks_web
 from .dominios import Entidade, alternativo, coordenada, dominio_email, fora_do_gov_br
@@ -123,12 +123,16 @@ def preparar(entidade, resolver):
 
 
 def _com_dkim(spf, email, resolver):
-    """DKIM vai de carona no detalhe do SPF (os dois dizem quem pode mandar e-mail
-    pela prefeitura). Nao muda o status do SPF: so vira ponto de detalhe."""
+    """DKIM e a conta de consultas do SPF vao de carona no detalhe do SPF (tudo diz quem
+    pode mandar e-mail pela prefeitura). Nao muda o status do SPF: so vira detalhe."""
+    detalhe = spf.detalhe
+    if spf.status in (PASS, WARN):
+        n = checks_dns.consultas_spf(email, resolver)
+        detalhe += f"; passa de {checks_dns.LIMITE_SPF} consultas DNS (invalido)" if n > checks_dns.LIMITE_SPF else f"; {n} consulta(s) DNS"
     seletor = checks_dns.achar_dkim(email, resolver)
-    if not seletor:
-        return spf
-    return Resultado("spf", spf.status, f"{spf.detalhe}; DKIM no seletor {seletor}")
+    if seletor:
+        detalhe += f"; DKIM no seletor {seletor}"
+    return Resultado("spf", spf.status, detalhe)
 
 
 def visitar(prep, cliente):

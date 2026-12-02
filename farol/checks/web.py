@@ -293,13 +293,66 @@ def versao_jquery(html):
     return ".".join(map(str, min(versoes))) if versoes else ""
 
 
+# bibliotecas com XSS publicado. Versao que nao aparece no endereco fica de fora:
+# so entra quem da pra provar que esta na versao com falha. O ?ver= do bootstrap nao
+# vale (tema de WordPress poe ali a versao do tema), so o do jquery ui do proprio WP
+BIBLIOTECAS = (
+    # (nome, regex no endereco do script com a versao no grupo 1, versao tem falha?)
+    (
+        "jQuery UI",
+        re.compile(r"jquery[-.]?ui[^/]*?[-.@/](\d+\.\d+\.\d+)|jqueryui/(\d+\.\d+\.\d+)/|/jquery/ui/[^?]*\?ver=(\d+\.\d+\.\d+)", re.I),
+        lambda v: v < (1, 13, 2),  # CVE-2021-41182/41183/41184 e CVE-2022-31160
+    ),
+    (
+        "Bootstrap",
+        re.compile(r"bootstrap[-.@/](\d+\.\d+\.\d+)[^\s\"']*?\.js|/bootstrap/(\d+\.\d+\.\d+)/[^\s\"']*?\.js", re.I),
+        lambda v: v < (3, 4, 1) or (4, 0, 0) <= v < (4, 3, 1),  # CVE-2019-8331 e as de 2018
+    ),
+    (
+        "AngularJS",
+        re.compile(r"angular(?:js)?[-.@/](1\.\d+\.\d+)|/angular\.js/(1\.\d+\.\d+)/", re.I),
+        lambda v: True,  # a serie 1.x acabou em 2021 e tem XSS sem correcao
+    ),
+)
+
+
+def bibliotecas_com_falha(html):
+    achadas = {}
+    for src in SRC_SCRIPT.findall(html):
+        for nome, regex, falha in BIBLIOTECAS:
+            m = regex.search(src)
+            if not m:
+                continue
+            texto = next(g for g in m.groups() if g)
+            v = tuple(int(x) for x in texto.split("."))
+            if falha(v) and (nome not in achadas or v < achadas[nome][0]):
+                achadas[nome] = (v, texto)
+    return [f"{nome} {texto}" for nome, (_, texto) in sorted(achadas.items())]
+
+
+LINK_HTTP = re.compile(r"<a\b[^>]*?\shref\s*=\s*[\"']?http://([^/\"'>\s:?#]+)", re.I)
+
+
+def links_internos_http(html, url):
+    """Links da pagina pra propria prefeitura ainda com http://. Sem HSTS, cada clique
+    volta pro endereco sem criptografia (e quem esta no meio do caminho pode mexer)."""
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return sum(1 for h in LINK_HTTP.findall(html) if h.lower().removeprefix("www.") == host)
+
+
 def _sobre_scripts(html, url):
     hosts, com_sri = scripts_de_fora(html, url)
     jq = versao_jquery(html)
-    jquery = "" if jq is None else f"; jQuery {jq or 'sem versao'}"
+    extra = "" if jq is None else f"; jQuery {jq or 'sem versao'}"
+    falhas = bibliotecas_com_falha(html)
+    if falhas:
+        extra += "; com falha conhecida: " + ", ".join(falhas)
+    links = links_internos_http(html, url)
+    if links:
+        extra += f"; {links} link(s) interno(s) por http"
     if not hosts:
-        return "; nenhum script de fora" + jquery
-    return f"; scripts de {len(hosts)} site(s) de fora" + (", todos com SRI" if com_sri else "") + jquery
+        return "; nenhum script de fora" + extra
+    return f"; scripts de {len(hosts)} site(s) de fora" + (", todos com SRI" if com_sri else "") + extra
 
 
 def avaliar_conteudo_misto(resp):

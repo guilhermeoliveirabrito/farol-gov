@@ -240,3 +240,28 @@ def test_dkim_nos_seletores_comuns():
     # chave revogada (p vazio) nao conta
     assert achar_dkim("x.gov.br", R({"google._domainkey.x.gov.br": ["v=DKIM1; p="]})) is None
     assert achar_dkim("x.gov.br", R({})) is None
+
+
+def test_conta_consultas_do_spf():
+    from farol.checks import dns as d
+
+    d._cache_spf.clear()
+
+    class R:
+        def __init__(self, txt):
+            self._txt = txt
+
+        def txt(self, nome):
+            return self._txt.get(nome, [])
+
+    r = R({
+        "x.gov.br": ["v=spf1 mx a:mail.x.gov.br include:_spf.google.com -all"],
+        "_spf.google.com": ["v=spf1 include:_netblocks.google.com include:_netblocks2.google.com ~all"],
+        "_netblocks.google.com": ["v=spf1 ip4:1.2.3.0/24 ~all"],
+        "_netblocks2.google.com": ["v=spf1 ip6:2001::/32 ~all"],
+    })
+    assert d.consultas_spf("x.gov.br", r) == 5
+    # include em loop nao trava e estoura o limite
+    d._cache_spf.clear()
+    loop = R({"y.gov.br": ["v=spf1 " + " ".join(f"include:s{i}.y.gov.br" for i in range(12)) + " -all"]})
+    assert d.consultas_spf("y.gov.br", loop) > d.LIMITE_SPF

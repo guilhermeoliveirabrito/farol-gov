@@ -428,7 +428,7 @@ def test_detalhes():
         "https": {"status": "pass", "detalhe": "certificado valido por mais 60 dias; certificado de 90 dias; vale com e sem www"},
         "dnssec": {"status": "fail", "detalhe": "dominio sem DNSSEC; IPv6; 4 servidores DNS em 2 provedor(es)"},
         "dmarc": {"status": "pass", "detalhe": "p=reject; com relatorios; alinhamento estrito"},
-        "spf": {"status": "pass", "detalhe": "via _spf.x: -all; DKIM no seletor google"},
+        "spf": {"status": "pass", "detalhe": "via _spf.x: -all; 4 consulta(s) DNS; DKIM no seletor google"},
         "caa": {"status": "pass", "detalhe": "2 registro(s) CAA com iodef, sem curinga"},
         "cookies": {"status": "pass", "detalhe": "a pagina inicial nao define cookies"},
         "security_txt": {"status": "pass", "detalhe": "arquivo com Contact e Expires"},
@@ -450,8 +450,14 @@ def test_detalhes():
         "scripts_de_fora": round(P["scripts_de_fora"] * 0.6, 2),
         "sri": P["sri"],
         "sem_midia_http": P["sem_midia_http"],
+        "bibliotecas_sem_falha": P["bibliotecas_sem_falha"],
+        "links_internos_https": P["links_internos_https"],
         "hsts_idade": round(P["hsts_idade"] * 0.5, 2),
     }
+    # duas bibliotecas com falha zeram; 3 links internos por http tiram 30%
+    velho = detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; com falha conhecida: Bootstrap 3.3.7, jQuery UI 1.12.1; 3 link(s) interno(s) por http"}})
+    assert "bibliotecas_sem_falha" not in velho
+    assert velho["links_internos_https"] == round(P["links_internos_https"] * 0.7, 2)
     # jquery 3.4 e quase la (60%); 1.x nao ganha nada
     assert detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 3.4.1"}})["jquery_atual"] == round(P["jquery_atual"] * 0.6, 2)
     assert "jquery_atual" not in detalhes_obtidos({"conteudo_misto": {"status": "pass", "detalhe": "x; nenhum script de fora; jQuery 1.12.4"}})

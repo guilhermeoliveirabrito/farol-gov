@@ -88,6 +88,7 @@ Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de pes
 | MTA-STS: exige criptografia no e-mail enviado para a prefeitura | +0,80 |
 | DKIM: o e-mail sai assinado (procurado nos seletores mais comuns) | +0,75 |
 | Poucos scripts de outros sites: cada site de fora tira um quinto | +0,70 |
+| Sem jQuery UI, Bootstrap ou AngularJS em versão com falha conhecida: cada uma tira metade | +0,68 |
 | Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 30% | +0,65 |
 | SPF terminando em -all: recusa quem não está na lista | +0,60 |
 | HSTS cobrindo os subdomínios | +0,55 |
@@ -100,9 +101,11 @@ Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de pes
 | DMARC mandando relatórios (rua=) | +0,36 |
 | Permissions-Policy: desliga câmera, microfone e afins que o site não usa | +0,34 |
 | TLS-RPT: recebe relatório quando o e-mail chega sem criptografia | +0,32 |
+| SPF dentro do limite de 10 consultas DNS (passou disso, quem recebe ignora o SPF) | +0,29 |
 | Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem | +0,30 |
 | Encarregado de dados (LGPD) indicado na página inicial | +0,28 |
 | Nenhuma imagem ou vídeo por http://: cada arquivo tira 10% | +0,26 |
+| Links para a própria prefeitura já com https://: cada um por http tira 10% | +0,23 |
 | HSTS longo: proporcional ao max-age, cheio a partir de 2 anos | +0,24 |
 | Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites | +0,22 |
 | Certificado de até 100 dias (renovação automática) | +0,21 |
@@ -130,6 +133,8 @@ Vários detalhes são graduais e dão só parte dos pontos, para que "quase" e "
 - **Rastreadores**: cada rastreador encontrado tira 30%.
 - **Sites de fora embutidos** (vídeo, rede social, mapa em `<iframe>`) e **CSS e fontes de outros sites** (Google Fonts e afins): cada site tira 20%.
 - **Cookies gravados só de abrir a página inicial**, antes de qualquer aceite: cada cookie tira 20%.
+- **Bibliotecas com falha conhecida**: cada uma (jQuery UI antes do 1.13.2, Bootstrap antes do 3.4.1 ou entre 4.0 e 4.3.0, qualquer AngularJS 1.x) tira metade. Só conta quando a versão aparece no endereço do script; versão escondida não é acusada.
+- **Links para a própria prefeitura com `http://`**: cada um tira 10%. Sem HSTS, o clique volta para o endereço sem criptografia.
 - **Imagens e vídeos por `http://`**: cada arquivo tira 10%.
 - **DMARC**: `p=reject` vale tudo e `p=quarantine` 40%, os dois multiplicados pelo `pct` (reject com pct=50 dá metade).
 - **jQuery**: tudo a partir do 3.5, 60% do 3.0 ao 3.4, 20% no 2.x e nada no 1.x.
@@ -138,6 +143,8 @@ Vários detalhes são graduais e dão só parte dos pontos, para que "quase" e "
 - **Servidores DNS**: mais de dois dá metade com três e tudo com quatro ou mais.
 
 Mesmo assim sobram empates: são, quase sempre, prefeituras no mesmo servidor ou na mesma plataforma de uma empresa, com o site montado igual. Aí não há diferença técnica a medir e quem decide é a população.
+
+O SPF tem as consultas DNS contadas, seguindo `include` e `redirect`. Passou de 10, a especificação (RFC 7208) manda quem recebe ignorar o registro inteiro: é como não ter SPF. Por enquanto isso só tira o detalhe; a nota base do SPF não muda.
 
 O DKIM é procurado nos seletores mais comuns (`google`, `selector1`, `default`, `mail`, `dkim`, `k1`), porque não existe jeito de listar os seletores de um domínio. Quem assina com outro seletor tem DKIM e não ganha o detalhe; se for o caso da sua prefeitura, abra uma issue com o seletor que a gente inclui.
 

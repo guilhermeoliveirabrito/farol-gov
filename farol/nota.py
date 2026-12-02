@@ -96,6 +96,7 @@ DETALHES = (
     ("mta_sts", "MTA-STS: exige criptografia no e-mail enviado para a prefeitura", 0.80),
     ("dkim", "DKIM: o e-mail sai assinado (procurado nos seletores mais comuns)", 0.75),
     ("scripts_de_fora", "Poucos scripts de outros sites: cada site de fora tira um quinto", 0.70),
+    ("bibliotecas_sem_falha", "Sem jQuery UI, Bootstrap ou AngularJS em versão com falha conhecida: cada uma tira metade", 0.68),
     ("sem_rastreadores", "Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 30%", 0.65),
     ("spf_hardfail", "SPF terminando em -all: recusa quem não está na lista", 0.60),
     ("hsts_subdominios", "HSTS cobrindo os subdomínios", 0.55),
@@ -108,9 +109,11 @@ DETALHES = (
     ("dmarc_relatorios", "DMARC mandando relatórios (rua=)", 0.36),
     ("permissions_policy", "Permissions-Policy: desliga câmera, microfone e afins que o site não usa", 0.34),
     ("tls_rpt", "TLS-RPT: recebe relatório quando o e-mail chega sem criptografia", 0.32),
+    ("spf_no_limite", "SPF dentro do limite de 10 consultas DNS (passou disso, quem recebe ignora o SPF)", 0.29),
     ("cookies_samesite", "Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem", 0.30),
     ("encarregado", "Encarregado de dados (LGPD) indicado na página inicial", 0.28),
     ("sem_midia_http", "Nenhuma imagem ou vídeo por http://: cada arquivo tira 10%", 0.26),
+    ("links_internos_https", "Links para a própria prefeitura já com https://: cada um por http tira 10%", 0.23),
     ("hsts_idade", "HSTS longo: proporcional ao max-age, cheio a partir de 2 anos", 0.24),
     ("coop", "Cross-Origin-Opener-Policy: isola a página de janelas abertas por outros sites", 0.22),
     ("cert_automatico", "Certificado de até 100 dias (renovação automática)", 0.21),
@@ -181,6 +184,10 @@ def detalhes_obtidos(checks):
         if m:
             # cada site de fora tira 0,15 dos 0,75
             ganha("scripts_de_fora", 1 - int(m.group(1)) / 5)
+        m = re.search(r"com falha conhecida: ([^;]+)", misto)
+        ganha("bibliotecas_sem_falha", 1 - 0.5 * len(m.group(1).split(", ")) if m else 1)
+        m = re.search(r"(\d+) link\(s\) interno", misto)
+        ganha("links_internos_https", 1 - (int(m.group(1)) / 10 if m else 0))
         if "todos com SRI" in misto:
             ganha("sri")
         jq = re.search(r"jQuery ([\d.]+|sem versao)", misto)
@@ -227,6 +234,9 @@ def detalhes_obtidos(checks):
             ganha("dmarc_estrito")
     if spf is not None and re.search(r"(?:^|: )-all\b", spf):
         ganha("spf_hardfail")
+    spf_qualquer = cumpre("spf", "pass", "warn")
+    if spf_qualquer is not None and "consulta(s) DNS" in spf_qualquer:
+        ganha("spf_no_limite")
     # DKIM vem no detalhe do SPF, qualquer que seja o status dele
     if "DKIM no seletor" in str((checks.get("spf") or {}).get("detalhe", "")):
         ganha("dkim")

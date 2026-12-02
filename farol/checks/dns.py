@@ -211,6 +211,44 @@ def checar_spf(dominio, resolver):
         return Resultado("spf", ERROR, str(e))
 
 
+# RFC 7208 4.6.4: passou de 10 consultas DNS, o SPF da permerror e quem recebe ignora
+# o registro inteiro (fica como se nao tivesse SPF)
+LIMITE_SPF = 10
+_cache_spf = {}  # include muito repetido (_spf.google.com, spf.protection.outlook.com...)
+
+
+def _registro_spf(nome, resolver):
+    if nome not in _cache_spf:
+        try:
+            spf = [r for r in resolver.txt(nome) if r.lower().startswith("v=spf1")]
+        except ErroDNS:
+            spf = []
+        _cache_spf[nome] = spf[0] if len(spf) == 1 else None
+    return _cache_spf[nome]
+
+
+def consultas_spf(dominio, resolver):
+    """Quantas consultas DNS o SPF gasta, seguindo include e redirect. Para de contar
+    assim que passa do limite (nao adianta ir alem, e evita loop)."""
+    total, fila, visto = 0, [dominio], set()
+    while fila and total <= LIMITE_SPF:
+        nome = fila.pop()
+        if nome in visto:
+            continue
+        visto.add(nome)
+        registro = _registro_spf(nome, resolver)
+        if not registro:
+            continue
+        for termo in registro.lower().split()[1:]:
+            t = termo.lstrip("+-~?")
+            if t == "a" or t == "mx" or t == "ptr" or t.startswith(("a:", "a/", "mx:", "mx/", "ptr:", "exists:")):
+                total += 1
+            elif t.startswith(("include:", "redirect=")):
+                total += 1
+                fila.append(t.split(":", 1)[1] if t.startswith("include:") else t.split("=", 1)[1])
+    return total
+
+
 # seletores DKIM mais comuns: Google Workspace, Microsoft 365, cPanel/Zimbra/genericos.
 # nao da pra listar os seletores de um dominio, entao nao achar aqui NAO quer dizer que nao tem
 SELETORES_DKIM = ("google", "selector1", "default", "mail", "dkim", "k1")

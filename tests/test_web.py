@@ -344,3 +344,30 @@ def test_certificado_com_e_sem_www():
     assert cobre_com_e_sem_www(("cidade.sp.gov.br", "*.cidade.sp.gov.br"), "cidade.sp.gov.br")
     assert not cobre_com_e_sem_www(("www.cidade.sp.gov.br",), "www.cidade.sp.gov.br")
     assert not cobre_com_e_sem_www((), "cidade.sp.gov.br")
+
+
+def test_bibliotecas_com_falha():
+    from farol.checks.web import bibliotecas_com_falha
+
+    html = (
+        "<script src='/js/jquery-ui-1.12.1.min.js'></script>"
+        "<script src='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js'></script>"
+        "<script src='https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js'></script>"
+    )
+    assert bibliotecas_com_falha(html) == ["AngularJS 1.8.2", "Bootstrap 3.3.7", "jQuery UI 1.12.1"]
+    ok = (
+        "<script src='/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3'></script>"
+        "<script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js'></script>"
+        "<script src='/js/bootstrap.min.js'></script>"  # sem versao: nao acusa
+    )
+    assert bibliotecas_com_falha(ok) == []
+    assert bibliotecas_com_falha("<script src='/libs/bootstrap-4.1.3/js/bootstrap.min.js'></script>") == ["Bootstrap 4.1.3"]
+    # ?ver= de tema nao diz a versao do bootstrap
+    assert bibliotecas_com_falha("<script src='/tema/js/bootstrap.min.js?ver=1.0.2'></script>") == []
+
+
+def test_links_internos_http():
+    from farol.checks.web import links_internos_http
+
+    html = "<a href='http://www.cidade.sp.gov.br/noticias'>a</a><a href='http://outro.gov.br/'>b</a><a href='https://cidade.sp.gov.br/'>c</a>"
+    assert links_internos_http(html, "https://cidade.sp.gov.br/") == 1

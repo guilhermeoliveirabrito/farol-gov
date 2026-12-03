@@ -73,7 +73,9 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
   background: radial-gradient(ellipse 70% 80% at 75% 45%, var(--noite-2), transparent 70%), var(--noite);
   color: #eef3f7;
   position: relative;
-  overflow: hidden;
+  /* so corta dos lados (o facho do mapa); em cima e embaixo fica livre pra lista
+     de sugestoes da busca poder passar da borda do hero */
+  overflow-x: clip;
 }
 
 .topo { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 76px; }
@@ -86,7 +88,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
 
 .mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-.hero-texto { position: relative; z-index: 2; flex: 1; width: 100%; padding-top: clamp(32px, 9vh, 110px); padding-bottom: 40px; pointer-events: none; }
+.hero-texto { position: relative; z-index: 4; flex: 1; width: 100%; padding-top: clamp(32px, 9vh, 110px); padding-bottom: 40px; pointer-events: none; }
 .hero-texto > * { pointer-events: auto; max-width: 560px; }
 
 .hero h1 {
@@ -113,6 +115,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
   position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 8px);
   list-style: none; margin: 0; padding: 6px; background: #fff; color: #0f1d2b;
   border-radius: 14px; box-shadow: 0 18px 50px rgb(0 0 0 / 35%);
+  max-height: min(60vh, 440px); overflow-y: auto; overscroll-behavior: contain;
   animation: abre .18s var(--suave-mov);
 }
 .sugestoes li {

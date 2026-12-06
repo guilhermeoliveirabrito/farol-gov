@@ -265,3 +265,16 @@ def test_conta_consultas_do_spf():
     d._cache_spf.clear()
     loop = R({"y.gov.br": ["v=spf1 " + " ".join(f"include:s{i}.y.gov.br" for i in range(12)) + " -all"]})
     assert d.consultas_spf("y.gov.br", loop) > d.LIMITE_SPF
+
+
+def test_spf_que_passa_do_limite_falha():
+    from farol.checks import dns as d
+
+    d._cache_spf.clear()
+    includes = {f"s{i}.z.gov.br": ["v=spf1 ip4:10.0.0.0/8 -all"] for i in range(11)}
+    r = FakeResolver(txt={"z.gov.br": ["v=spf1 " + " ".join(f"include:s{i}.z.gov.br" for i in range(11)) + " -all"], **includes})
+    res = d.checar_spf("z.gov.br", r)
+    assert res.status == FAIL
+    assert res.detalhe.startswith("passa de 10 consultas DNS")
+    ok = d.checar_spf("w.gov.br", FakeResolver(txt={"w.gov.br": ["v=spf1 mx -all"]}))
+    assert ok.status == PASS and ok.detalhe == "-all; 1 consulta(s) DNS"

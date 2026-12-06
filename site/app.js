@@ -1499,7 +1499,11 @@ function podio(semana, porIbge, atual) {
             "button",
             { type: "button", class: "podio-cidade", title: titulo(tipo) },
             el("b", { text: r.municipio }),
-            el("span", { text: atual ? `${r.uf}, nota ${fmtNota(r.nota)}` : r.uf }),
+            // semana atual: mostra a conta que decidiu o podio (nota base + detalhes)
+            el("span", {
+              text: atual && r.nota != null ? `${r.uf}, ${fmtNota(r.nota)} + ${fmtPontos(r.detalhes ?? 0)}` : r.uf,
+              title: atual && r.nota != null ? `Nota ${fmtNota(r.nota)} e mais ${fmtPontos(r.detalhes ?? 0)} em pontos de detalhe: ${fmtPontos(r.nota + (r.detalhes ?? 0))} no ranking` : null,
+            }),
           );
           b.addEventListener("click", () => abrirFicha(r));
           return b;
@@ -1509,6 +1513,24 @@ function podio(semana, porIbge, atual) {
   };
   // prata na esquerda, ouro no meio, bronze na direita, como num podio de verdade
   return el("ol", { class: "podio", "aria-label": "Pódio" }, degrau("prata", "medio"), degrau("ouro", "alto"), degrau("bronze", "baixo"));
+}
+
+// uma frase por medalha decidida no desempate, com o nome de quem ficou logo atras.
+// build antigo mandava so o criterio (texto), sem a cidade de tras
+function explicarDesempate(semana, porIbge) {
+  return Object.entries(semana.x || {})
+    .filter(([tipo]) => NOME_MEDALHA[tipo] && semana[tipo].length)
+    .map(([tipo, valor]) => {
+      const [criterio, atras] = Array.isArray(valor) ? valor : [valor, null];
+      const a = porIbge.get(semana[tipo][0])?.municipio;
+      const b = atras && porIbge.get(atras)?.municipio;
+      let frase;
+      if (!a || !b) frase = `decidido no desempate, por ${criterio}.`;
+      else if (criterio === "mais pontos de detalhe") frase = `${a} e ${b} têm a mesma nota base; ${a} fica na frente por somar mais pontos de detalhe.`;
+      else if (criterio === "mais itens cumpridos por inteiro") frase = `${a} e ${b} empataram também nos detalhes; ${a} cumpriu mais itens por inteiro.`;
+      else frase = `${a} e ${b} empataram em tudo o que é medido; ${a} fica na frente por ter mais habitantes (mais gente protegida).`;
+      return el("span", { class: "frase-desempate" }, el("b", { text: `${NOME_MEDALHA[tipo]}: ` }), frase);
+    });
 }
 
 function medalhasSecao(resumo) {
@@ -1528,10 +1550,7 @@ function medalhasSecao(resumo) {
       ? `Resultado parcial da ${nomeSemana(s)}: se houver outra varredura até domingo, o pódio pode mudar.`
       : `Resultado da ${nomeSemana(s)}, pela varredura de ${fmtData(s.d, { day: "numeric", month: "long" })}.`;
     $("podio").replaceChildren(podio(s, porIbge, i === semanas.length - 1));
-    const desempates = Object.entries(s.x || {}).filter(([t, c]) => NOME_MEDALHA[t] && typeof c === "string");
-    $("podio-desempate").textContent = desempates.length
-      ? "Nota empatada, decidido no desempate: " + desempates.map(([t, c]) => `${NOME_MEDALHA[t].toLowerCase()} por ${c}`).join("; ") + "."
-      : "";
+    $("podio-desempate").replaceChildren(...explicarDesempate(s, porIbge));
   };
   const escolha = $("semana-podio");
   escolha.replaceChildren(...semanas.map((s, i) => el("option", { value: i, text: nomeSemana(s).replace("semana de ", "") + (s.parcial ? " (em andamento)" : "") })).reverse());

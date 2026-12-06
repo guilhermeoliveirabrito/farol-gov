@@ -40,7 +40,7 @@ def test_mesmo_servidor_desempata_pela_populacao():
     snap = _snap({"a": ("pppf", 3), "b": ("pppf", 3), "c": ("pppf", 3)})
     s = podios([("2026-11-17", snap, aval)], populacao={"a": 10_000, "b": 30_000, "c": 20_000})[0]
     assert (s["ouro"], s["prata"], s["bronze"]) == (["b"], ["c"], ["a"])
-    assert s["desempate"]["ouro"] == "maior população (mais gente protegida)"
+    assert s["desempate"]["ouro"] == ["maior população (mais gente protegida)", "c"]
 
 
 def test_hall_da_fama_por_pontos_e_desempate():
@@ -82,7 +82,7 @@ def test_desempate_por_detalhes_e_itens_inteiros():
     snap = {"detalhes": 1, "m": {"a": [3, "pppf", 1.0], "b": [3, "pppf", 3.5], "c": [3, "ppww", 1.0]}}
     s = podios([("2026-11-17", snap, aval)])[0]
     assert (s["ouro"], s["prata"], s["bronze"]) == (["b"], ["a"], ["c"])
-    assert s["desempate"] == {"ouro": "mais pontos de detalhe", "prata": "mais itens cumpridos por inteiro"}
+    assert s["desempate"] == {"ouro": ["mais pontos de detalhe", "a"], "prata": ["mais itens cumpridos por inteiro", "c"]}
 
 
 def test_mesmo_servidor_desempata_pela_populacao_e_nao_pula_ninguem():
@@ -92,7 +92,7 @@ def test_mesmo_servidor_desempata_pela_populacao_e_nao_pula_ninguem():
     snap = {"m": {x: [3, "pppp", 0, "", "10.0.0.1"] for x in "abc"} | {"d": [3, "pppw", 0, "", "10.0.0.2"]}}
     s = podios([("2026-11-19", snap, aval)], populacao={"a": 100, "b": 300, "c": 200})[0]
     assert (s["ouro"], s["prata"], s["bronze"]) == (["b"], ["c"], ["a"])
-    assert s["desempate"] == {"ouro": "maior população (mais gente protegida)", "prata": "maior população (mais gente protegida)"}
+    assert s["desempate"] == {"ouro": ["maior população (mais gente protegida)", "c"], "prata": ["maior população (mais gente protegida)", "a"]}
 
 
 def test_mesmo_servidor_com_nota_diferente_concorre_normal():

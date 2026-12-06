@@ -54,7 +54,7 @@ def podios(tempo, ranking="oficial", populacao=None):
 
     Devolve uma lista de semanas, da mais antiga pra mais nova:
     {"semana", "data", "parcial", "ouro": [ibge...], "prata": [...], "bronze": [...],
-     "desempate": {tipo: criterio}, "ordem": [ibge...]}
+     "desempate": {tipo: [criterio, ibge de quem ficou logo atras]}, "ordem": [ibge...]}
     """
     ultima_da_semana = {}
     for data, snap, aval in tempo:
@@ -80,7 +80,7 @@ def podios(tempo, ranking="oficial", populacao=None):
             b = chaves[next(x for x in ordem if pos[x] == niveis[n + 1])]
             criterio = criterio_do_desempate(a, b)
             if criterio:
-                podio["desempate"][tipo] = criterio
+                podio["desempate"][tipo] = [criterio, next(x for x in ordem if pos[x] == niveis[n + 1])]
         semanas.append(podio)
     return semanas
 

@@ -144,7 +144,7 @@ Vários detalhes são graduais e dão só parte dos pontos, para que "quase" e "
 
 Mesmo assim sobram empates: são, quase sempre, prefeituras no mesmo servidor ou na mesma plataforma de uma empresa, com o site montado igual. Aí não há diferença técnica a medir e quem decide é a população.
 
-O SPF tem as consultas DNS contadas, seguindo `include` e `redirect`. Passou de 10, a especificação (RFC 7208) manda quem recebe ignorar o registro inteiro: é como não ter SPF. Por enquanto isso só tira o detalhe; a nota base do SPF não muda.
+O SPF tem as consultas DNS contadas, seguindo `include` e `redirect`. Passou de 10, a especificação (RFC 7208) manda quem recebe ignorar o registro inteiro: é como não ter SPF. Desde a semana de 07/12 isso reprova o item `spf` na nota base (antes só tirava o detalhe).
 
 O DKIM é procurado nos seletores mais comuns (`google`, `selector1`, `default`, `mail`, `dkim`, `k1`), porque não existe jeito de listar os seletores de um domínio. Quem assina com outro seletor tem DKIM e não ganha o detalhe; se for o caso da sua prefeitura, abra uma issue com o seletor que a gente inclui.
 

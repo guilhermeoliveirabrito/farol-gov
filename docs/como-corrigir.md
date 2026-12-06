@@ -178,7 +178,7 @@ prefeitura.uf.gov.br.  TXT  "v=spf1 include:_spf.google.com include:spf.protecti
 
 - Só pode existir **um** registro SPF por domínio.
 - Nunca use `+all`: ele autoriza qualquer servidor do mundo.
-- O SPF tem limite de 10 consultas de DNS (`include`, `a`, `mx`...). Passou disso, ele quebra.
+- O SPF tem limite de 10 consultas de DNS (`include`, `a`, `mx`, `redirect`..., contando as que existem dentro de cada `include`). Passou disso, ele quebra: quem recebe ignora o registro e o farol-gov reprova o item. Para enxugar, troque `a` e `mx` por `ip4:`/`ip6:` com os endereços dos servidores e tire `include` de serviço que a prefeitura não usa mais.
 
 ## dmarc
 

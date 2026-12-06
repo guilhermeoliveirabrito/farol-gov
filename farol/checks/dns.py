@@ -205,10 +205,17 @@ def checar_spf(dominio, resolver):
         if alvo:
             final = avaliar_spf(resolver.txt(alvo))
             final.detalhe = f"via {alvo}: {final.detalhe}"
-            return final
-        return avaliar_spf(registros)
+        else:
+            final = avaliar_spf(registros)
     except ErroDNS as e:
         return Resultado("spf", ERROR, str(e))
+    if final.status in (PASS, WARN):
+        n = consultas_spf(dominio, resolver)
+        if n > LIMITE_SPF:
+            # RFC 7208: permerror. quem recebe ignora o registro, e como nao ter SPF
+            return Resultado("spf", FAIL, f"passa de {LIMITE_SPF} consultas DNS: quem recebe ignora o SPF ({final.detalhe})")
+        final.detalhe += f"; {n} consulta(s) DNS"
+    return final
 
 
 # RFC 7208 4.6.4: passou de 10 consultas DNS, o SPF da permerror e quem recebe ignora
@@ -217,14 +224,17 @@ LIMITE_SPF = 10
 _cache_spf = {}  # include muito repetido (_spf.google.com, spf.protection.outlook.com...)
 
 
-def _registro_spf(nome, resolver):
-    if nome not in _cache_spf:
-        try:
-            spf = [r for r in resolver.txt(nome) if r.lower().startswith("v=spf1")]
-        except ErroDNS:
-            spf = []
-        _cache_spf[nome] = spf[0] if len(spf) == 1 else None
-    return _cache_spf[nome]
+def _registro_spf(nome, resolver, guardar=True):
+    if nome in _cache_spf:
+        return _cache_spf[nome]
+    try:
+        spf = [r for r in resolver.txt(nome) if r.lower().startswith("v=spf1")]
+    except ErroDNS:
+        spf = []
+    registro = spf[0] if len(spf) == 1 else None
+    if guardar:
+        _cache_spf[nome] = registro
+    return registro
 
 
 def consultas_spf(dominio, resolver):
@@ -236,7 +246,8 @@ def consultas_spf(dominio, resolver):
         if nome in visto:
             continue
         visto.add(nome)
-        registro = _registro_spf(nome, resolver)
+        # o dominio da prefeitura nao vai pro cache, so os includes (que se repetem muito)
+        registro = _registro_spf(nome, resolver, guardar=nome != dominio)
         if not registro:
             continue
         for termo in registro.lower().split()[1:]:

@@ -57,19 +57,21 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1303536,Presidente Figueiredo,AM,presidentefigueiredo.am.gov.br,-2.0172,-60.025,30668,
 1303569,Rio Preto da Eva,AM,www.riopretodaeva.am.gov.br,-2.6989,-59.7,24936,
 1303809,São Gabriel da Cachoeira,AM,www.saogabrieldacachoeira.am.gov.br,-0.13,-67.0889,51795,
-1400027,Amajari,RR,www.amajari.rr.gov.br,3.6542,-61.4169,13927,
-1400050,Alto Alegre,RR,www.altoalegre.rr.gov.br,2.9878,-61.3044,23589,
-1400100,Boa Vista,RR,www.boavista.rr.gov.br,2.82,-60.6719,413486,
-1400159,Bonfim,RR,www.bonfim.rr.gov.br,3.36,-59.8328,15570,
-1400209,Caracaraí,RR,www.caracarai.rr.gov.br,1.8158,-61.1278,20957,
-1400233,Caroebe,RR,www.caroebe.rr.gov.br,0.8839,-59.6958,10656,
-1400282,Iracema,RR,www.iracema.rr.gov.br,2.1819,-61.0408,10023,
-1400308,Mucajaí,RR,www.mucajai.rr.gov.br,2.43,-60.9,20006,
-1400407,Normandia,RR,www.normandia.rr.gov.br,3.8808,-59.6228,16323,
-1400456,Pacaraima,RR,www.pacaraima.rr.gov.br,4.4308,-61.1458,19305,
-1400472,Rorainópolis,RR,www.rorainopolis.rr.gov.br,0.9458,-60.4178,32647,
-1400506,São João da Baliza,RR,www.saojoaodabaliza.rr.gov.br,0.9508,-59.9108,8858,
-1400704,Uiramutã,RR,www.uiramuta.rr.gov.br,4.5958,-60.1678,13751,
+1400027,Amajari,RR,www.amajari.rr.gov.br,3.6542,-61.4169,16647,
+1400050,Alto Alegre,RR,www.altoalegre.rr.gov.br,2.9878,-61.3044,24135,
+1400100,Boa Vista,RR,www.boavista.rr.gov.br,2.82,-60.6719,500965,
+1400159,Bonfim,RR,www.bonfim.rr.gov.br,3.36,-59.8328,15922,
+1400175,Cantá,RR,canta.rr.gov.br,2.61,-60.5969,21659,
+1400209,Caracaraí,RR,www.caracarai.rr.gov.br,1.8158,-61.1278,23061,
+1400233,Caroebe,RR,www.caroebe.rr.gov.br,0.8839,-59.6958,12303,
+1400282,Iracema,RR,www.iracema.rr.gov.br,2.1819,-61.0408,11098,
+1400308,Mucajaí,RR,www.mucajai.rr.gov.br,2.43,-60.9,20398,
+1400407,Normandia,RR,www.normandia.rr.gov.br,3.8808,-59.6228,16908,
+1400456,Pacaraima,RR,www.pacaraima.rr.gov.br,4.4308,-61.1458,24132,
+1400472,Rorainópolis,RR,www.rorainopolis.rr.gov.br,0.9458,-60.4178,38840,
+1400506,São João da Baliza,RR,www.saojoaodabaliza.rr.gov.br,0.9508,-59.9108,10215,
+1400605,São Luiz do Anauá,RR,www.saoluiz.rr.gov.br,1.005,-60.1589,7920,
+1400704,Uiramutã,RR,www.uiramuta.rr.gov.br,4.5958,-60.1678,16809,
 1500107,Abaetetuba,PA,www.abaetetuba.pa.gov.br,-1.7178,-48.8828,158188,
 1500206,Acará,PA,acara.pa.gov.br,-1.9608,-48.1969,63110,
 1500347,Água Azul do Norte,PA,www.aguaazuldonorte.pa.gov.br,-6.7908,-50.4669,18080,
@@ -232,7 +234,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2207405,Palmeira do Piauí,PI,www.palmeiradopiaui.pi.gov.br,-8.7269,-44.2358,4952,
 2207702,Parnaíba,PI,www.parnaiba.pi.gov.br,-2.905,-41.7769,162159,
 2208106,Pimenteiras,PI,www.pimenteiras.pi.gov.br,-6.245,-41.4189,11341,
-2208403,Piripiri,PI,www.piripiri.pi.gov.br,-4.2728,-41.7769,65538,
+2208403,Piripiri,PI,piripiri.pi.gov.br,-4.2728,-41.7769,65538,inferido
 2209401,Santo Antônio de Lisboa,PI,santoantoniodelisboa.pi.gov.br,-6.9808,-41.2339,5839,
 2209872,São João da Fronteira,PI,saojoaodafronteira.pi.gov.br,-3.9558,-41.2578,5522,
 2209971,São João do Arraial,PI,www.sja.pi.gov.br,-3.8189,-42.4458,8186,
@@ -741,7 +743,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2905701,Camaçari,BA,www.camacari.ba.gov.br,-12.6978,-38.3239,321636,
 2905800,Camamu,BA,camamu.ba.gov.br,-13.945,-39.1039,37207,
 2905909,Campo Alegre de Lourdes,BA,www.campoalegredelourdes.ba.gov.br,-9.5158,-43.0108,30671,
-2906006,Campo Formoso,BA,campoformoso.ba.gov.br,-10.5089,-40.3208,71377,inferido
+2906006,Campo Formoso,BA,www.campoformoso.ba.gov.br,-10.5089,-40.3208,71377,inferido
 2906303,Canavieiras,BA,www.canavieiras.ba.gov.br,-15.675,-38.9469,32683,
 2906402,Candeal,BA,candeal.ba.gov.br,-11.8078,-39.1189,7772,
 2906501,Candeias,BA,www.candeias.ba.gov.br,-12.6678,-38.5508,72382,inferido
@@ -2089,7 +2091,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3528601,Manduri,SP,www.manduri.sp.gov.br,-23.0033,-49.3219,9910,
 3528700,Marabá Paulista,SP,www.marabapaulista.sp.gov.br,-22.1081,-51.9625,5435,
 3528809,Maracaí,SP,www.maracai.sp.gov.br,-22.6106,-50.6672,13913,
-3528858,Marapoama,SP,www.marapoama.sp.gov.br,-21.25,-49.1333,3292,
+3528858,Marapoama,SP,marapoama.sp.gov.br,-21.25,-49.1333,3292,inferido
 3528908,Mariápolis,SP,www.marinopolis.sp.gov.br,-21.7989,-51.1814,4072,
 3529005,Marília,SP,www.marilia.sp.gov.br,-22.2139,-49.9458,240590,
 3529104,Marinópolis,SP,www.marinopolis.sp.gov.br,-20.4406,-50.8231,2150,
@@ -2501,6 +2503,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 4113700,Londrina,PR,portal.londrina.pr.gov.br,-23.31,-51.1628,581382,
 4113759,Lunardelli,PR,www.lunardelli.pr.gov.br,-24.0789,-51.7378,4872,
 4113908,Mallet,PR,www.mallet.pr.gov.br,-25.8778,-50.8208,13428,
+4114005,Mamborê,PR,www.mambore.pr.gov.br,-24.3189,-52.53,13519,inferido
 4114203,Mandaguari,PR,www.mandaguari.pr.gov.br,-23.5225,-51.6788,36716,
 4114609,Marechal Cândido Rondon,PR,www.mcr.pr.gov.br,-24.5558,-54.0569,55836,
 4114708,Maria Helena,PR,www.mariahelena.pr.gov.br,-23.6158,-53.205,5865,
@@ -3698,7 +3701,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1304260,Uarini,AM,www.uarini.am.gov.br,-2.99,-65.1078,14431,inferido
 1304302,Urucará,AM,www.urucara.am.gov.br,-2.5358,-57.76,19617,inferido
 1304401,Urucurituba,AM,urucurituba.am.gov.br,-3.1308,-58.155,23945,inferido
-1400175,Cantá,RR,www.canta.rr.gov.br,2.61,-60.5969,18682,inferido
 1500131,Abel Figueiredo,PA,www.abelfigueiredo.pa.gov.br,-4.9539,-48.3928,7536,inferido
 1500305,Afuá,PA,www.afua.pa.gov.br,-0.1569,-50.3869,37765,inferido
 1500404,Alenquer,PA,www.alenquer.pa.gov.br,-1.9419,-54.7378,69377,inferido
@@ -4036,7 +4038,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2113009,Vitorino Freire,MA,www.vitorinofreire.ma.gov.br,-4.2819,-45.2508,30845,inferido
 2200053,Acauã,PI,www.acaua.pi.gov.br,-8.215,-41.0819,6420,inferido
 2200103,Agricolândia,PI,www.agricolandia.pi.gov.br,-5.7989,-42.6689,4940,inferido
-2200400,Altos,PI,www.altos.pi.gov.br,-5.0389,-42.4608,47453,inferido
+2200400,Altos,PI,altos.pi.gov.br,-5.0389,-42.4608,47453,inferido
 2200459,Alvorada do Gurgueia,PI,www.alvoradadogurgueia.pi.gov.br,-8.4239,-43.7769,5322,inferido
 2200509,Amarante,PI,www.amarante.pi.gov.br,-6.2408,-42.855,17234,inferido
 2200707,Anísio de Abreu,PI,www.anisiodeabreu.pi.gov.br,-9.1889,-43.0458,9407,inferido
@@ -4045,6 +4047,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2200954,Aroeiras do Itaim,PI,www.aroeirasdoitaim.pi.gov.br,-7.2801,-41.5625,2690,inferido
 2201002,Arraial,PI,www.arraial.pi.gov.br,-6.655,-42.5319,4520,inferido
 2201150,Baixa Grande do Ribeiro,PI,www.baixagrandedoribeiro.pi.gov.br,-7.85,-45.2139,13272,inferido
+2201176,Barra d'Alcântara,PI,www.barradalcantara.pi.gov.br,-6.5169,-42.1139,3995,inferido
 2201309,Barreiras do Piauí,PI,www.barreirasdopiaui.pi.gov.br,-9.925,-45.475,3264,inferido
 2201408,Barro Duro,PI,www.barroduro.pi.gov.br,-5.8178,-42.5128,6640,inferido
 2201507,Batalha,PI,www.batalha.pi.gov.br,-4.0239,-42.0778,26300,inferido
@@ -4053,6 +4056,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2201606,Beneditinos,PI,www.beneditinos.pi.gov.br,-5.455,-42.36,9929,inferido
 2201705,Bertolínia,PI,www.bertolinia.pi.gov.br,-7.6408,-43.9508,5562,inferido
 2201739,Betânia do Piauí,PI,www.betaniadopiaui.pi.gov.br,-8.1478,-40.7958,6220,inferido
+2201770,Boa Hora,PI,www.boahora.pi.gov.br,-4.4108,-42.0858,6902,inferido
 2201804,Bocaina,PI,www.bocaina.pi.gov.br,-6.9428,-41.3228,4078,inferido
 2201919,Bom Princípio do Piauí,PI,www.bomprincipiodopiaui.pi.gov.br,-3.1908,-41.645,5636,inferido
 2201929,Bonfim do Piauí,PI,www.bonfimdopiaui.pi.gov.br,-9.1658,-42.8739,5913,inferido
@@ -4065,6 +4069,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2202083,Cajueiro da Praia,PI,www.cajueirodapraia.pi.gov.br,-2.9278,-41.3358,7957,inferido
 2202091,Caldeirão Grande do Piauí,PI,www.caldeiraograndedopiaui.pi.gov.br,-7.3319,-40.6369,5503,inferido
 2202109,Campinas do Piauí,PI,www.campinasdopiaui.pi.gov.br,-7.66,-41.8819,4938,inferido
+2202117,Campo Alegre do Fidalgo,PI,www.campoalegredofidalgo.pi.gov.br,-8.3758,-41.8358,4616,inferido
 2202133,Campo Grande do Piauí,PI,www.campograndedopiaui.pi.gov.br,-7.1319,-41.0358,6020,inferido
 2202208,Campo Maior,PI,www.campomaior.pi.gov.br,-4.8278,-42.1689,45793,inferido
 2202251,Canavieira,PI,www.canavieira.pi.gov.br,-7.6878,-43.7208,3414,inferido
@@ -4084,6 +4089,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2203255,Curralinhos,PI,www.curralinhos.pi.gov.br,-5.5828,-42.7778,4413,inferido
 2203305,Demerval Lobão,PI,www.demervallobao.pi.gov.br,-5.3578,-42.6758,16352,inferido
 2203354,Dirceu Arcoverde,PI,www.dirceuarcoverde.pi.gov.br,-9.3378,-42.4278,7054,inferido
+2203404,Dom Expedito Lopes,PI,www.domexpeditolopes.pi.gov.br,-6.9589,-41.6408,6320,inferido
 2203420,Domingos Mourão,PI,www.domingosmourao.pi.gov.br,-4.2539,-41.27,4075,inferido
 2203453,Dom Inocêncio,PI,www.dominocencio.pi.gov.br,-9.0019,-41.9739,9159,inferido
 2203602,Eliseu Martins,PI,www.eliseumartins.pi.gov.br,-8.0969,-43.6639,4377,inferido
@@ -4120,10 +4126,12 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2205607,Landri Sales,PI,www.landrisales.pi.gov.br,-7.2658,-43.93,5213,inferido
 2205706,Luís Correia,PI,www.luiscorreia.pi.gov.br,-2.8789,-41.6669,30641,inferido
 2205805,Luzilândia,PI,www.luzilandia.pi.gov.br,-3.4578,-42.37,25375,inferido
+2205854,Madeiro,PI,www.madeiro.pi.gov.br,-3.4828,-42.5039,8032,inferido
 2205904,Manoel Emídio,PI,www.manoelemidio.pi.gov.br,-8.0128,-43.8719,5209,inferido
 2205953,Marcolândia,PI,www.marcolandia.pi.gov.br,-7.4428,-40.6608,8533,inferido
 2206001,Marcos Parente,PI,www.marcosparente.pi.gov.br,-7.1208,-43.8939,4724,inferido
 2206050,Massapê do Piauí,PI,www.massapedopiaui.pi.gov.br,-7.4628,-41.1258,5218,inferido
+2206100,Matias Olímpio,PI,www.matiasolimpio.pi.gov.br,-3.7158,-42.5558,10641,inferido
 2206209,Miguel Alves,PI,www.miguelalves.pi.gov.br,-4.1658,-42.895,32150,inferido
 2206308,Miguel Leão,PI,www.miguelleao.pi.gov.br,-5.6808,-42.7389,1318,inferido
 2206357,Milton Brandão,PI,www.miltonbrandao.pi.gov.br,-4.6839,-41.4219,6542,inferido
@@ -4143,7 +4151,9 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2207355,Pajeú do Piauí,PI,www.pajeudopiaui.pi.gov.br,-7.8558,-42.8219,3000,inferido
 2207504,Palmeirais,PI,palmeirais.pi.gov.br,-5.9778,-43.0628,13264,inferido
 2207553,Paquetá,PI,www.paqueta.pi.gov.br,-7.1039,-41.7039,3813,inferido
+2207603,Parnaguá,PI,www.parnagua.pi.gov.br,-10.2269,-44.6389,10103,inferido
 2207777,Patos do Piauí,PI,www.patosdopiaui.pi.gov.br,-7.6678,-41.2439,5425,inferido
+2207793,Pau d'Arco do Piauí,PI,www.paudarcodopiaui.pi.gov.br,-5.2533,-42.3881,3880,inferido
 2207801,Paulistana,PI,www.paulistana.pi.gov.br,-8.1439,-41.15,21055,inferido
 2207850,Pavussu,PI,www.pavussu.pi.gov.br,-7.9658,-43.2228,3628,inferido
 2207900,Pedro II,PI,www.pedroii.pi.gov.br,-4.4338,-41.4534,37894,inferido
@@ -4153,9 +4163,11 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2208205,Pio IX,PI,www.pioix.pi.gov.br,-6.8378,-40.5789,17613,inferido
 2208304,Piracuruca,PI,www.piracuruca.pi.gov.br,-3.9278,-41.7089,28846,inferido
 2208502,Porto,PI,www.porto.pi.gov.br,-3.8928,-42.71,12052,inferido
+2208551,Porto Alegre do Piauí,PI,www.portoalegredopiaui.pi.gov.br,-6.9669,-44.1819,2364,inferido
 2208601,Prata do Piauí,PI,www.pratadopiaui.pi.gov.br,-5.6669,-42.2069,3042,inferido
 2208650,Queimada Nova,PI,www.queimadanova.pi.gov.br,-8.5789,-41.4189,8738,inferido
 2208700,Redenção do Gurgueia,PI,www.redencaodogurgueia.pi.gov.br,-9.4869,-44.5858,8394,inferido
+2208809,Regeneração,PI,www.regeneracao.pi.gov.br,-6.2378,-42.6878,17133,inferido
 2208858,Riacho Frio,PI,riachofrio.pi.gov.br,-10.125,-44.9528,4165,inferido
 2208874,Ribeira do Piauí,PI,www.ribeiradopiaui.pi.gov.br,-7.6908,-42.7128,4055,inferido
 2208908,Ribeiro Gonçalves,PI,www.ribeirogoncalves.pi.gov.br,-7.5578,-45.2419,6164,inferido
@@ -4612,7 +4624,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2704609,Maravilha,AL,www.maravilha.al.gov.br,-9.2358,-37.35,9534,inferido
 2704807,Maribondo,AL,www.maribondo.al.gov.br,-9.5769,-36.305,13679,inferido
 2704906,Mar Vermelho,AL,www.marvermelho.al.gov.br,-9.4478,-36.3878,3155,inferido
-2705101,Matriz de Camaragibe,AL,matrizdecamaragibe.al.gov.br,-9.1519,-35.5328,23857,inferido
+2705101,Matriz de Camaragibe,AL,www.matrizdecamaragibe.al.gov.br,-9.1519,-35.5328,23857,inferido
 2705200,Messias,AL,messias.al.gov.br,-9.3828,-35.8419,15405,inferido
 2705309,Minador do Negrão,AL,www.minadordonegrao.al.gov.br,-9.305,-36.865,4845,inferido
 2705408,Monteirópolis,AL,www.monteiropolis.al.gov.br,-9.6028,-37.2478,7184,inferido
@@ -4726,15 +4738,15 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2911006,Floresta Azul,BA,www.florestaazul.ba.gov.br,-14.86,-39.66,18436,inferido
 2911105,Formosa do Rio Preto,BA,www.formosadoriopreto.ba.gov.br,-11.0478,-45.1928,25899,inferido
 2911204,Gandu,BA,www.gandu.ba.gov.br,-13.7439,-39.4869,32178,inferido
-2911253,Gavião,BA,www.gaviao.ba.gov.br,-11.4708,-39.7839,4360,inferido
+2911253,Gavião,BA,gaviao.ba.gov.br,-11.4708,-39.7839,4360,inferido
 2911402,Glória,BA,www.gloria.ba.gov.br,-9.3389,-38.2569,15524,inferido
 2911501,Gongogi,BA,www.gongogi.ba.gov.br,-14.3219,-39.465,11668,inferido
 2911907,Iaçu,BA,www.iacu.ba.gov.br,-12.7669,-40.2119,24607,inferido
 2912004,Ibiassucê,BA,www.ibiassuce.ba.gov.br,-14.2589,-42.2569,10429,inferido
-2912400,Ibipeba,BA,www.ibipeba.ba.gov.br,-11.6408,-42.0108,16603,inferido
+2912400,Ibipeba,BA,ibipeba.ba.gov.br,-11.6408,-42.0108,16603,inferido
 2913002,Ibitiara,BA,www.ibitiara.ba.gov.br,-12.6519,-42.2178,21171,inferido
 2913101,Ibititá,BA,www.ibitita.ba.gov.br,-11.5469,-41.9778,16969,inferido
-2913309,Ichu,BA,ichu.ba.gov.br,-11.7489,-39.1919,6190,inferido
+2913309,Ichu,BA,www.ichu.ba.gov.br,-11.7489,-39.1919,6190,inferido
 2913408,Igaporã,BA,www.igapora.ba.gov.br,-13.7728,-42.7139,15527,inferido
 2913457,Igrapiúna,BA,www.igrapiuna.ba.gov.br,-13.8258,-39.1419,13151,inferido
 2913507,Iguaí,BA,www.iguai.ba.gov.br,-14.7558,-40.0889,29449,inferido
@@ -4747,7 +4759,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2915304,Itagimirim,BA,www.itagimirim.ba.gov.br,-16.0869,-39.6139,6347,inferido
 2915353,Itaguaçu da Bahia,BA,www.itaguacudabahia.ba.gov.br,-11.0119,-42.3989,12311,inferido
 2915403,Itaju do Colônia,BA,www.itajudocolonia.ba.gov.br,-15.1428,-39.7239,6037,inferido
-2915502,Itajuípe,BA,www.itajuipe.ba.gov.br,-14.6778,-39.375,18781,inferido
+2915502,Itajuípe,BA,itajuipe.ba.gov.br,-14.6778,-39.375,18781,inferido
 2915809,Itambé,BA,www.itambe.ba.gov.br,-15.245,-40.6239,24394,inferido
 2915908,Itanagra,BA,www.itanagra.ba.gov.br,-12.2628,-38.0419,5914,inferido
 2916203,Itapé,BA,www.itape.ba.gov.br,-14.8978,-39.4208,10341,inferido
@@ -4773,7 +4785,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2918704,Lafaiete Coutinho,BA,www.lafaietecoutinho.ba.gov.br,-13.6558,-40.2128,4075,inferido
 2918753,Lagoa Real,BA,www.lagoareal.ba.gov.br,-14.035,-42.1419,14105,inferido
 2918803,Laje,BA,www.laje.ba.gov.br,-13.1819,-39.425,21052,inferido
-2918902,Lajedão,BA,lajedao.ba.gov.br,-17.6139,-40.345,3845,inferido
+2918902,Lajedão,BA,www.lajedao.ba.gov.br,-17.6139,-40.345,3845,inferido
 2919009,Lajedinho,BA,www.lajedinho.ba.gov.br,-12.3558,-40.9058,3527,inferido
 2919405,Licínio de Almeida,BA,www.liciniodealmeida.ba.gov.br,-14.6819,-42.5078,11834,inferido
 2919603,Macajuba,BA,www.macajuba.ba.gov.br,-12.1358,-40.36,11879,inferido
@@ -4841,7 +4853,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2927804,Santa Cruz da Vitória,BA,www.santacruzdavitoria.ba.gov.br,-14.9608,-39.8119,4681,inferido
 2927903,Santa Inês,BA,www.santaines.ba.gov.br,-13.2938,-39.8655,10300,inferido
 2928059,Santa Luzia,BA,www.santaluzia.ba.gov.br,-15.4289,-39.3339,16319,inferido
-2928208,Santana,BA,santana.ba.gov.br,-12.9828,-44.0508,24755,inferido
+2928208,Santana,BA,www.santana.ba.gov.br,-12.9828,-44.0508,24755,inferido
 2928307,Santanópolis,BA,www.santanopolis.ba.gov.br,-12.0169,-38.8669,8716,inferido
 2928802,Santo Estêvão,BA,www.santoestevao.ba.gov.br,-12.43,-39.2508,55146,inferido
 2928901,São Desidério,BA,www.saodesiderio.ba.gov.br,-12.3628,-44.9728,32828,inferido
@@ -4921,7 +4933,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3120102,Couto de Magalhães de Minas,MG,www.coutodemagalhaesdeminas.mg.gov.br,-18.0708,-43.4708,4245,inferido
 3120151,Crisólita,MG,www.crisolita.mg.gov.br,-17.2369,-40.9119,5265,inferido
 3120300,Cristália,MG,www.cristalia.mg.gov.br,-16.8,-42.8619,5121,inferido
-3121258,Delta,MG,www.delta.mg.gov.br,-19.9769,-47.7708,10494,inferido
+3121258,Delta,MG,delta.mg.gov.br,-19.9769,-47.7708,10494,inferido
 3121407,Desterro de Entre Rios,MG,www.desterrodeentrerios.mg.gov.br,-20.66,-44.3328,7653,inferido
 3121803,Dionísio,MG,www.dionisio.mg.gov.br,-19.8428,-42.7769,6847,inferido
 3122207,Divinolândia de Minas,MG,www.divinolandiademinas.mg.gov.br,-18.8039,-42.5978,6516,inferido
@@ -5133,7 +5145,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 4113601,Lobato,PR,www.lobato.pr.gov.br,-23.0078,-51.9508,4601,inferido
 4113734,Luiziana,PR,www.luiziana.pr.gov.br,-24.2858,-52.2758,6690,inferido
 4113809,Lupionópolis,PR,www.lupionopolis.pr.gov.br,-22.755,-51.6569,4813,inferido
-4114005,Mamborê,PR,www.mambore.pr.gov.br,-24.3189,-52.53,13452,inferido
 4114104,Mandaguaçu,PR,www.mandaguacu.pr.gov.br,-23.3469,-52.095,31457,inferido
 4114302,Mandirituba,PR,www.mandirituba.pr.gov.br,-25.7789,-49.3258,38336,inferido
 4114351,Manfrinópolis,PR,www.manfrinopolis.pr.gov.br,-26.1439,-53.3108,2770,inferido

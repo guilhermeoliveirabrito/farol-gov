@@ -109,18 +109,44 @@ def por_semana(tempo):
     return [ultima[s] for s in sorted(ultima)]
 
 
+def mudancas(snap_antes, snap_agora, ibge):
+    """O que mudou na cidade de uma semana pra outra: itens da nota base que trocaram
+    de status e a diferenca nos pontos de detalhe. Item sem resposta (e) nao conta como
+    mudanca: nao da pra saber se mudou. None se nada mudou ou nao da pra comparar."""
+    a, b = snap_antes["m"].get(ibge), snap_agora["m"].get(ibge)
+    if not a or not b:
+        return None
+    st_a, st_b = dict(zip(snap_antes["checks"], a[1])), dict(zip(snap_agora["checks"], b[1]))
+    itens = [
+        [c, st_a[c], st_b[c]]
+        for c in CHECKS
+        if PESOS.get(c) and c in st_a and c in st_b and st_a[c] != st_b[c] and "e" not in (st_a[c], st_b[c]) and "-" not in (st_a[c], st_b[c])
+    ]
+    delta = 0.0
+    # so compara detalhe com a mesma tabela: quando muda o valor dos detalhes, a
+    # diferenca vem da regra nova e nao do site
+    if snap_antes.get("vd") is not None and snap_antes.get("vd") == snap_agora.get("vd"):
+        delta = round(historico.detalhes_do_snapshot(snap_agora, b) - historico.detalhes_do_snapshot(snap_antes, a), 2)
+    if not itens and not delta:
+        return None
+    return {"i": itens, "x": delta}
+
+
 def resumir(dados, snapshots=(), populacao=None):
     """Devolve (resumo, detalhes_por_uf, evolucao_nacional)."""
     tempo = linha_do_tempo(dados, snapshots, populacao)
     semanal = por_semana(tempo)
     _, _, agora = tempo[-1]
     antes = semanal[-2][2] if len(semanal) > 1 else {}
+    snap_antes = semanal[-2][1] if len(semanal) > 1 else None
+    snap_agora = tempo[-1][1] if tempo else None
     # ordem completa do desempate desta semana (a mesma do ranking e do podio), pra lista
     # nao botar as empatadas em ordem alfabetica
     ordem = medalhas.podios(tempo, "oficial", populacao)[-1]["ordem"] if tempo else []
     ordem_desempate = {ibge: n for n, ibge in enumerate(ordem, 1)}
 
     linhas = []
+    movidos = []
     por_uf = defaultdict(dict)
     for r in dados["resultados"]:
         checks = r.get("checks", {})
@@ -144,6 +170,11 @@ def resumir(dados, snapshots=(), populacao=None):
             # detalhes (pontos pequenos por cima da nota) que a cidade ja tem: {chave: pontos}
             "x": detalhes_obtidos(checks) if r.get("acessivel") else {},
         }
+        mudou = mudancas(snap_antes, snap_agora, r["ibge"]) if snap_antes else None
+        if mudou:
+            por_uf[r["uf"] or "XX"][r["ibge"]]["m"] = mudou
+            if variacao:
+                movidos.append((variacao, r["ibge"], mudou))
 
     resumo = {
         "gerado_em": dados["gerado_em"],
@@ -158,10 +189,15 @@ def resumir(dados, snapshots=(), populacao=None):
         "ranqueados": sum(1 for v in agora.values() if v[3] is not None),
         "oficiais": sum(1 for v in agora.values() if v[2] is not None),
         "checks": CHECKS,
+        # peso de cada item na nota base (mesma ordem de checks): a ficha usa pra dizer
+        # quanto cada correcao vale
+        "pesos": [PESOS[c] for c in CHECKS],
         # lista dos detalhes (chave, texto, pontos): a pagina usa pra montar a ficha
         "detalhes": [list(d) for d in DETALHES],
         "campos": ["ibge", "municipio", "uf", "dominio", "lat", "lon", "nota", "conceito", "flags", "status", "pos", "var", "ord", "det"],
         "municipios": linhas,
+        # o que mudou em quem mais subiu e mais caiu (a lista "quem subiu" mostra o motivo)
+        "mov": {ibge: m for _, ibge, m in sorted(movidos)[:40] + sorted(movidos)[-40:]},
         "premios": premios(tempo, populacao),
     }
     evolucao = [s for s in (historico.resumo_nacional(snap, aval) for _, snap, aval in semanal) if s]

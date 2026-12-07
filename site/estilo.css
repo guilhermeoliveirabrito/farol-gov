@@ -621,3 +621,26 @@ html { scroll-padding-top: 72px; }
   .so-largo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
+
+/* ficha: o que mais faz a cidade subir */
+.caminho { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.caminho summary { cursor: pointer; }
+.caminho > p { margin: 8px 0 10px; color: var(--suave); font-size: .88rem; }
+.caminho ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.caminho li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: baseline; padding-top: 8px; border-top: 1px solid var(--linha); }
+.caminho li:first-child { border-top: 0; padding-top: 0; }
+.caminho li > a { grid-column: 1 / -1; font-size: .85rem; }
+.caminho-base { color: var(--suave); font-size: .8rem; }
+.caminho-ganho { font-weight: 700; font-variant-numeric: tabular-nums; }
+.caminho-pos { color: var(--suave); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.caminho-topo { margin: 18px 0; color: var(--suave); }
+@media (max-width: 640px) {
+  /* no celular a posicao desce pra linha de baixo e o nome fica com a largura toda */
+  .caminho li { grid-template-columns: minmax(0, 1fr) auto; }
+  .caminho-pos { grid-column: 1; }
+}
+
+/* o motivo de ter subido ou caido, embaixo do nome */
+.mov-motivo { grid-column: 1 / -1; color: var(--suave); font-size: .8rem; font-weight: 400; text-align: left; line-height: 1.35; }
+.mudanca { margin: 10px 0 0; font-size: .9rem; color: var(--suave); }
+.mudanca b { color: var(--tinta); font-weight: 600; }

@@ -241,3 +241,15 @@ def test_lista_segue_a_ordem_do_desempate():
     campo = {c: i for i, c in enumerate(resumo["campos"])}
     ordem = {m[campo["ibge"]]: m[campo["ord"]] for m in resumo["municipios"]}
     assert ordem == {"2304400": 1, "2611606": 2}
+
+
+def test_mudancas_entre_semanas():
+    checks = ["https", "hsts", "dnssec", "versao_exposta"]
+    antes = {"checks": checks, "detalhes": 1, "vd": 7, "m": {"1": [3, "pfwf", 1.5], "2": [3, "pppp", 2.0]}}
+    agora = {"checks": checks, "detalhes": 1, "vd": 7, "m": {"1": [3, "ppep", 2.25], "2": [3, "pppp", 2.0]}}
+    # hsts melhorou; dnssec sem resposta agora nao conta; versao_exposta tem peso 0
+    assert montar_site.mudancas(antes, agora, "1") == {"i": [["hsts", "f", "p"]], "x": 0.75}
+    assert montar_site.mudancas(antes, agora, "2") is None
+    # tabela de detalhes diferente: a diferenca de pontos e da regra, nao do site
+    agora["vd"] = 8
+    assert montar_site.mudancas(antes, agora, "1") == {"i": [["hsts", "f", "p"]], "x": 0.0}

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .checks import Resultado
 from .dominios import uf_do_ibge
-from .nota import PESOS, calcular_nota, conceito, grau, pontos_de_detalhe
+from .nota import PESOS, VERSAO_DETALHES, calcular_nota, conceito, grau, pontos_de_detalhe
 
 CODIGO = {"pass": "p", "warn": "w", "fail": "f", "error": "e"}
 # grau de cada item em passos de 0,05: "a" = 0, "u" = 1
@@ -70,6 +70,8 @@ def compactar(dados):
         "metodologia": dados.get("metodologia", 1),
         # o 3o campo de cada cidade sao pontos de detalhe (antes era contagem de excelencia)
         "detalhes": 1,
+        # tabela de detalhes usada (pra nao comparar pontos de tabelas diferentes)
+        "vd": VERSAO_DETALHES,
         "checks": checks,
         "m": municipios,
     }

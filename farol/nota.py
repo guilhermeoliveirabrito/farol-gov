@@ -1,4 +1,5 @@
 import re
+import zlib
 
 from .checks import ERROR, PASS, WARN
 
@@ -134,6 +135,9 @@ DETALHES = (
     ("caa_iodef", "CAA com iodef: avisa a prefeitura se alguém pedir certificado indevido", 0.06),
 )
 PONTOS_DETALHE = {chave: pontos for chave, _, pontos in DETALHES}
+# "versao" da tabela de detalhes: muda quando entra detalhe ou muda valor. O historico
+# guarda, pra so comparar pontos de detalhe entre varreduras com a mesma tabela
+VERSAO_DETALHES = zlib.crc32(repr(sorted(PONTOS_DETALHE.items())).encode()) & 0xFFFF
 DOIS_ANOS = 2 * 365 * 86400
 
 

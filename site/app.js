@@ -203,6 +203,7 @@ function decodificar(resumo) {
   const idx = Object.fromEntries(resumo.campos.map((c, i) => [c, i]));
   semanasPremio = Array.isArray(resumo.premios?.semanas) ? resumo.premios.semanas : [];
   DETALHES = Array.isArray(resumo.detalhes) ? resumo.detalhes : [];
+  PESOS = Array.isArray(resumo.pesos) ? Object.fromEntries(resumo.checks.map((c, i) => [c, Number(resumo.pesos[i]) || 0])) : {};
   return resumo.municipios.map((l) => {
     const st = {};
     resumo.checks.forEach((c, i) => (st[c] = CODIGOS[l[idx.status][i]] || "error"));
@@ -890,6 +891,9 @@ function blocoMedalhas(r) {
 
 // lista de detalhes vem do build (farol/nota.py DETALHES): [chave, texto, pontos maximos]
 let DETALHES = [];
+let PESOS = {};
+// total (nota + detalhes) de quem tem posicao, do maior pro menor: pra estimar a posicao nova
+let totaisRanking = [];
 
 // pontos pequenos que somam por cima da nota e decidem quem fica na frente quando a nota empata.
 // obtidos: {chave: pontos}; alguns detalhes sao graduais e dao so parte dos pontos
@@ -915,6 +919,66 @@ function blocoDetalhes(r, obtidos) {
           el("span", { class: "marca", "aria-label": { feito: "tem", parte: "tem em parte", falta: "não tem" }[estado], text: { feito: "✓", parte: "◐", falta: "–" }[estado] }),
           el("span", { class: "texto-detalhe", text: texto }),
           el("span", { class: "pontos-detalhe", text: estado === "parte" ? `+${fmtPontos(ganho)} de ${fmtPontos(pontos)}` : `+${fmtPontos(pontos)}` }),
+        );
+      }),
+    ),
+  );
+}
+
+const totalDe = (r) => Math.round((r.nota + (r.detalhes ?? 0)) * 100) / 100;
+
+// posicao que a cidade teria com esse total (conta quem ficaria na frente, tirando ela mesma)
+function posicaoCom(total, atual) {
+  let lo = 0;
+  let hi = totaisRanking.length;
+  while (lo < hi) {
+    const meio = (lo + hi) >> 1;
+    if (totaisRanking[meio] > total) lo = meio + 1;
+    else hi = meio;
+  }
+  return lo + 1 - (atual > total ? 1 : 0);
+}
+
+// o que mais faz subir no ranking: itens da nota base que faltam e detalhes que faltam,
+// ordenados pelo quanto cada um soma. obtidos: {chave: pontos} dos detalhes da cidade
+function blocoCaminho(r, obtidos) {
+  if (r.nota == null || r.posBr == null || !Object.keys(PESOS).length) return null;
+  const st = (c) => statusSeguro(r.st[c]);
+  const verificado = Object.keys(PESOS).filter((c) => PESOS[c] > 0 && st(c) !== "error");
+  const soma = verificado.reduce((a, c) => a + PESOS[c], 0);
+  if (!soma) return null;
+  const opcoes = [];
+  for (const c of verificado) {
+    const valor = { pass: 1, warn: 0.5 }[st(c)] ?? 0;
+    if (valor < 1) opcoes.push({ nome: ITENS[c]?.[0] ?? c, ganho: (100 * PESOS[c] * (1 - valor)) / soma, check: c, base: true });
+  }
+  const ganhos = obtidos && typeof obtidos === "object" && !Array.isArray(obtidos) ? obtidos : {};
+  for (const [c, texto, pontos] of DETALHES) {
+    const falta = pontos - (Number(ganhos[c]) || 0);
+    if (falta > 0.005) opcoes.push({ nome: texto, ganho: falta });
+  }
+  if (!opcoes.length) return el("p", { class: "caminho-topo", text: "Cumpre tudo o que o farol-gov mede. Daqui só se sobe se alguém na frente cair." });
+  opcoes.sort((a, b) => b.ganho - a.ganho);
+  // ate 4 da nota base e os 3 detalhes que mais somam (senao os detalhes nunca aparecem)
+  const lista = [...opcoes.filter((o) => o.base).slice(0, 4), ...opcoes.filter((o) => !o.base).slice(0, 3)];
+  const agora = totalDe(r);
+  return el(
+    "details",
+    { class: "caminho", open: "" },
+    el("summary", {}, el("b", { text: "Para subir no ranking" }), " o que mais soma pontos"),
+    el("p", { text: "Itens da nota base valem mais que detalhes. A posição é estimada com os outros como estão hoje." }),
+    el(
+      "ol",
+      {},
+      ...lista.map((o) => {
+        const nova = posicaoCom(agora + o.ganho, agora);
+        return el(
+          "li",
+          {},
+          el("span", { class: "caminho-nome" }, o.nome, o.base ? el("span", { class: "caminho-base", text: " (nota base)" }) : null),
+          el("span", { class: "caminho-ganho", text: `+${fmtPontos(Math.round(o.ganho * 100) / 100)}` }),
+          el("span", { class: "caminho-pos", text: nova < r.posBr ? `${num(r.posBr)}º → ${num(nova)}º` : "mesma posição" }),
+          o.check ? linkCorrigir(o.check) : null,
         );
       }),
     ),
@@ -982,15 +1046,19 @@ function abrirFicha(r) {
   const avisos = el("div");
   const historicoCaixa = el("div");
   const excelenciaCaixa = el("div");
+  const caminhoCaixa = el("div");
+  const mudancaCaixa = el("div");
   corpo.replaceChildren(...[
     el("h2", { id: "ficha-nome", text: r.municipio }),
     el("p", { class: "onde", text: `${r.uf}, ${r.dominio}` }),
     placar,
     regua(r),
     posicoes,
+    mudancaCaixa,
     blocoMedalhas(r),
     avisos,
     listaSinais(r),
+    caminhoCaixa,
     excelenciaCaixa,
     historicoCaixa,
     acoes,
@@ -1017,6 +1085,9 @@ function abrirFicha(r) {
       avisos.replaceChildren(...(extra.a || []).filter((a) => AVISOS[a]).map((a) => el("p", { class: "avisos", text: AVISOS[a] })));
       const hist = blocoHistorico(extra.h);
       if (hist) historicoCaixa.replaceChildren(hist);
+      if (extra.m || r.variacao) mudancaCaixa.replaceChildren(el("p", { class: "mudanca" }, el("b", { text: "Desde a semana passada: " }), textoMudancas(extra.m) + "."));
+      const caminho = blocoCaminho(r, extra.x);
+      if (caminho) caminhoCaixa.replaceChildren(caminho);
       const ex = blocoDetalhes(r, extra.x);
       if (ex) excelenciaCaixa.replaceChildren(ex);
     })
@@ -1454,6 +1525,20 @@ function evolucao(semanas) {
 
 // ---------- quem mais subiu e quem mais caiu ----------
 
+// frase curta do que mudou no site de uma semana pra outra. m = {i: [[check, antes, agora]], x: delta detalhes}
+const ORDEM_STATUS = { f: 0, w: 1, p: 2 };
+function textoMudancas(m) {
+  if (!m) return "o site não mudou; a posição mudou porque outras cidades se mexeram";
+  const nome = (c) => ITENS[c]?.[0] ?? c;
+  const melhorou = (m.i || []).filter(([, a, b]) => ORDEM_STATUS[b] > ORDEM_STATUS[a]).map(([c]) => nome(c));
+  const piorou = (m.i || []).filter(([, a, b]) => ORDEM_STATUS[b] < ORDEM_STATUS[a]).map(([c]) => nome(c));
+  const partes = [];
+  if (melhorou.length) partes.push(`melhorou ${melhorou.join(", ")}`);
+  if (piorou.length) partes.push(`piorou ${piorou.join(", ")}`);
+  if (m.x) partes.push(`${m.x > 0 ? "+" : "−"}${fmtPontos(Math.abs(m.x))} em detalhes`);
+  return partes.join("; ") || "o site não mudou; a posição mudou porque outras cidades se mexeram";
+}
+
 function movimento(resumo) {
   const comVariacao = ranqueados.filter((r) => r.variacao != null && r.variacao !== 0);
   if (!comVariacao.length) return;
@@ -1468,6 +1553,7 @@ function movimento(resumo) {
       el("span", { class: "mov-nome" }, r.municipio, el("span", { class: "uf", text: r.uf })),
       el("span", { class: "mov-pos", text: `${num(antes)}º → ${num(r.posBr)}º` }),
       seta(r),
+      resumo.mov ? el("span", { class: "mov-motivo", text: textoMudancas(resumo.mov[r.ibge]) }) : null,
     );
     botao.addEventListener("click", () => abrirFicha(r));
     return el("li", {}, botao);
@@ -1691,6 +1777,7 @@ async function iniciar() {
     oficiais = ranqueados.filter((r) => r.oficial);
   }
   totalRanking = resumo.oficiais || oficiais.length;
+  totaisRanking = todos.filter((r) => r.posBr != null).map(totalDe).sort((a, b) => b - a);
   listaOrdenada = [...oficiais, ...todos.filter((r) => !(r.acessivel && r.oficial))];
   calcularPorEstado(ranqueados);
 

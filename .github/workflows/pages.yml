@@ -37,7 +37,7 @@ jobs:
 
       - name: Pegar resultados da varredura
         if: ${{ inputs.artefato }}
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artefato }}
           path: .

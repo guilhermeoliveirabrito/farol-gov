@@ -55,3 +55,10 @@ jobs:
           include-hidden-files: true
       - id: deploy
         uses: actions/deploy-pages@v5
+        # a API de artifacts do GitHub as vezes falha (07/12 falhou duas vezes seguidas);
+        # espera um pouco e tenta de novo antes de dar o deploy por perdido
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5

@@ -172,7 +172,8 @@ Nas metodologias 3 e 4 (semana de 16/11), os detalhes descontavam da nota base. 
 
 - **Posição no Brasil**: ordem de nota base + detalhes entre as cidades que estão no ranking. Se ainda empatar, desempata por:
   1. mais itens cumpridos por inteiro (dois parciais somam o mesmo que um inteiro na nota, mas aqui valem menos);
-  2. maior população, ou seja, mais gente protegida. Esse critério existe porque várias prefeituras ficam no mesmo servidor, com o site montado igual (24 de SE no servidor do governo do estado), e nenhum critério técnico consegue separá-las.
+  2. melhor média de nota base + detalhes nas 4 semanas anteriores (vale a última varredura de cada semana; semana com o site fora do ar conta zero). Fica na frente quem está protegida há mais tempo, e não só quem chegou lá agora. Entrou na semana de 07/12; as medalhas anteriores não mudam;
+  3. maior população, ou seja, mais gente protegida. Esse critério existe porque várias prefeituras ficam no mesmo servidor, com o site montado igual (24 de SE no servidor do governo do estado), e nenhum critério técnico consegue separá-las.
   Só cidades sem população conhecida e com tudo igual dividem a posição.
 - **Variação**: diferença de posição em relação à semana anterior (a última varredura daquela semana). Se a varredura rodar de novo na mesma semana, a seta não compara as duas rodadas, porque a diferença entre elas não tem a ver com os sites. Quando entram itens novos entre uma semana e outra, a página avisa que parte do movimento vem deles. Como as notas têm poucos valores possíveis, muitas cidades empatam, e uma mudança pequena de nota ainda pode mover uma cidade muitas posições.
 - **Histórico**: cada varredura completa é guardada em `data/historico/AAAA-MM-DD.json` (vale a última do dia), só com o status de cada item. O gráfico da página e o histórico de cada cidade mostram uma varredura por semana. **As notas das semanas antigas são recalculadas com as regras atuais**, para que a comparação faça sentido. Um item novo só entra na conta a partir da semana em que começou a ser verificado. No gráfico da página, a semana em que a metodologia mudou aparece marcada.
@@ -181,7 +182,7 @@ Nas metodologias 3 e 4 (semana de 16/11), os detalhes descontavam da nota base. 
 
 - **Semana** vai de segunda a domingo, no horário de Brasília. Se houver mais de uma varredura na semana, vale só a última, do mesmo jeito que no histórico vale só a última varredura de cada dia.
 - **Quem concorre:** só quem teve todos os itens verificados naquela varredura.
-- **Pódio:** ouro, prata e bronze vão para o 1º, o 2º e o 3º do ranking, com a mesma ordem da posição (nota base + detalhes, itens inteiros, população). Quando o desempate decide uma medalha, o pódio mostra qual critério decidiu. Se duas cidades empatarem em tudo, dividem a medalha e a seguinte leva a próxima.
+- **Pódio:** ouro, prata e bronze vão para o 1º, o 2º e o 3º do ranking, com a mesma ordem da posição (nota base + detalhes, nota base, itens inteiros, média das semanas anteriores, população). Quando o desempate decide uma medalha, o pódio mostra qual critério decidiu. Se duas cidades empatarem em tudo, dividem a medalha e a seguinte leva a próxima.
 - **Semana em andamento:** o pódio da semana atual aparece como parcial até domingo, porque uma nova varredura ainda pode mudá-lo.
 - **Hall da fama:** ouro vale 10 pontos, prata 5 e bronze 2,5. Em empate de pontos, fica na frente quem tem mais ouros e depois quem tem mais pratas. Se tudo empatar, as cidades dividem a posição.
 - As notas de semanas antigas são recalculadas com as regras atuais, então as medalhas de semanas passadas também seguem a metodologia de hoje.

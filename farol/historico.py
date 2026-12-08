@@ -9,6 +9,7 @@ assim a série fica comparável. Itens que ainda não existiam numa semana simpl
 não entram na conta daquela semana.
 """
 import json
+from collections import defaultdict
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -118,8 +119,29 @@ CRITERIOS = (
     "nota",
     "mais pontos de detalhe",
     "mais itens cumpridos por inteiro",
+    "melhor média nas semanas anteriores (protegida há mais tempo)",
     "maior população (mais gente protegida)",
 )
+
+# consistencia entra no desempate a partir desta semana. Antes disso fica 0 pra todo
+# mundo, entao as medalhas que ja sairam continuam as mesmas
+INICIO_CONSISTENCIA = "2026-12-07"
+SEMANAS_CONSISTENCIA = 4
+
+
+def consistencia(anteriores):
+    """Media de (nota + detalhes) nas ultimas semanas, por cidade.
+
+    anteriores: avaliacoes (saida de avaliar_snapshot) da ultima varredura de cada
+    semana anterior, da mais antiga pra mais nova. Semana com o site fora do ar conta 0;
+    semana em que a cidade nem estava na lista nao conta."""
+    soma, n = defaultdict(float), defaultdict(int)
+    for aval in list(anteriores)[-SEMANAS_CONSISTENCIA:]:
+        for ibge, linha in aval.items():
+            n[ibge] += 1
+            if linha[0] is not None:
+                soma[ibge] += linha[0] + (linha[4] or 0)
+    return {ibge: round(soma[ibge] / n[ibge], 2) for ibge in n}
 
 
 def detalhes_do_snapshot(snap, linha):
@@ -129,15 +151,16 @@ def detalhes_do_snapshot(snap, linha):
     return float(linha[2])
 
 
-def chave(nota, status, detalhes, populacao):
-    """Chave do ranking: (nota + detalhes, nota, itens inteiros, populacao).
+def chave(nota, status, detalhes, populacao, media=None):
+    """Chave do ranking: (nota + detalhes, nota, itens inteiros, media das semanas anteriores, populacao).
 
     A nota base mede o essencial; os detalhes somam poucos pontos por cima e separam
     quem fez o essencial igual. Se ainda assim empatar (24 prefeituras de SE no mesmo
     servidor do estado, com o site montado igual), fica na frente quem tem mais itens
-    cumpridos por inteiro e, por ultimo, quem protege mais gente."""
+    cumpridos por inteiro, depois quem foi melhor nas semanas anteriores (esta protegida
+    ha mais tempo) e, por ultimo, quem protege mais gente."""
     detalhes = detalhes or 0.0
-    return (round(nota + detalhes, 2), nota, str(status).count("p"), populacao or 0)
+    return (round(nota + detalhes, 2), nota, str(status).count("p"), media or 0.0, populacao or 0)
 
 
 def criterio_do_desempate(a, b):
@@ -150,11 +173,15 @@ def criterio_do_desempate(a, b):
         return CRITERIOS[2]
     if a[3] != b[3]:
         return CRITERIOS[3]
+    if len(a) > 4 and a[4] != b[4]:
+        return CRITERIOS[4]
     return None
 
 
-def avaliar_snapshot(snap, populacao=None):
-    """Devolve {ibge: [nota, conceito, posicao oficial, posicao geral, pontos de detalhe]} com as regras atuais.
+def avaliar_snapshot(snap, populacao=None, medias=None):
+    """Devolve {ibge: [nota, conceito, posicao oficial, posicao geral, pontos de detalhe, media]} com as regras atuais.
+
+    medias: {ibge: media das semanas anteriores} (consistencia), usado so no desempate.
 
     Ranking oficial: so quem teve todos os itens daquela varredura verificados. Item nao
     verificado sai da conta da nota, entao quem teve item sem resposta pode ficar com
@@ -166,9 +193,10 @@ def avaliar_snapshot(snap, populacao=None):
         graus = resto[1] if len(resto) > 1 else ""
         nota = nota_do_status(checks, status, graus) if flags & ACESSIVEL else None
         detalhes = detalhes_do_snapshot(snap, [flags, status, *resto]) if nota is not None else None
-        saida[ibge] = [nota, conceito(nota) if nota is not None else None, None, None, detalhes]
+        media = (medias or {}).get(ibge)
+        saida[ibge] = [nota, conceito(nota) if nota is not None else None, None, None, detalhes, media]
         if nota is not None and flags & ELEGIVEL:
-            k = chave(nota, status, detalhes, (populacao or {}).get(ibge))
+            k = chave(nota, status, detalhes, (populacao or {}).get(ibge), media)
             geral[ibge] = k
             # item de peso 0 (so detalhe) sem resposta nao tira do oficial: nao mexe na nota
             if not any(st == "e" and PESOS.get(c, 0) for c, st in zip(checks, status)):

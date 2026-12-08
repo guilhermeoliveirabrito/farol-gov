@@ -93,7 +93,17 @@ def linha_do_tempo(dados, snapshots, populacao=None):
     atual = historico.compactar(dados)
     por_data = {s["data"]: s for s in snapshots}
     por_data[atual["data"]] = atual  # a varredura atual sempre vence
-    return [(data, por_data[data], historico.avaliar_snapshot(por_data[data], populacao)) for data in sorted(por_data)]
+    tempo, ultima_da_semana = [], {}
+    for data in sorted(por_data):
+        semana = medalhas.semana_de(data)
+        medias = None
+        if data >= historico.INICIO_CONSISTENCIA:
+            # so semanas anteriores contam, nunca a propria
+            medias = historico.consistencia(ultima_da_semana[s] for s in sorted(ultima_da_semana) if s < semana)
+        aval = historico.avaliar_snapshot(por_data[data], populacao, medias)
+        ultima_da_semana[semana] = aval
+        tempo.append((data, por_data[data], aval))
+    return tempo
 
 
 def por_semana(tempo):

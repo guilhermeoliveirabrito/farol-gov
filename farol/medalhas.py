@@ -45,7 +45,8 @@ def _chaves(snap, aval, ranking="oficial", populacao=None):
         status = str(m[1]) if len(m) > 1 else ""
         if ranking == "oficial" and "e" in status:
             continue
-        chaves[ibge] = chave(linha[0], status, detalhes_do_snapshot(snap or {}, m), (populacao or {}).get(ibge))
+        media = linha[5] if len(linha) > 5 else None
+        chaves[ibge] = chave(linha[0], status, detalhes_do_snapshot(snap or {}, m), (populacao or {}).get(ibge), media)
     return chaves
 
 

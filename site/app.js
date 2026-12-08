@@ -1614,6 +1614,7 @@ function explicarDesempate(semana, porIbge) {
       if (!a || !b) frase = `decidido no desempate, por ${criterio}.`;
       else if (criterio === "mais pontos de detalhe") frase = `${a} e ${b} têm a mesma nota base; ${a} fica na frente por somar mais pontos de detalhe.`;
       else if (criterio === "mais itens cumpridos por inteiro") frase = `${a} e ${b} empataram também nos detalhes; ${a} cumpriu mais itens por inteiro.`;
+      else if (criterio.startsWith("melhor média")) frase = `${a} e ${b} empataram em tudo nesta semana; ${a} fica na frente por ter ido melhor nas semanas anteriores (está protegida há mais tempo).`;
       else frase = `${a} e ${b} empataram em tudo o que é medido; ${a} fica na frente por ter mais habitantes (mais gente protegida).`;
       return el("span", { class: "frase-desempate" }, el("b", { text: `${NOME_MEDALHA[tipo]}: ` }), frase);
     });

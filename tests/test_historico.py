@@ -21,7 +21,7 @@ def test_compactar_e_recalcular():
     aval = historico.avaliar_snapshot(snap)
     assert aval["1"][:4] == [100.0, "A", 1, 1]
     assert aval["2"][2] == 2
-    assert aval["3"] == [None, None, None, None, None]
+    assert aval["3"] == [None, None, None, None, None, None]
     # tem nota, mas fica fora do ranking
     assert aval["4"][0] == 100.0 and aval["4"][2] is None
 
@@ -108,3 +108,19 @@ def test_detalhes_somam_por_cima_e_desempatam():
 def test_snapshot_antigo_nao_tem_pontos_de_detalhe():
     snap = {"data": "2026-11-13", "checks": ["https"], "m": {"1": [3, "p", 5]}}  # 5 era contagem de excelencia
     assert historico.avaliar_snapshot(snap)["1"][4] == 0.0
+
+
+def test_consistencia_desempata_antes_da_populacao():
+    # media so das semanas que a cidade aparece; site fora do ar conta 0
+    semanas = [
+        {"a": [80.0, "B", 1, 1, 2.0], "b": [None, None, None, None, None]},
+        {"a": [90.0, "A", 1, 1, 2.0], "b": [90.0, "A", 1, 1, 2.0], "c": [50.0, "C", 2, 2, 0.0]},
+    ]
+    assert historico.consistencia(semanas) == {"a": 87.0, "b": 46.0, "c": 50.0}
+    # mesmo total e mesmos itens: ganha quem foi melhor antes, mesmo com menos gente
+    a = historico.chave(90.0, "ppp", 2.0, 1000, media=87.0)
+    b = historico.chave(90.0, "ppp", 2.0, 500000, media=46.0)
+    assert a > b
+    assert historico.criterio_do_desempate(a, b) == historico.CRITERIOS[3]
+    # sem historico (media igual), a populacao decide como antes
+    assert historico.criterio_do_desempate(historico.chave(90.0, "ppp", 2.0, 10), historico.chave(90.0, "ppp", 2.0, 5)) == historico.CRITERIOS[4]

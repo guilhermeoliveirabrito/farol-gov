@@ -1341,7 +1341,7 @@ function linhaCidade(r) {
     el(
       "span",
       { class: "nome" },
-      r.posBr != null ? el("span", { class: "pos-lista", text: `${num(r.posBr)}º` }) : null,
+      r.posBr != null ? el("span", { class: `pos-lista${r.posBr <= 3 ? ` lugar-${r.posBr}` : ""}`, text: `${num(r.posBr)}º` }) : null,
       r.municipio || r.dominio,
       chipsMedalhas(r),
       r.nota != null && !r.oficial && r.naoVerificados
@@ -1595,10 +1595,20 @@ function podio(semana, porIbge, atual) {
           return b;
         })
       : [el("span", { class: "podio-vazio", text: "ninguém" })];
-    return el("li", { class: `degrau ${tipo} ${altura}` }, el("div", { class: "podio-nomes" }, ...nomes), el("div", { class: "bloco", title: titulo(tipo) }, icone(tipo), el("span", { text: NOME_MEDALHA[tipo] })));
+    const lugar = { ouro: 1, prata: 2, bronze: 3 }[tipo];
+    return el(
+      "li",
+      { class: `degrau ${tipo} ${altura}` },
+      el("div", { class: "podio-nomes" }, ...nomes),
+      // o icone ja diz o metal; o nome dele fica pro leitor de tela e pro title
+      el("div", { class: "bloco", title: titulo(tipo) }, icone(tipo), el("span", { class: "lugar", text: `${lugar}º` }), el("span", { class: "sr", text: NOME_MEDALHA[tipo] })),
+    );
   };
   // prata na esquerda, ouro no meio, bronze na direita, como num podio de verdade
-  return el("ol", { class: "podio", "aria-label": "Pódio" }, degrau("prata", "medio"), degrau("ouro", "alto"), degrau("bronze", "baixo"));
+  const lista = el("ol", { class: "podio", "aria-label": "Pódio" }, degrau("prata", "medio"), degrau("ouro", "alto"), degrau("bronze", "baixo"));
+  // os degraus sobem quando o podio aparece (bronze, prata, ouro); trocar de semana repete
+  quandoAparecer(lista, () => lista.classList.add("pronto"));
+  return lista;
 }
 
 // uma frase por medalha decidida no desempate, com o nome de quem ficou logo atras.
@@ -1652,7 +1662,7 @@ function medalhasSecao(resumo) {
       const b = el(
         "button",
         { type: "button", class: "hall-linha" },
-        el("span", { class: "hall-pos", text: `${h.pos}º` }),
+        el("span", { class: `hall-pos${h.pos <= 3 ? ` lugar-${h.pos}` : ""}`, text: `${h.pos}º` }),
         el("span", { class: "hall-nome" }, h.r.municipio, el("span", { class: "uf", text: h.r.uf })),
         el("span", { class: "hall-medalhas" }, contagem(h.r, "ouro", h.o), contagem(h.r, "prata", h.p), contagem(h.r, "bronze", h.b)),
         el("span", { class: "hall-pontos", text: `${num(h.pontos)} pts` }),

@@ -366,11 +366,38 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
   border-radius: 10px 10px 0 0; background: var(--papel); border: 1px solid var(--linha); border-bottom: 0;
   font-family: var(--titulo); font-weight: 800; font-size: 1.05rem; isolation: isolate;
 }
-.degrau .bloco .med-icone { width: 34px; height: 34px; margin-top: 12px; box-shadow: inset 0 0 0 3px var(--borda); }
+.degrau .bloco .med-icone { width: 34px; height: 34px; margin-top: 8px; box-shadow: inset 0 0 0 3px var(--borda); }
 .degrau .bloco .med-icone::before { left: 8px; top: -14px; width: 18px; height: 16px; }
-.degrau.alto .bloco { height: 170px; }
-.degrau.medio .bloco { height: 125px; }
-.degrau.baixo .bloco { height: 95px; }
+/* cada degrau com a cor do metal no topo e o numero do lugar embaixo */
+.degrau { --metal: #d9a527; }
+.degrau.prata { --metal: #a9b3bd; }
+.degrau.bronze { --metal: #c57d43; }
+.degrau .bloco {
+  position: relative; overflow: hidden; border-top: 4px solid var(--metal);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--metal) 20%, var(--papel)), var(--papel) 75%);
+}
+.degrau .bloco .lugar {
+  font-family: var(--titulo); font-weight: 800; font-size: 2.3rem; line-height: 1; letter-spacing: -.02em;
+  color: color-mix(in srgb, var(--metal) 70%, var(--tinta));
+}
+.degrau.alto .bloco .lugar { font-size: 3rem; }
+
+/* entrada: os degraus crescem do chao em ordem (bronze, prata, ouro) e o nome cai em cima */
+.podio .bloco, .podio .podio-nomes { opacity: 0; }
+.podio.pronto .bloco { opacity: 1; transform-origin: bottom; animation: degrau .7s var(--suave-mov) both; animation-delay: var(--atraso); }
+.podio.pronto .podio-nomes { opacity: 1; animation: nome .5s var(--suave-mov) both; animation-delay: calc(var(--atraso) + .45s); }
+.podio.pronto .bloco .med-icone { animation: balanca 1.1s ease-out both; animation-delay: calc(var(--atraso) + .55s); transform-origin: 50% -14px; }
+.degrau.baixo { --atraso: 0s; }
+.degrau.medio { --atraso: .22s; }
+.degrau.alto { --atraso: .44s; }
+@keyframes degrau { from { transform: scaleY(0); } }
+@keyframes nome { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes balanca { 0% { transform: rotate(-24deg); } 35% { transform: rotate(14deg); } 65% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce), print { .podio .bloco, .podio .podio-nomes { opacity: 1; } }
+
+.degrau.alto .bloco { height: 185px; }
+.degrau.medio .bloco { height: 148px; }
+.degrau.baixo .bloco { height: 122px; }
 .degrau.alto .podio-cidade b { font-size: 1.35rem; }
 
 .hall-caixa { margin-top: 64px; max-width: 760px; }
@@ -388,6 +415,10 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
 }
 .hall-linha:hover { background: var(--papel); }
 .hall-pos { font-family: var(--titulo); font-weight: 800; }
+/* os tres primeiros do hall com a cor do metal */
+.hall-pos.lugar-1, .pos-lista.lugar-1 { color: #a87a0a; }
+.hall-pos.lugar-2, .pos-lista.lugar-2 { color: #6f7a86; }
+.hall-pos.lugar-3, .pos-lista.lugar-3 { color: #9a5c28; }
 .hall-nome { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hall-nome .uf { color: var(--suave); font-weight: 400; font-size: .85rem; margin-left: 6px; }
 .hall-medalhas { display: grid; grid-template-columns: repeat(3, 40px); gap: 8px; }
@@ -577,7 +608,9 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
   .hall-medalhas > span:empty { display: none; }
   .hall-pontos { grid-column: 3; grid-row: 1; }
   .podio-cidade b, .degrau.alto .podio-cidade b { font-size: 1rem; }
-  .degrau.alto .bloco { height: 130px; } .degrau.medio .bloco { height: 98px; } .degrau.baixo .bloco { height: 86px; }
+  .degrau.alto .bloco { height: 150px; } .degrau.medio .bloco { height: 122px; } .degrau.baixo .bloco { height: 104px; }
+  .degrau .bloco { padding-top: 12px; gap: 4px; }
+  .degrau .bloco .lugar { font-size: 1.8rem; } .degrau.alto .bloco .lugar { font-size: 2.3rem; }
   .legenda-luzes { display: none; }
   .esqueleto { grid-template-columns: minmax(0, 1fr) 52px; }
   .esqueleto span:nth-child(2) { display: none; }

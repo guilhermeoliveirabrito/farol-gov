@@ -75,19 +75,19 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1500107,Abaetetuba,PA,www.abaetetuba.pa.gov.br,-1.7178,-48.8828,158188,
 1500206,Acará,PA,acara.pa.gov.br,-1.9608,-48.1969,63110,
 1500347,Água Azul do Norte,PA,www.aguaazuldonorte.pa.gov.br,-6.7908,-50.4669,18080,
-1500602,Altamira,PA,altamira.pa.gov.br,-3.2028,-52.2058,126279,inferido
+1500602,Altamira,PA,www.altamira.pa.gov.br,-3.2028,-52.2058,126279,
 1500800,Ananindeua,PA,www.ananindeua.pa.gov.br,-1.3658,-48.3719,478778,
-1501105,Bagre,PA,www.bagre.pa.gov.br,-1.9,-50.1639,35147,
+1501105,Bagre,PA,bagre.pa.gov.br,-1.9,-50.1639,35147,inferido
 1501303,Barcarena,PA,barcarena.pa.gov.br,-1.5058,-48.6258,126650,
 1501402,Belém,PA,www.belem.pa.gov.br,-1.4558,-48.5039,1303403,
-1501576,Bom Jesus do Tocantins,PA,bomjesusdotocantins.pa.gov.br,-5.0508,-48.6089,18005,inferido
+1501576,Bom Jesus do Tocantins,PA,www.bomjesusdotocantins.pa.gov.br,-5.0508,-48.6089,18005,
 1501600,Bonito,PA,bonito.pa.gov.br,-1.3628,-47.3069,12622,
 1501709,Bragança,PA,www.braganca.pa.gov.br,-1.0628,-46.7728,123082,
-1501725,Brasil Novo,PA,brasilnovo.pa.gov.br,-3.2619,-52.6678,24718,inferido
-1501808,Breves,PA,www.prefeiturabreves.pa.gov.br,-1.6804,-50.4791,106968,
+1501725,Brasil Novo,PA,www.brasilnovo.pa.gov.br,-3.2619,-52.6678,24718,
+1501808,Breves,PA,www.breves.pa.gov.br,-1.6804,-50.4791,106968,inferido
 1501956,Cachoeira do Piriá,PA,cachoeiradopiria.pa.gov.br,-1.6708,-46.5289,19630,
 1502103,Cametá,PA,www.cameta.pa.gov.br,-2.2439,-49.4958,134184,
-1502152,Canaã dos Carajás,PA,canaadoscarajas.pa.gov.br,-6.4969,-49.8778,77079,inferido
+1502152,Canaã dos Carajás,PA,www.canaadoscarajas.pa.gov.br,-6.4969,-49.8778,77079,
 1502202,Capanema,PA,www.capanema.pa.gov.br,-1.1958,-47.1808,70394,
 1502301,Capitão Poço,PA,www.capitaopoco.pa.gov.br,-1.745,-47.065,60318,
 1502400,Castanhal,PA,www.castanhal.pa.gov.br,-1.2969,-47.9219,209126,
@@ -102,7 +102,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1504208,Marabá,PA,www.maraba.pa.gov.br,-5.3689,-49.1178,290975,
 1504406,Marapanim,PA,www.marapanim.pa.gov.br,-0.7139,-47.6939,28563,
 1504422,Marituba,PA,www.marituba.pa.gov.br,-1.355,-48.3419,135812,
-1504802,Monte Alegre,PA,www.prefeiturademontealegre.pa.gov.br,-2.0078,-54.0689,64002,
+1504802,Monte Alegre,PA,www.montealegre.pa.gov.br,-2.0078,-54.0689,64002,inferido
 1504950,Nova Esperança do Piriá,PA,www.novaesperancadopiria.pa.gov.br,-2.2689,-46.9658,20478,
 1505106,Óbidos,PA,www.obidos.pa.gov.br,-1.9178,-55.5178,52229,
 1505304,Oriximiná,PA,www.oriximina.pa.gov.br,-1.7658,-55.8658,68294,
@@ -110,15 +110,15 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1505437,Ourilândia do Norte,PA,www.ourilandia.pa.gov.br,-6.755,-51.0839,32467,
 1505502,Paragominas,PA,www.paragominas.pa.gov.br,-2.995,-47.3528,115838,
 1505536,Parauapebas,PA,www.parauapebas.pa.gov.br,-6.0678,-49.9019,305771,
-1506138,Redenção,PA,citybrazil.uol.com.br,-8.0289,-50.0308,85597,
+1506138,Redenção,PA,www.redencao.pa.gov.br,-8.0289,-50.0308,85597,inferido
 1506559,Santa Luzia do Pará,PA,www.santaluziadopara.pa.gov.br,-1.5169,-46.9419,20370,
-1506807,Santarém,PA,www.santarem.pa.gov.br,-2.4428,-54.7078,360871,
+1506807,Santarém,PA,santarem.pa.gov.br,-2.4428,-54.7078,360871,inferido
 1506906,Santarém Novo,PA,www.santaremnovo.pa.gov.br,-0.9289,-47.3969,6116,
 1507300,São Félix do Xingu,PA,www.sfxingu.pa.gov.br,-6.645,-51.995,65418,
 1507458,São Geraldo do Araguaia,PA,www.saogeraldodoaraguaia.pa.gov.br,-6.4008,-48.555,24255,
 1507607,São Miguel do Guamá,PA,www.saomigueldoguama.pa.gov.br,-1.6269,-47.4828,60268,
 1507904,Soure,PA,soure.pa.gov.br,-0.7169,-48.5228,24204,
-1508100,Tucuruí,PA,tucurui.pa.gov.br,-3.7678,-49.6728,91306,inferido
+1508100,Tucuruí,PA,www.pmt.pa.gov.br,-3.7678,-49.6728,91306,
 1600204,Calçoene,AP,www.calcoene.ap.gov.br,2.4978,-50.9489,10612,
 1600279,Laranjal do Jari,AP,www.laranjaldojari.ap.gov.br,-0.8419,-52.5158,35114,
 1600303,Macapá,AP,www.macapa.ap.gov.br,0.033,-51.0653,442933,inferido
@@ -1748,7 +1748,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 3304706,Santo Antônio de Pádua,RJ,www.santoantoniodepadua.rj.gov.br,-21.5389,-42.18,41325,
 3304755,São Francisco de Itabapoana,RJ,www.pmsfi.rj.gov.br,-21.47,-41.1189,45059,
 3304805,São Fidélis,RJ,saofidelis.rj.gov.br,-21.6458,-41.7469,41212,
-3304904,São Gonçalo,RJ,www.saogoncalo.rj.gov.br,-22.8269,-43.0539,896744,
+3304904,São Gonçalo,RJ,www.pmsg.rj.gov.br,-22.8269,-43.0539,896744,
 3305000,São João da Barra,RJ,www.sjb.rj.gov.br,-21.64,-41.0508,36573,
 3305109,São João de Meriti,RJ,www.prefeiturasaojoaodemeriti.rj.gov.br,-22.8039,-43.3719,440962,
 3305133,São José de Ubá,RJ,www.saojosedeuba.rj.gov.br,-21.3578,-41.9428,7070,
@@ -3701,37 +3701,90 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 1304260,Uarini,AM,www.uarini.am.gov.br,-2.99,-65.1078,14431,inferido
 1304302,Urucará,AM,www.urucara.am.gov.br,-2.5358,-57.76,19617,inferido
 1304401,Urucurituba,AM,urucurituba.am.gov.br,-3.1308,-58.155,23945,inferido
-1500131,Abel Figueiredo,PA,abelfigueiredo.pa.gov.br,-4.9539,-48.3928,7536,inferido
+1500131,Abel Figueiredo,PA,www.abelfigueiredo.pa.gov.br,-4.9539,-48.3928,7536,inferido
+1500305,Afuá,PA,www.afua.pa.gov.br,-0.1569,-50.3869,37765,inferido
+1500404,Alenquer,PA,www.alenquer.pa.gov.br,-1.9419,-54.7378,69377,inferido
 1500503,Almeirim,PA,www.almeirim.pa.gov.br,-1.5228,-52.5819,34280,inferido
-1500701,Anajás,PA,anajas.pa.gov.br,-0.9869,-49.94,28011,inferido
-1500859,Anapu,PA,anapu.pa.gov.br,-3.4719,-51.1978,31850,inferido
-1500958,Aurora do Pará,PA,auroradopara.pa.gov.br,-2.1339,-47.5628,32200,inferido
-1501204,Baião,PA,baiao.pa.gov.br,-2.7908,-49.6719,51641,inferido
-1502004,Cachoeira do Arari,PA,cachoeiradoarari.pa.gov.br,-1.0108,-48.9628,23981,inferido
+1500701,Anajás,PA,www.anajas.pa.gov.br,-0.9869,-49.94,28011,inferido
+1500859,Anapu,PA,www.anapu.pa.gov.br,-3.4719,-51.1978,31850,inferido
+1500909,Augusto Corrêa,PA,www.augustocorrea.pa.gov.br,-1.0219,-46.645,44573,inferido
+1500958,Aurora do Pará,PA,www.auroradopara.pa.gov.br,-2.1339,-47.5628,32200,inferido
+1501006,Aveiro,PA,www.aveiro.pa.gov.br,-3.6058,-55.3319,18290,inferido
+1501204,Baião,PA,www.baiao.pa.gov.br,-2.7908,-49.6719,51641,inferido
+1501253,Bannach,PA,www.bannach.pa.gov.br,-7.3478,-50.3958,4031,inferido
+1501451,Belterra,PA,www.belterra.pa.gov.br,-2.6358,-54.9369,18099,inferido
+1501501,Benevides,PA,www.benevides.pa.gov.br,-1.3608,-48.245,63567,inferido
+1501758,Brejo Grande do Araguaia,PA,www.brejograndedoaraguaia.pa.gov.br,-5.6989,-48.4128,6783,inferido
+1501782,Breu Branco,PA,www.breubranco.pa.gov.br,-3.7789,-49.5675,45712,inferido
+1501907,Bujaru,PA,www.bujaru.pa.gov.br,-1.515,-48.045,24383,inferido
+1502004,Cachoeira do Arari,PA,www.cachoeiradoarari.pa.gov.br,-1.0108,-48.9628,23981,inferido
+1502707,Conceição do Araguaia,PA,www.conceicaodoaraguaia.pa.gov.br,-8.2578,-49.265,44617,inferido
+1502756,Concórdia do Pará,PA,www.concordiadopara.pa.gov.br,-1.9908,-47.9489,26881,inferido
 1502806,Curralinho,PA,pmcurralinho.pa.gov.br,-1.8139,-49.795,33903,inferido
-1502905,Curuçá,PA,curuca.pa.gov.br,-0.7339,-47.855,44880,inferido
-1502954,Eldorado do Carajás,PA,eldoradodocarajas.pa.gov.br,-6.1039,-49.355,28192,inferido
-1503002,Faro,PA,faro.pa.gov.br,-2.1708,-56.745,8728,inferido
-1503044,Floresta do Araguaia,PA,florestadoaraguaia.pa.gov.br,-7.5539,-49.7128,17898,inferido
-1503309,Igarapé-Miri,PA,igarapemiri.pa.gov.br,-1.975,-48.96,64831,inferido
-1503457,Ipixuna do Pará,PA,ipixunadopara.pa.gov.br,-2.5578,-47.4939,30329,inferido
-1503804,Jacundá,PA,jacunda.pa.gov.br,-4.4508,-49.1158,37707,inferido
-1503903,Juruti,PA,juruti.pa.gov.br,-2.1519,-56.0919,50881,inferido
-1504000,Limoeiro do Ajuru,PA,limoeirodoajuru.pa.gov.br,-1.895,-49.3808,29569,inferido
-1504703,Moju,PA,moju.pa.gov.br,-1.8839,-48.7689,91760,inferido
-1505007,Nova Timboteua,PA,novatimboteua.pa.gov.br,-1.2058,-47.3858,12806,inferido
+1502905,Curuçá,PA,www.curuca.pa.gov.br,-0.7339,-47.855,44880,inferido
+1502954,Eldorado do Carajás,PA,www.eldoradodocarajas.pa.gov.br,-6.1039,-49.355,28192,inferido
+1503002,Faro,PA,www.faro.pa.gov.br,-2.1708,-56.745,8728,inferido
+1503044,Floresta do Araguaia,PA,www.florestadoaraguaia.pa.gov.br,-7.5539,-49.7128,17898,inferido
+1503077,Garrafão do Norte,PA,www.garrafaodonorte.pa.gov.br,-1.9339,-47.0528,24703,inferido
+1503101,Gurupá,PA,www.gurupa.pa.gov.br,-1.405,-51.64,34137,inferido
+1503309,Igarapé-Miri,PA,www.igarapemiri.pa.gov.br,-1.975,-48.96,64831,inferido
+1503408,Inhangapi,PA,www.inhangapi.pa.gov.br,-1.43,-47.9169,10325,inferido
+1503457,Ipixuna do Pará,PA,www.ipixunadopara.pa.gov.br,-2.5578,-47.4939,30329,inferido
+1503705,Itupiranga,PA,www.itupiranga.pa.gov.br,-5.135,-49.3269,53439,inferido
+1503754,Jacareacanga,PA,www.jacareacanga.pa.gov.br,-6.2239,-57.7539,24042,inferido
+1503804,Jacundá,PA,www.jacunda.pa.gov.br,-4.4508,-49.1158,37707,inferido
+1503903,Juruti,PA,www.juruti.pa.gov.br,-2.1519,-56.0919,50881,inferido
+1504000,Limoeiro do Ajuru,PA,www.limoeirodoajuru.pa.gov.br,-1.895,-49.3808,29569,inferido
+1504109,Magalhães Barata,PA,www.magalhaesbarata.pa.gov.br,-0.795,-47.5978,8115,inferido
+1504307,Maracanã,PA,www.maracana.pa.gov.br,-0.765,-47.45,29559,inferido
+1504455,Medicilândia,PA,www.medicilandia.pa.gov.br,-3.4458,-52.8889,32347,inferido
+1504505,Melgaço,PA,www.melgaco.pa.gov.br,-1.8039,-50.7119,30080,inferido
+1504604,Mocajuba,PA,www.mocajuba.pa.gov.br,-2.5839,-49.5069,27198,inferido
+1504703,Moju,PA,www.moju.pa.gov.br,-1.8839,-48.7689,91760,inferido
+1504752,Mojuí dos Campos,PA,www.mojuidoscampos.pa.gov.br,-2.6847,-54.6403,23501,inferido
+1504901,Muaná,PA,www.muana.pa.gov.br,-1.5278,-49.2169,45368,inferido
+1504976,Nova Ipixuna,PA,www.novaipixuna.pa.gov.br,-4.9208,-49.0769,13955,inferido
+1505007,Nova Timboteua,PA,www.novatimboteua.pa.gov.br,-1.2058,-47.3858,12806,inferido
+1505031,Novo Progresso,PA,www.novoprogresso.pa.gov.br,-7.1469,-55.3819,33638,inferido
 1505064,Novo Repartimento,PA,www.novorepartimento.pa.gov.br,-4.2511,-49.9469,60732,inferido
-1505908,Porto de Moz,PA,portodemoz.pa.gov.br,-1.7478,-52.2378,40597,inferido
-1506005,Prainha,PA,prainha.pa.gov.br,-1.8,-53.48,45354,inferido
-1506401,Santa Cruz do Arari,PA,santacruzdoarari.pa.gov.br,-0.6639,-49.1628,7445,inferido
-1506583,Santa Maria das Barreiras,PA,santamariadasbarreiras.pa.gov.br,-8.855,-49.7219,16548,inferido
-1507474,São João de Pirabas,PA,saojoaodepirabas.pa.gov.br,-0.7689,-47.1739,20689,inferido
-1507508,São João do Araguaia,PA,saojoaodoaraguaia.pa.gov.br,-5.3578,-48.7908,35774,inferido
-1507961,Terra Alta,PA,terraalta.pa.gov.br,-1.0378,-47.9078,10400,inferido
-1507979,Terra Santa,PA,terrasanta.pa.gov.br,-2.1039,-56.4869,18782,inferido
-1508050,Trairão,PA,trairao.pa.gov.br,-4.5739,-55.9439,15242,inferido
-1508357,Vitória do Xingu,PA,vitoriadoxingu.pa.gov.br,-2.88,-52.01,16552,inferido
-1508407,Xinguara,PA,xinguara.pa.gov.br,-7.095,-49.9458,52893,inferido
+1505205,Oeiras do Pará,PA,www.oeirasdopara.pa.gov.br,-2.0028,-49.8539,33844,inferido
+1505486,Pacajá,PA,www.pacaja.pa.gov.br,-3.8378,-50.6378,41097,inferido
+1505494,Palestina do Pará,PA,www.palestinadopara.pa.gov.br,-5.7419,-48.3169,6885,inferido
+1505551,Pau-d'Arco,PA,www.paudarco.pa.gov.br,-7.8328,-50.0439,6931,inferido
+1505635,Piçarra,PA,www.picarra.pa.gov.br,-6.4378,-48.8719,12832,inferido
+1505650,Placas,PA,www.placas.pa.gov.br,-3.8678,-54.22,18668,inferido
+1505700,Ponta de Pedras,PA,www.pontadepedras.pa.gov.br,-1.39,-48.8708,24984,inferido
+1505809,Portel,PA,www.portel.pa.gov.br,-1.9358,-50.8208,67580,inferido
+1505908,Porto de Moz,PA,www.portodemoz.pa.gov.br,-1.7478,-52.2378,40597,inferido
+1506005,Prainha,PA,www.prainha.pa.gov.br,-1.8,-53.48,45354,inferido
+1506104,Primavera,PA,www.primavera.pa.gov.br,-0.9428,-47.1158,26479,inferido
+1506112,Quatipuru,PA,www.quatipuru.pa.gov.br,-0.9008,-47.0058,11524,inferido
+1506161,Rio Maria,PA,www.riomaria.pa.gov.br,-7.3108,-50.0478,18384,inferido
+1506187,Rondon do Pará,PA,www.rondondopara.pa.gov.br,-4.7758,-48.0669,53143,inferido
+1506195,Rurópolis,PA,www.ruropolis.pa.gov.br,-4.0958,-54.91,35769,inferido
+1506203,Salinópolis,PA,www.salinopolis.pa.gov.br,-0.6289,-47.3558,44772,inferido
+1506401,Santa Cruz do Arari,PA,www.santacruzdoarari.pa.gov.br,-0.6639,-49.1628,7445,inferido
+1506583,Santa Maria das Barreiras,PA,www.santamariadasbarreiras.pa.gov.br,-8.855,-49.7219,16548,inferido
+1507102,São Caetano de Odivelas,PA,www.saocaetanodeodivelas.pa.gov.br,-0.75,-48.02,16666,inferido
+1507151,São Domingos do Araguaia,PA,www.saodomingosdoaraguaia.pa.gov.br,-5.5378,-48.7328,21092,inferido
+1507201,São Domingos do Capim,PA,www.saodomingosdocapim.pa.gov.br,-1.675,-47.775,30599,inferido
+1507409,São Francisco do Pará,PA,www.saofranciscodopara.pa.gov.br,-1.1689,-47.795,14894,inferido
+1507466,São João da Ponta,PA,www.saojoaodaponta.pa.gov.br,-0.85,-47.92,4430,inferido
+1507474,São João de Pirabas,PA,www.saojoaodepirabas.pa.gov.br,-0.7689,-47.1739,20689,inferido
+1507508,São João do Araguaia,PA,www.saojoaodoaraguaia.pa.gov.br,-5.3578,-48.7908,35774,inferido
+1507755,Sapucaia,PA,www.sapucaia.pa.gov.br,-6.9412,-49.6981,5847,inferido
+1507953,Tailândia,PA,www.tailandia.pa.gov.br,-2.9469,-48.9528,72493,inferido
+1507961,Terra Alta,PA,www.terraalta.pa.gov.br,-1.0378,-47.9078,10400,inferido
+1507979,Terra Santa,PA,www.terrasanta.pa.gov.br,-2.1039,-56.4869,18782,inferido
+1508001,Tomé-Açu,PA,prefeituratomeacu.pa.gov.br,-2.4189,-48.1519,73058,inferido
+1508035,Tracuateua,PA,www.tracuateua.pa.gov.br,-1.0719,-46.8969,28595,inferido
+1508050,Trairão,PA,www.trairao.pa.gov.br,-4.5739,-55.9439,15242,inferido
+1508126,Ulianópolis,PA,www.ulianopolis.pa.gov.br,-3.7558,-47.5008,37972,inferido
+1508159,Uruará,PA,www.uruara.pa.gov.br,-3.7178,-53.7369,43558,inferido
+1508209,Vigia,PA,www.vigia.pa.gov.br,-0.8578,-48.1419,50832,inferido
+1508308,Viseu,PA,www.viseu.pa.gov.br,-1.1969,-46.14,58692,inferido
+1508357,Vitória do Xingu,PA,www.vitoriadoxingu.pa.gov.br,-2.88,-52.01,16552,inferido
+1508407,Xinguara,PA,www.xinguara.pa.gov.br,-7.095,-49.9458,52893,inferido
 1600055,Serra do Navio,AP,www.serradonavio.ap.gov.br,0.9014,-52.0022,4673,inferido
 1600105,Amapá,AP,www.amapa.ap.gov.br,2.0528,-50.7928,7943,inferido
 1600212,Cutias,AP,www.cutias.ap.gov.br,0.9858,-50.8019,4461,inferido
@@ -3891,7 +3944,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2104206,Fortuna,MA,www.fortuna.ma.gov.br,-5.7328,-44.1578,16976,inferido
 2104404,Gonçalves Dias,MA,www.goncalvesdias.ma.gov.br,-5.1508,-44.2989,17206,inferido
 2104503,Governador Archer,MA,www.governadorarcher.ma.gov.br,-5.0219,-44.2708,12051,inferido
-2104552,Governador Edison Lobão,MA,www.governadoredisonlobao.ma.gov.br,-5.7489,-47.3608,18411,inferido
 2104602,Governador Eugénio Barros,MA,www.governadoreugeniobarros.ma.gov.br,-5.3228,-44.2469,13930,inferido
 2104628,Governador Luiz Rocha,MA,www.governadorluizrocha.ma.gov.br,-5.4689,-44.0739,7063,inferido
 2104677,Governador Nunes Freire,MA,www.governadornunesfreire.ma.gov.br,-2.1258,-45.885,23128,inferido
@@ -4268,7 +4320,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2401206,Arez,RN,www.arez.rn.gov.br,-6.1939,-35.16,13251,inferido
 2401305,Campo Grande,RN,www.campogrande.rn.gov.br,-5.8639,-37.31,12437,inferido
 2401404,Baía Formosa,RN,www.baiaformosa.rn.gov.br,-6.3689,-35.0078,9373,inferido
-2401453,Baraúna,RN,www.barauna.rn.gov.br,-5.08,-37.6169,29112,inferido
 2401503,Barcelona,RN,www.barcelona.rn.gov.br,-5.9508,-35.9258,3986,inferido
 2401602,Bento Fernandes,RN,www.bentofernandes.rn.gov.br,-5.6939,-35.82,4807,inferido
 2401651,Bodó,RN,www.bodo.rn.gov.br,-5.9878,-36.4128,2306,inferido
@@ -4277,7 +4328,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2401859,Caiçara do Norte,RN,www.caicaradonorte.rn.gov.br,-5.135,-35.985,6293,inferido
 2401909,Caiçara do Rio do Vento,RN,www.caicaradoriodovento.rn.gov.br,-5.76,-35.9978,3268,inferido
 2402105,Campo Redondo,RN,www.camporedondo.rn.gov.br,-6.2428,-36.1828,10215,inferido
-2402402,Carnaúba dos Dantas,RN,www.carnaubadosdantas.rn.gov.br,-6.5558,-36.595,8297,inferido
+2402402,Carnaúba dos Dantas,RN,carnaubadosdantas.rn.gov.br,-6.5558,-36.595,8297,inferido
 2402501,Carnaubais,RN,www.carnaubais.rn.gov.br,-5.3408,-36.8328,9714,inferido
 2402600,Ceará-Mirim,RN,www.cearamirim.rn.gov.br,-5.6339,-35.4258,79115,inferido
 2402709,Cerro Corá,RN,www.cerrocora.rn.gov.br,-6.0458,-36.3458,11000,inferido
@@ -4286,50 +4337,44 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2403103,Currais Novos,RN,www.curraisnovos.rn.gov.br,-6.2608,-36.515,45228,inferido
 2403509,Espírito Santo,RN,www.espiritosanto.rn.gov.br,-6.3319,-35.3089,10951,inferido
 2403707,Felipe Guerra,RN,www.felipeguerra.rn.gov.br,-5.6028,-37.6889,6472,inferido
-2403756,Fernando Pedroza,RN,www.fernandopedroza.rn.gov.br,-5.7611,-36.3919,2938,inferido
 2403806,Florânia,RN,www.florania.rn.gov.br,-6.1269,-36.8178,10196,inferido
-2403905,Francisco Dantas,RN,www.franciscodantas.rn.gov.br,-6.0778,-38.1189,2700,inferido
+2403905,Francisco Dantas,RN,franciscodantas.rn.gov.br,-6.0778,-38.1189,2700,inferido
 2404101,Galinhos,RN,www.galinhos.rn.gov.br,-5.1139,-36.28,2104,inferido
 2404200,Goianinha,RN,www.goianinha.rn.gov.br,-6.2669,-35.21,26741,inferido
-2404309,Governador Dix-Sept Rosado,RN,www.governadordixseptrosado.rn.gov.br,-5.4589,-37.5208,11938,inferido
 2404408,Grossos,RN,www.grossos.rn.gov.br,-4.98,-37.155,9924,inferido
 2404507,Guamaré,RN,www.guamare.rn.gov.br,-5.095,-36.325,15295,inferido
 2404606,Ielmo Marinho,RN,www.ielmomarinho.rn.gov.br,-5.8239,-35.5528,11615,inferido
 2404705,Ipanguaçu,RN,www.ipanguacu.rn.gov.br,-5.4978,-36.855,14131,inferido
-2404804,Ipueira,RN,www.ipueira.rn.gov.br,-6.8139,-37.1989,2035,inferido
+2404804,Ipueira,RN,ipueira.rn.gov.br,-6.8139,-37.1989,2035,inferido
 2404903,Itaú,RN,www.itau.rn.gov.br,-5.84,-37.9928,5320,inferido
-2405009,Jaçanã,RN,www.jacana.rn.gov.br,-6.4258,-36.205,7834,inferido
+2405009,Jaçanã,RN,jacana.rn.gov.br,-6.4258,-36.205,7834,inferido
 2405108,Jandaíra,RN,www.jandaira.rn.gov.br,-5.3558,-36.1278,6562,inferido
 2405207,Janduís,RN,www.janduis.rn.gov.br,-6.0158,-37.4089,4746,inferido
 2405405,Japi,RN,www.japi.rn.gov.br,-6.465,-35.9469,6328,inferido
 2405504,Jardim de Angicos,RN,www.jardimdeangicos.rn.gov.br,-5.6539,-35.9689,2437,inferido
 2405702,Jardim do Seridó,RN,www.jardimdoserido.rn.gov.br,-6.5839,-36.7739,11655,inferido
-2405900,João Dias,RN,www.joaodias.rn.gov.br,-6.2739,-37.7958,2076,inferido
 2406007,José da Penha,RN,www.josedapenha.rn.gov.br,-6.3169,-38.2808,5803,inferido
 2406155,Jundiá,RN,www.jundia.rn.gov.br,-6.2719,-35.3269,3945,inferido
-2406205,Lagoa d'Anta,RN,www.lagoadanta.rn.gov.br,-6.3908,-35.5978,6654,inferido
-2406304,Lagoa de Pedras,RN,www.lagoadepedras.rn.gov.br,-6.1489,-35.4378,7338,inferido
-2406403,Lagoa de Velhos,RN,www.lagoadevelhos.rn.gov.br,-6.0039,-35.8719,2567,inferido
-2406502,Lagoa Nova,RN,www.lagoanova.rn.gov.br,-6.1678,-36.7925,15573,inferido
+2406205,Lagoa d'Anta,RN,lagoadanta.rn.gov.br,-6.3908,-35.5978,6654,inferido
+2406304,Lagoa de Pedras,RN,lagoadepedras.rn.gov.br,-6.1489,-35.4378,7338,inferido
+2406403,Lagoa de Velhos,RN,lagoadevelhos.rn.gov.br,-6.0039,-35.8719,2567,inferido
+2406502,Lagoa Nova,RN,lagoanova.rn.gov.br,-6.1678,-36.7925,15573,inferido
 2406601,Lagoa Salgada,RN,www.lagoasalgada.rn.gov.br,-6.1339,-35.4939,8319,inferido
 2406700,Lajes,RN,www.lajes.rn.gov.br,-5.7,-36.245,9866,inferido
-2406809,Lajes Pintadas,RN,www.lajespintadas.rn.gov.br,-6.15,-36.1169,4787,inferido
-2406908,Lucrécia,RN,www.lucrecia.rn.gov.br,-6.12,-37.8158,3490,inferido
+2406809,Lajes Pintadas,RN,lajespintadas.rn.gov.br,-6.15,-36.1169,4787,inferido
 2407005,Luís Gomes,RN,www.luisgomes.rn.gov.br,-6.4139,-38.3889,9070,inferido
 2407302,Marcelino Vieira,RN,www.marcelinovieira.rn.gov.br,-6.2939,-38.1669,7896,inferido
 2407500,Maxaranguape,RN,www.maxaranguape.rn.gov.br,-5.5158,-35.2619,10255,inferido
-2407609,Messias Targino,RN,www.messiastargino.rn.gov.br,-6.0789,-37.5139,4274,inferido
 2407708,Montanhas,RN,www.montanhas.rn.gov.br,-6.4858,-35.2878,11444,inferido
 2407906,Monte das Gameleiras,RN,montedasgameleiras.rn.gov.br,-6.4408,-35.7828,2276,inferido
-2408409,Olho-d'Água do Borges,RN,www.olhodaguadoborges.rn.gov.br,-5.9558,-37.7058,4849,inferido
 2408607,Paraná,RN,www.parana.rn.gov.br,-6.4858,-38.3128,3934,inferido
 2408904,Parelhas,RN,www.parelhas.rn.gov.br,-6.6878,-36.6578,21499,inferido
-2408953,Rio do Fogo,RN,www.riodofogo.rn.gov.br,-5.2728,-35.3828,10351,inferido
-2409100,Passa-e-Fica,RN,www.passaefica.rn.gov.br,-6.4358,-35.6428,10896,inferido
+2408953,Rio do Fogo,RN,riodofogo.rn.gov.br,-5.2728,-35.3828,10351,inferido
+2409100,Passa-e-Fica,RN,passaefica.rn.gov.br,-6.4358,-35.6428,10896,inferido
 2409209,Passagem,RN,www.passagem.rn.gov.br,-6.2789,-35.3778,3115,inferido
-2409506,Pedra Grande,RN,www.pedragrande.rn.gov.br,-5.15,-35.8789,3618,inferido
+2409506,Pedra Grande,RN,pedragrande.rn.gov.br,-5.15,-35.8789,3618,inferido
 2409605,Pedra Preta,RN,www.pedrapreta.rn.gov.br,-5.5828,-36.105,2441,inferido
-2409803,Pedro Velho,RN,www.pedrovelho.rn.gov.br,-6.4389,-35.2208,13824,inferido
+2409803,Pedro Velho,RN,pedrovelho.rn.gov.br,-6.4389,-35.2208,13824,inferido
 2409902,Pendências,RN,www.pendencias.rn.gov.br,-5.26,-36.7219,12278,inferido
 2410108,Poço Branco,RN,www.pocobranco.rn.gov.br,-5.6228,-35.6628,12390,inferido
 2410256,Porto do Mangue,RN,www.portodomangue.rn.gov.br,-5.0678,-36.7819,5228,inferido
@@ -4338,26 +4383,22 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2410603,Rafael Godeiro,RN,www.rafaelgodeiro.rn.gov.br,-6.0758,-37.7169,2934,inferido
 2410702,Riacho da Cruz,RN,www.riachodacruz.rn.gov.br,-5.9358,-37.9458,2701,inferido
 2410801,Riacho de Santana,RN,www.riachodesantana.rn.gov.br,-6.2628,-38.3158,4127,inferido
-2410900,Riachuelo,RN,www.riachuelo.rn.gov.br,-5.815,-35.825,7389,inferido
-2411007,Rodolfo Fernandes,RN,www.rodolfofernandes.rn.gov.br,-5.7878,-38.06,4242,inferido
+2410900,Riachuelo,RN,riachuelo.rn.gov.br,-5.815,-35.825,7389,inferido
 2411106,Ruy Barbosa,RN,www.ruybarbosa.rn.gov.br,-5.8808,-35.935,3206,inferido
 2411403,Santana do Matos,RN,www.santanadomatos.rn.gov.br,-5.9578,-36.6558,12456,inferido
-2411502,Santo Antônio,RN,santoantonio.rn.gov.br,-6.3108,-35.4789,22177,inferido
 2411601,São Bento do Norte,RN,www.saobentodonorte.rn.gov.br,-5.1719,-36.0853,3304,inferido
-2411908,São Francisco do Oeste,RN,www.saofranciscodooeste.rn.gov.br,-5.975,-38.1519,4161,inferido
+2411908,São Francisco do Oeste,RN,saofranciscodooeste.rn.gov.br,-5.975,-38.1519,4161,inferido
 2412203,São José de Mipibu,RN,www.saojosedemipibu.rn.gov.br,-6.075,-35.2378,47286,inferido
 2412302,São José do Campestre,RN,www.saojosedocampestre.rn.gov.br,-6.3158,-35.7139,11121,inferido
 2412401,São José do Seridó,RN,www.saojosedoserido.rn.gov.br,-6.4489,-36.8778,4558,inferido
-2412559,São Miguel do Gostoso,RN,www.saomigueldogostoso.rn.gov.br,-5.125,-35.6389,10221,inferido
 2412708,São Pedro,RN,www.saopedro.rn.gov.br,-5.8978,-35.6339,5776,inferido
 2412807,São Rafael,RN,www.saorafael.rn.gov.br,-5.7989,-36.9208,7711,inferido
 2413003,São Vicente,RN,www.saovicente.rn.gov.br,-6.2158,-36.6839,6310,inferido
 2413201,Senador Georgino Avelino,RN,www.senadorgeorginoavelino.rn.gov.br,-6.1628,-35.1228,4065,inferido
 2413300,Serra de São Bento,RN,www.serradesaobento.rn.gov.br,-6.4169,-35.7039,5703,inferido
-2413359,Serra do Mel,RN,www.serradomel.rn.gov.br,-5.17,-37.0289,13091,inferido
 2413508,Serrinha,RN,www.serrinha.rn.gov.br,-6.2758,-35.4989,6436,inferido
 2413557,Serrinha dos Pintos,RN,www.serrinhadospintos.rn.gov.br,-6.11,-37.9558,4659,inferido
-2413607,Severiano Melo,RN,www.severianomelo.rn.gov.br,-5.7769,-37.9578,5487,inferido
+2413607,Severiano Melo,RN,severianomelo.rn.gov.br,-5.7769,-37.9578,5487,inferido
 2413805,Taboleiro Grande,RN,www.taboleirogrande.rn.gov.br,-5.93,-38.045,2338,inferido
 2413904,Taipu,RN,www.taipu.rn.gov.br,-5.6219,-35.5969,11422,inferido
 2414001,Tangará,RN,www.tangara.rn.gov.br,-6.1989,-35.8019,13281,inferido
@@ -4369,7 +4410,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2414605,Upanema,RN,www.upanema.rn.gov.br,-5.6419,-37.2578,14937,inferido
 2414704,Várzea,RN,www.varzea.rn.gov.br,-6.3478,-35.3758,5233,inferido
 2414753,Venha-Ver,RN,www.venhaver.rn.gov.br,-6.3258,-38.4839,3014,inferido
-2414803,Vera Cruz,RN,www.veracruz.rn.gov.br,-6.0439,-35.4278,12789,inferido
+2414803,Vera Cruz,RN,veracruz.rn.gov.br,-6.0439,-35.4278,12789,inferido
 2415008,Vila Flor,RN,www.vilaflor.rn.gov.br,-6.3139,-35.0769,3174,inferido
 2500106,Água Branca,PB,www.aguabranca.pb.gov.br,-7.5119,-37.6408,9335,inferido
 2500403,Alagoa Nova,PB,www.alagoanova.pb.gov.br,-7.0708,-35.7578,21013,inferido
@@ -4571,7 +4612,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2704609,Maravilha,AL,www.maravilha.al.gov.br,-9.2358,-37.35,9534,inferido
 2704807,Maribondo,AL,www.maribondo.al.gov.br,-9.5769,-36.305,13679,inferido
 2704906,Mar Vermelho,AL,www.marvermelho.al.gov.br,-9.4478,-36.3878,3155,inferido
-2705101,Matriz de Camaragibe,AL,www.matrizdecamaragibe.al.gov.br,-9.1519,-35.5328,23857,inferido
+2705101,Matriz de Camaragibe,AL,matrizdecamaragibe.al.gov.br,-9.1519,-35.5328,23857,inferido
 2705200,Messias,AL,messias.al.gov.br,-9.3828,-35.8419,15405,inferido
 2705309,Minador do Negrão,AL,www.minadordonegrao.al.gov.br,-9.305,-36.865,4845,inferido
 2705408,Monteirópolis,AL,www.monteiropolis.al.gov.br,-9.6028,-37.2478,7184,inferido
@@ -4675,7 +4716,6 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2909109,Coribe,BA,www.coribe.ba.gov.br,-13.8289,-44.4539,13990,inferido
 2909208,Coronel João Sá,BA,www.coroneljoaosa.ba.gov.br,-10.2839,-37.9258,17056,inferido
 2909406,Cotegipe,BA,www.cotegipe.ba.gov.br,-12.0278,-44.2578,13063,inferido
-2910008,Dário Meira,BA,www.dariomeira.ba.gov.br,-14.4358,-39.9078,15222,inferido
 2910404,Encruzilhada,BA,www.encruzilhada.ba.gov.br,-15.5308,-40.9089,19107,inferido
 2910503,Entre Rios,BA,www.entrerios.ba.gov.br,-11.9419,-38.0839,38098,inferido
 2910602,Esplanada,BA,www.esplanada.ba.gov.br,-11.7958,-37.945,37902,inferido
@@ -4686,7 +4726,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2911105,Formosa do Rio Preto,BA,www.formosadoriopreto.ba.gov.br,-11.0478,-45.1928,25899,inferido
 2911204,Gandu,BA,www.gandu.ba.gov.br,-13.7439,-39.4869,32178,inferido
 2911253,Gavião,BA,www.gaviao.ba.gov.br,-11.4708,-39.7839,4360,inferido
-2911402,Glória,BA,www.gloria.ba.gov.br,-9.3389,-38.2569,15524,inferido
+2911402,Glória,BA,gloria.ba.gov.br,-9.3389,-38.2569,15524,inferido
 2911501,Gongogi,BA,www.gongogi.ba.gov.br,-14.3219,-39.465,11668,inferido
 2911907,Iaçu,BA,www.iacu.ba.gov.br,-12.7669,-40.2119,24607,inferido
 2912004,Ibiassucê,BA,www.ibiassuce.ba.gov.br,-14.2589,-42.2569,10429,inferido
@@ -4702,7 +4742,7 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2914406,Iraquara,BA,www.iraquara.ba.gov.br,-12.2489,-41.6189,23879,inferido
 2914703,Itaberaba,BA,www.itaberaba.ba.gov.br,-12.5278,-40.3069,65073,inferido
 2915106,Itagi,BA,www.itagi.ba.gov.br,-14.1628,-40.0058,13803,inferido
-2915205,Itagibá,BA,www.itagiba.ba.gov.br,-14.2839,-39.8428,15310,inferido
+2915205,Itagibá,BA,itagiba.ba.gov.br,-14.2839,-39.8428,15310,inferido
 2915304,Itagimirim,BA,www.itagimirim.ba.gov.br,-16.0869,-39.6139,6347,inferido
 2915353,Itaguaçu da Bahia,BA,www.itaguacudabahia.ba.gov.br,-11.0119,-42.3989,12311,inferido
 2915403,Itaju do Colônia,BA,www.itajudocolonia.ba.gov.br,-15.1428,-39.7239,6037,inferido
@@ -4736,12 +4776,12 @@ ibge,municipio,uf,dominio,lat,lon,populacao,origem
 2919009,Lajedinho,BA,www.lajedinho.ba.gov.br,-12.3558,-40.9058,3527,inferido
 2919405,Licínio de Almeida,BA,www.liciniodealmeida.ba.gov.br,-14.6819,-42.5078,11834,inferido
 2919603,Macajuba,BA,www.macajuba.ba.gov.br,-12.1358,-40.36,11879,inferido
-2919702,Macarani,BA,www.macarani.ba.gov.br,-15.2489,-40.2478,21599,inferido
+2919702,Macarani,BA,macarani.ba.gov.br,-15.2489,-40.2478,21599,inferido
 2919900,Macururé,BA,www.macurure.ba.gov.br,-9.1678,-39.0578,7256,inferido
 2919959,Maetinga,BA,www.maetinga.ba.gov.br,-14.6628,-41.4919,6973,inferido
 2920106,Mairi,BA,www.mairi.ba.gov.br,-11.7108,-40.1489,17674,inferido
 2920205,Malhada,BA,www.malhada.ba.gov.br,-14.3358,-43.7739,15398,inferido
-2920304,Malhada de Pedras,BA,www.malhadadepedras.ba.gov.br,-14.3878,-41.8789,8670,inferido
+2920304,Malhada de Pedras,BA,malhadadepedras.ba.gov.br,-14.3878,-41.8789,8670,inferido
 2920403,Manoel Vitorino,BA,www.manoelvitorino.ba.gov.br,-14.145,-40.2428,13860,inferido
 2920452,Mansidão,BA,www.mansidao.ba.gov.br,-10.7158,-44.0339,13919,inferido
 2920502,Maracás,BA,www.maracas.ba.gov.br,-13.4408,-40.4308,27620,inferido

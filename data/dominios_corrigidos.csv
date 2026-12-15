@@ -75,42 +75,95 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 1304260,Uarini,AM,,www.uarini.am.gov.br,sem site no Wikidata
 1304302,Urucará,AM,,www.urucara.am.gov.br,sem site no Wikidata
 1304401,Urucurituba,AM,,urucurituba.am.gov.br,sem site no Wikidata
-1500131,Abel Figueiredo,PA,,abelfigueiredo.pa.gov.br,sem site no Wikidata
+1500131,Abel Figueiredo,PA,,www.abelfigueiredo.pa.gov.br,sem site no Wikidata
+1500305,Afuá,PA,,www.afua.pa.gov.br,sem site no Wikidata
+1500404,Alenquer,PA,,www.alenquer.pa.gov.br,sem site no Wikidata
 1500503,Almeirim,PA,,www.almeirim.pa.gov.br,sem site no Wikidata
-1500602,Altamira,PA,www.altamira.pa.gov.br,altamira.pa.gov.br,domínio do Wikidata não existe no DNS
-1500701,Anajás,PA,,anajas.pa.gov.br,sem site no Wikidata
-1500859,Anapu,PA,,anapu.pa.gov.br,sem site no Wikidata
-1500958,Aurora do Pará,PA,,auroradopara.pa.gov.br,sem site no Wikidata
-1501204,Baião,PA,,baiao.pa.gov.br,sem site no Wikidata
-1501576,Bom Jesus do Tocantins,PA,www.bomjesusdotocantins.pa.gov.br,bomjesusdotocantins.pa.gov.br,domínio do Wikidata não existe no DNS
-1501725,Brasil Novo,PA,www.brasilnovo.pa.gov.br,brasilnovo.pa.gov.br,domínio do Wikidata não existe no DNS
-1502004,Cachoeira do Arari,PA,,cachoeiradoarari.pa.gov.br,sem site no Wikidata
-1502152,Canaã dos Carajás,PA,www.canaadoscarajas.pa.gov.br,canaadoscarajas.pa.gov.br,domínio do Wikidata não existe no DNS
+1500701,Anajás,PA,,www.anajas.pa.gov.br,sem site no Wikidata
+1500859,Anapu,PA,,www.anapu.pa.gov.br,sem site no Wikidata
+1500909,Augusto Corrêa,PA,,www.augustocorrea.pa.gov.br,sem site no Wikidata
+1500958,Aurora do Pará,PA,,www.auroradopara.pa.gov.br,sem site no Wikidata
+1501006,Aveiro,PA,,www.aveiro.pa.gov.br,sem site no Wikidata
+1501105,Bagre,PA,www.bagre.pa.gov.br,bagre.pa.gov.br,domínio do Wikidata não existe no DNS
+1501204,Baião,PA,,www.baiao.pa.gov.br,sem site no Wikidata
+1501253,Bannach,PA,,www.bannach.pa.gov.br,sem site no Wikidata
+1501451,Belterra,PA,,www.belterra.pa.gov.br,sem site no Wikidata
+1501501,Benevides,PA,,www.benevides.pa.gov.br,sem site no Wikidata
+1501758,Brejo Grande do Araguaia,PA,,www.brejograndedoaraguaia.pa.gov.br,sem site no Wikidata
+1501782,Breu Branco,PA,,www.breubranco.pa.gov.br,sem site no Wikidata
+1501808,Breves,PA,www.prefeiturabreves.pa.gov.br,www.breves.pa.gov.br,domínio do Wikidata não existe no DNS
+1501907,Bujaru,PA,,www.bujaru.pa.gov.br,sem site no Wikidata
+1502004,Cachoeira do Arari,PA,,www.cachoeiradoarari.pa.gov.br,sem site no Wikidata
+1502707,Conceição do Araguaia,PA,,www.conceicaodoaraguaia.pa.gov.br,sem site no Wikidata
+1502756,Concórdia do Pará,PA,,www.concordiadopara.pa.gov.br,sem site no Wikidata
 1502806,Curralinho,PA,,pmcurralinho.pa.gov.br,sem site no Wikidata
-1502905,Curuçá,PA,,curuca.pa.gov.br,sem site no Wikidata
-1502954,Eldorado do Carajás,PA,,eldoradodocarajas.pa.gov.br,sem site no Wikidata
-1503002,Faro,PA,,faro.pa.gov.br,sem site no Wikidata
-1503044,Floresta do Araguaia,PA,,florestadoaraguaia.pa.gov.br,sem site no Wikidata
-1503309,Igarapé-Miri,PA,,igarapemiri.pa.gov.br,sem site no Wikidata
-1503457,Ipixuna do Pará,PA,,ipixunadopara.pa.gov.br,sem site no Wikidata
-1503804,Jacundá,PA,,jacunda.pa.gov.br,sem site no Wikidata
-1503903,Juruti,PA,,juruti.pa.gov.br,sem site no Wikidata
-1504000,Limoeiro do Ajuru,PA,,limoeirodoajuru.pa.gov.br,sem site no Wikidata
-1504703,Moju,PA,,moju.pa.gov.br,sem site no Wikidata
-1505007,Nova Timboteua,PA,,novatimboteua.pa.gov.br,sem site no Wikidata
+1502905,Curuçá,PA,,www.curuca.pa.gov.br,sem site no Wikidata
+1502954,Eldorado do Carajás,PA,,www.eldoradodocarajas.pa.gov.br,sem site no Wikidata
+1503002,Faro,PA,,www.faro.pa.gov.br,sem site no Wikidata
+1503044,Floresta do Araguaia,PA,,www.florestadoaraguaia.pa.gov.br,sem site no Wikidata
+1503077,Garrafão do Norte,PA,,www.garrafaodonorte.pa.gov.br,sem site no Wikidata
+1503101,Gurupá,PA,,www.gurupa.pa.gov.br,sem site no Wikidata
+1503309,Igarapé-Miri,PA,,www.igarapemiri.pa.gov.br,sem site no Wikidata
+1503408,Inhangapi,PA,,www.inhangapi.pa.gov.br,sem site no Wikidata
+1503457,Ipixuna do Pará,PA,,www.ipixunadopara.pa.gov.br,sem site no Wikidata
+1503705,Itupiranga,PA,,www.itupiranga.pa.gov.br,sem site no Wikidata
+1503754,Jacareacanga,PA,,www.jacareacanga.pa.gov.br,sem site no Wikidata
+1503804,Jacundá,PA,,www.jacunda.pa.gov.br,sem site no Wikidata
+1503903,Juruti,PA,,www.juruti.pa.gov.br,sem site no Wikidata
+1504000,Limoeiro do Ajuru,PA,,www.limoeirodoajuru.pa.gov.br,sem site no Wikidata
+1504109,Magalhães Barata,PA,,www.magalhaesbarata.pa.gov.br,sem site no Wikidata
+1504307,Maracanã,PA,,www.maracana.pa.gov.br,sem site no Wikidata
+1504455,Medicilândia,PA,,www.medicilandia.pa.gov.br,sem site no Wikidata
+1504505,Melgaço,PA,,www.melgaco.pa.gov.br,sem site no Wikidata
+1504604,Mocajuba,PA,,www.mocajuba.pa.gov.br,sem site no Wikidata
+1504703,Moju,PA,,www.moju.pa.gov.br,sem site no Wikidata
+1504752,Mojuí dos Campos,PA,,www.mojuidoscampos.pa.gov.br,sem site no Wikidata
+1504802,Monte Alegre,PA,www.prefeiturademontealegre.pa.gov.br,www.montealegre.pa.gov.br,domínio do Wikidata não existe no DNS
+1504901,Muaná,PA,,www.muana.pa.gov.br,sem site no Wikidata
+1504976,Nova Ipixuna,PA,,www.novaipixuna.pa.gov.br,sem site no Wikidata
+1505007,Nova Timboteua,PA,,www.novatimboteua.pa.gov.br,sem site no Wikidata
+1505031,Novo Progresso,PA,,www.novoprogresso.pa.gov.br,sem site no Wikidata
 1505064,Novo Repartimento,PA,,www.novorepartimento.pa.gov.br,sem site no Wikidata
-1505908,Porto de Moz,PA,,portodemoz.pa.gov.br,sem site no Wikidata
-1506005,Prainha,PA,,prainha.pa.gov.br,sem site no Wikidata
-1506401,Santa Cruz do Arari,PA,,santacruzdoarari.pa.gov.br,sem site no Wikidata
-1506583,Santa Maria das Barreiras,PA,,santamariadasbarreiras.pa.gov.br,sem site no Wikidata
-1507474,São João de Pirabas,PA,,saojoaodepirabas.pa.gov.br,sem site no Wikidata
-1507508,São João do Araguaia,PA,,saojoaodoaraguaia.pa.gov.br,sem site no Wikidata
-1507961,Terra Alta,PA,,terraalta.pa.gov.br,sem site no Wikidata
-1507979,Terra Santa,PA,,terrasanta.pa.gov.br,sem site no Wikidata
-1508050,Trairão,PA,,trairao.pa.gov.br,sem site no Wikidata
-1508100,Tucuruí,PA,www.pmt.pa.gov.br,tucurui.pa.gov.br,domínio do Wikidata não existe no DNS
-1508357,Vitória do Xingu,PA,,vitoriadoxingu.pa.gov.br,sem site no Wikidata
-1508407,Xinguara,PA,,xinguara.pa.gov.br,sem site no Wikidata
+1505205,Oeiras do Pará,PA,,www.oeirasdopara.pa.gov.br,sem site no Wikidata
+1505486,Pacajá,PA,,www.pacaja.pa.gov.br,sem site no Wikidata
+1505494,Palestina do Pará,PA,,www.palestinadopara.pa.gov.br,sem site no Wikidata
+1505551,Pau-d'Arco,PA,,www.paudarco.pa.gov.br,sem site no Wikidata
+1505635,Piçarra,PA,,www.picarra.pa.gov.br,sem site no Wikidata
+1505650,Placas,PA,,www.placas.pa.gov.br,sem site no Wikidata
+1505700,Ponta de Pedras,PA,,www.pontadepedras.pa.gov.br,sem site no Wikidata
+1505809,Portel,PA,,www.portel.pa.gov.br,sem site no Wikidata
+1505908,Porto de Moz,PA,,www.portodemoz.pa.gov.br,sem site no Wikidata
+1506005,Prainha,PA,,www.prainha.pa.gov.br,sem site no Wikidata
+1506104,Primavera,PA,,www.primavera.pa.gov.br,sem site no Wikidata
+1506112,Quatipuru,PA,,www.quatipuru.pa.gov.br,sem site no Wikidata
+1506138,Redenção,PA,citybrazil.uol.com.br,www.redencao.pa.gov.br,"portal genérico, não é da prefeitura"
+1506161,Rio Maria,PA,,www.riomaria.pa.gov.br,sem site no Wikidata
+1506187,Rondon do Pará,PA,,www.rondondopara.pa.gov.br,sem site no Wikidata
+1506195,Rurópolis,PA,,www.ruropolis.pa.gov.br,sem site no Wikidata
+1506203,Salinópolis,PA,,www.salinopolis.pa.gov.br,sem site no Wikidata
+1506401,Santa Cruz do Arari,PA,,www.santacruzdoarari.pa.gov.br,sem site no Wikidata
+1506583,Santa Maria das Barreiras,PA,,www.santamariadasbarreiras.pa.gov.br,sem site no Wikidata
+1506807,Santarém,PA,www.santarem.pa.gov.br,santarem.pa.gov.br,domínio do Wikidata não existe no DNS
+1507102,São Caetano de Odivelas,PA,,www.saocaetanodeodivelas.pa.gov.br,sem site no Wikidata
+1507151,São Domingos do Araguaia,PA,,www.saodomingosdoaraguaia.pa.gov.br,sem site no Wikidata
+1507201,São Domingos do Capim,PA,,www.saodomingosdocapim.pa.gov.br,sem site no Wikidata
+1507409,São Francisco do Pará,PA,,www.saofranciscodopara.pa.gov.br,sem site no Wikidata
+1507466,São João da Ponta,PA,,www.saojoaodaponta.pa.gov.br,sem site no Wikidata
+1507474,São João de Pirabas,PA,,www.saojoaodepirabas.pa.gov.br,sem site no Wikidata
+1507508,São João do Araguaia,PA,,www.saojoaodoaraguaia.pa.gov.br,sem site no Wikidata
+1507755,Sapucaia,PA,,www.sapucaia.pa.gov.br,sem site no Wikidata
+1507953,Tailândia,PA,,www.tailandia.pa.gov.br,sem site no Wikidata
+1507961,Terra Alta,PA,,www.terraalta.pa.gov.br,sem site no Wikidata
+1507979,Terra Santa,PA,,www.terrasanta.pa.gov.br,sem site no Wikidata
+1508001,Tomé-Açu,PA,,prefeituratomeacu.pa.gov.br,sem site no Wikidata
+1508035,Tracuateua,PA,,www.tracuateua.pa.gov.br,sem site no Wikidata
+1508050,Trairão,PA,,www.trairao.pa.gov.br,sem site no Wikidata
+1508126,Ulianópolis,PA,,www.ulianopolis.pa.gov.br,sem site no Wikidata
+1508159,Uruará,PA,,www.uruara.pa.gov.br,sem site no Wikidata
+1508209,Vigia,PA,,www.vigia.pa.gov.br,sem site no Wikidata
+1508308,Viseu,PA,,www.viseu.pa.gov.br,sem site no Wikidata
+1508357,Vitória do Xingu,PA,,www.vitoriadoxingu.pa.gov.br,sem site no Wikidata
+1508407,Xinguara,PA,,www.xinguara.pa.gov.br,sem site no Wikidata
 1600055,Serra do Navio,AP,,www.serradonavio.ap.gov.br,sem site no Wikidata
 1600105,Amapá,AP,,www.amapa.ap.gov.br,sem site no Wikidata
 1600212,Cutias,AP,,www.cutias.ap.gov.br,sem site no Wikidata
@@ -273,7 +326,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2104206,Fortuna,MA,,www.fortuna.ma.gov.br,sem site no Wikidata
 2104404,Gonçalves Dias,MA,,www.goncalvesdias.ma.gov.br,sem site no Wikidata
 2104503,Governador Archer,MA,,www.governadorarcher.ma.gov.br,sem site no Wikidata
-2104552,Governador Edison Lobão,MA,,www.governadoredisonlobao.ma.gov.br,sem site no Wikidata
 2104602,Governador Eugénio Barros,MA,,www.governadoreugeniobarros.ma.gov.br,sem site no Wikidata
 2104628,Governador Luiz Rocha,MA,,www.governadorluizrocha.ma.gov.br,sem site no Wikidata
 2104677,Governador Nunes Freire,MA,,www.governadornunesfreire.ma.gov.br,sem site no Wikidata
@@ -660,7 +712,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2401206,Arez,RN,,www.arez.rn.gov.br,sem site no Wikidata
 2401305,Campo Grande,RN,,www.campogrande.rn.gov.br,sem site no Wikidata
 2401404,Baía Formosa,RN,,www.baiaformosa.rn.gov.br,sem site no Wikidata
-2401453,Baraúna,RN,,www.barauna.rn.gov.br,sem site no Wikidata
 2401503,Barcelona,RN,,www.barcelona.rn.gov.br,sem site no Wikidata
 2401602,Bento Fernandes,RN,,www.bentofernandes.rn.gov.br,sem site no Wikidata
 2401651,Bodó,RN,,www.bodo.rn.gov.br,sem site no Wikidata
@@ -670,7 +721,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2401909,Caiçara do Rio do Vento,RN,,www.caicaradoriodovento.rn.gov.br,sem site no Wikidata
 2402006,Caicó,RN,www.prefeituradecaico.com.br,www.caico.rn.gov.br,fora do .gov.br
 2402105,Campo Redondo,RN,,www.camporedondo.rn.gov.br,sem site no Wikidata
-2402402,Carnaúba dos Dantas,RN,,www.carnaubadosdantas.rn.gov.br,sem site no Wikidata
+2402402,Carnaúba dos Dantas,RN,,carnaubadosdantas.rn.gov.br,sem site no Wikidata
 2402501,Carnaubais,RN,,www.carnaubais.rn.gov.br,sem site no Wikidata
 2402600,Ceará-Mirim,RN,,www.cearamirim.rn.gov.br,sem site no Wikidata
 2402709,Cerro Corá,RN,,www.cerrocora.rn.gov.br,sem site no Wikidata
@@ -680,52 +731,46 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2403202,Doutor Severiano,RN,www.doutorseveriano.com,www.doutorseveriano.rn.gov.br,fora do .gov.br
 2403509,Espírito Santo,RN,,www.espiritosanto.rn.gov.br,sem site no Wikidata
 2403707,Felipe Guerra,RN,,www.felipeguerra.rn.gov.br,sem site no Wikidata
-2403756,Fernando Pedroza,RN,,www.fernandopedroza.rn.gov.br,sem site no Wikidata
 2403806,Florânia,RN,,www.florania.rn.gov.br,sem site no Wikidata
-2403905,Francisco Dantas,RN,,www.franciscodantas.rn.gov.br,sem site no Wikidata
+2403905,Francisco Dantas,RN,,franciscodantas.rn.gov.br,sem site no Wikidata
 2404101,Galinhos,RN,,www.galinhos.rn.gov.br,sem site no Wikidata
 2404200,Goianinha,RN,,www.goianinha.rn.gov.br,sem site no Wikidata
-2404309,Governador Dix-Sept Rosado,RN,,www.governadordixseptrosado.rn.gov.br,sem site no Wikidata
 2404408,Grossos,RN,,www.grossos.rn.gov.br,sem site no Wikidata
 2404507,Guamaré,RN,,www.guamare.rn.gov.br,sem site no Wikidata
 2404606,Ielmo Marinho,RN,,www.ielmomarinho.rn.gov.br,sem site no Wikidata
 2404705,Ipanguaçu,RN,,www.ipanguacu.rn.gov.br,sem site no Wikidata
-2404804,Ipueira,RN,,www.ipueira.rn.gov.br,sem site no Wikidata
+2404804,Ipueira,RN,,ipueira.rn.gov.br,sem site no Wikidata
 2404903,Itaú,RN,,www.itau.rn.gov.br,sem site no Wikidata
-2405009,Jaçanã,RN,,www.jacana.rn.gov.br,sem site no Wikidata
+2405009,Jaçanã,RN,,jacana.rn.gov.br,sem site no Wikidata
 2405108,Jandaíra,RN,,www.jandaira.rn.gov.br,sem site no Wikidata
 2405207,Janduís,RN,,www.janduis.rn.gov.br,sem site no Wikidata
 2405405,Japi,RN,,www.japi.rn.gov.br,sem site no Wikidata
 2405504,Jardim de Angicos,RN,,www.jardimdeangicos.rn.gov.br,sem site no Wikidata
 2405702,Jardim do Seridó,RN,,www.jardimdoserido.rn.gov.br,sem site no Wikidata
-2405900,João Dias,RN,,www.joaodias.rn.gov.br,sem site no Wikidata
 2406007,José da Penha,RN,,www.josedapenha.rn.gov.br,sem site no Wikidata
 2406155,Jundiá,RN,,www.jundia.rn.gov.br,sem site no Wikidata
-2406205,Lagoa d'Anta,RN,,www.lagoadanta.rn.gov.br,sem site no Wikidata
-2406304,Lagoa de Pedras,RN,,www.lagoadepedras.rn.gov.br,sem site no Wikidata
-2406403,Lagoa de Velhos,RN,,www.lagoadevelhos.rn.gov.br,sem site no Wikidata
-2406502,Lagoa Nova,RN,,www.lagoanova.rn.gov.br,sem site no Wikidata
+2406205,Lagoa d'Anta,RN,,lagoadanta.rn.gov.br,sem site no Wikidata
+2406304,Lagoa de Pedras,RN,,lagoadepedras.rn.gov.br,sem site no Wikidata
+2406403,Lagoa de Velhos,RN,,lagoadevelhos.rn.gov.br,sem site no Wikidata
+2406502,Lagoa Nova,RN,,lagoanova.rn.gov.br,sem site no Wikidata
 2406601,Lagoa Salgada,RN,,www.lagoasalgada.rn.gov.br,sem site no Wikidata
 2406700,Lajes,RN,,www.lajes.rn.gov.br,sem site no Wikidata
-2406809,Lajes Pintadas,RN,,www.lajespintadas.rn.gov.br,sem site no Wikidata
-2406908,Lucrécia,RN,,www.lucrecia.rn.gov.br,sem site no Wikidata
+2406809,Lajes Pintadas,RN,,lajespintadas.rn.gov.br,sem site no Wikidata
 2407005,Luís Gomes,RN,,www.luisgomes.rn.gov.br,sem site no Wikidata
 2407104,Macaíba,RN,prefeiturademacaiba.com.br,www.macaiba.rn.gov.br,fora do .gov.br
 2407302,Marcelino Vieira,RN,,www.marcelinovieira.rn.gov.br,sem site no Wikidata
 2407500,Maxaranguape,RN,,www.maxaranguape.rn.gov.br,sem site no Wikidata
-2407609,Messias Targino,RN,,www.messiastargino.rn.gov.br,sem site no Wikidata
 2407708,Montanhas,RN,,www.montanhas.rn.gov.br,sem site no Wikidata
 2407906,Monte das Gameleiras,RN,,montedasgameleiras.rn.gov.br,sem site no Wikidata
 2408003,Mossoró,RN,www.prefeiturademossoro.com.br,mossoro.rn.gov.br,fora do .gov.br
-2408409,Olho-d'Água do Borges,RN,,www.olhodaguadoborges.rn.gov.br,sem site no Wikidata
 2408607,Paraná,RN,,www.parana.rn.gov.br,sem site no Wikidata
 2408904,Parelhas,RN,,www.parelhas.rn.gov.br,sem site no Wikidata
-2408953,Rio do Fogo,RN,,www.riodofogo.rn.gov.br,sem site no Wikidata
-2409100,Passa-e-Fica,RN,,www.passaefica.rn.gov.br,sem site no Wikidata
+2408953,Rio do Fogo,RN,,riodofogo.rn.gov.br,sem site no Wikidata
+2409100,Passa-e-Fica,RN,,passaefica.rn.gov.br,sem site no Wikidata
 2409209,Passagem,RN,,www.passagem.rn.gov.br,sem site no Wikidata
-2409506,Pedra Grande,RN,,www.pedragrande.rn.gov.br,sem site no Wikidata
+2409506,Pedra Grande,RN,,pedragrande.rn.gov.br,sem site no Wikidata
 2409605,Pedra Preta,RN,,www.pedrapreta.rn.gov.br,sem site no Wikidata
-2409803,Pedro Velho,RN,,www.pedrovelho.rn.gov.br,sem site no Wikidata
+2409803,Pedro Velho,RN,,pedrovelho.rn.gov.br,sem site no Wikidata
 2409902,Pendências,RN,,www.pendencias.rn.gov.br,sem site no Wikidata
 2410108,Poço Branco,RN,,www.pocobranco.rn.gov.br,sem site no Wikidata
 2410256,Porto do Mangue,RN,,www.portodomangue.rn.gov.br,sem site no Wikidata
@@ -734,28 +779,24 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2410603,Rafael Godeiro,RN,,www.rafaelgodeiro.rn.gov.br,sem site no Wikidata
 2410702,Riacho da Cruz,RN,,www.riachodacruz.rn.gov.br,sem site no Wikidata
 2410801,Riacho de Santana,RN,,www.riachodesantana.rn.gov.br,sem site no Wikidata
-2410900,Riachuelo,RN,,www.riachuelo.rn.gov.br,sem site no Wikidata
-2411007,Rodolfo Fernandes,RN,,www.rodolfofernandes.rn.gov.br,sem site no Wikidata
+2410900,Riachuelo,RN,,riachuelo.rn.gov.br,sem site no Wikidata
 2411106,Ruy Barbosa,RN,,www.ruybarbosa.rn.gov.br,sem site no Wikidata
 2411403,Santana do Matos,RN,,www.santanadomatos.rn.gov.br,sem site no Wikidata
 2411429,Santana do Seridó,RN,www.santanadoserido.rn.gov.br,pmsantanadoserido.rn.gov.br,domínio do Wikidata não existe no DNS
-2411502,Santo Antônio,RN,,santoantonio.rn.gov.br,sem site no Wikidata
 2411601,São Bento do Norte,RN,,www.saobentodonorte.rn.gov.br,sem site no Wikidata
-2411908,São Francisco do Oeste,RN,,www.saofranciscodooeste.rn.gov.br,sem site no Wikidata
+2411908,São Francisco do Oeste,RN,,saofranciscodooeste.rn.gov.br,sem site no Wikidata
 2412203,São José de Mipibu,RN,,www.saojosedemipibu.rn.gov.br,sem site no Wikidata
 2412302,São José do Campestre,RN,,www.saojosedocampestre.rn.gov.br,sem site no Wikidata
 2412401,São José do Seridó,RN,,www.saojosedoserido.rn.gov.br,sem site no Wikidata
-2412559,São Miguel do Gostoso,RN,,www.saomigueldogostoso.rn.gov.br,sem site no Wikidata
 2412708,São Pedro,RN,,www.saopedro.rn.gov.br,sem site no Wikidata
 2412807,São Rafael,RN,,www.saorafael.rn.gov.br,sem site no Wikidata
 2412906,São Tomé,RN,prefeituramunicipaldesaotome.rn.gov.br,www.saotome.rn.gov.br,domínio do Wikidata não existe no DNS
 2413003,São Vicente,RN,,www.saovicente.rn.gov.br,sem site no Wikidata
 2413201,Senador Georgino Avelino,RN,,www.senadorgeorginoavelino.rn.gov.br,sem site no Wikidata
 2413300,Serra de São Bento,RN,,www.serradesaobento.rn.gov.br,sem site no Wikidata
-2413359,Serra do Mel,RN,,www.serradomel.rn.gov.br,sem site no Wikidata
 2413508,Serrinha,RN,,www.serrinha.rn.gov.br,sem site no Wikidata
 2413557,Serrinha dos Pintos,RN,,www.serrinhadospintos.rn.gov.br,sem site no Wikidata
-2413607,Severiano Melo,RN,,www.severianomelo.rn.gov.br,sem site no Wikidata
+2413607,Severiano Melo,RN,,severianomelo.rn.gov.br,sem site no Wikidata
 2413805,Taboleiro Grande,RN,,www.taboleirogrande.rn.gov.br,sem site no Wikidata
 2413904,Taipu,RN,,www.taipu.rn.gov.br,sem site no Wikidata
 2414001,Tangará,RN,,www.tangara.rn.gov.br,sem site no Wikidata
@@ -767,7 +808,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2414605,Upanema,RN,,www.upanema.rn.gov.br,sem site no Wikidata
 2414704,Várzea,RN,,www.varzea.rn.gov.br,sem site no Wikidata
 2414753,Venha-Ver,RN,,www.venhaver.rn.gov.br,sem site no Wikidata
-2414803,Vera Cruz,RN,,www.veracruz.rn.gov.br,sem site no Wikidata
+2414803,Vera Cruz,RN,,veracruz.rn.gov.br,sem site no Wikidata
 2414902,Viçosa,RN,www.prefeiturademossoro.com.br,www.vicosa.rn.gov.br,fora do .gov.br
 2415008,Vila Flor,RN,,www.vilaflor.rn.gov.br,sem site no Wikidata
 2500106,Água Branca,PB,,www.aguabranca.pb.gov.br,sem site no Wikidata
@@ -977,7 +1018,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2704807,Maribondo,AL,,www.maribondo.al.gov.br,sem site no Wikidata
 2704906,Mar Vermelho,AL,,www.marvermelho.al.gov.br,sem site no Wikidata
 2705002,Mata Grande,AL,www.matagrande.al.cnm.org.br,www.matagrande.al.gov.br,"portal genérico, não é da prefeitura"
-2705101,Matriz de Camaragibe,AL,,www.matrizdecamaragibe.al.gov.br,sem site no Wikidata
+2705101,Matriz de Camaragibe,AL,,matrizdecamaragibe.al.gov.br,sem site no Wikidata
 2705200,Messias,AL,,messias.al.gov.br,sem site no Wikidata
 2705309,Minador do Negrão,AL,,www.minadordonegrao.al.gov.br,sem site no Wikidata
 2705408,Monteirópolis,AL,,www.monteiropolis.al.gov.br,sem site no Wikidata
@@ -1099,7 +1140,6 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2909208,Coronel João Sá,BA,,www.coroneljoaosa.ba.gov.br,sem site no Wikidata
 2909406,Cotegipe,BA,,www.cotegipe.ba.gov.br,sem site no Wikidata
 2909703,Cristópolis,BA,www.cristopolis.ba.io.org.br,www.cristopolis.ba.gov.br,fora do .gov.br
-2910008,Dário Meira,BA,,www.dariomeira.ba.gov.br,sem site no Wikidata
 2910305,Elísio Medrado,BA,www.elisiomedrado.ba.io.org.br,www.elisiomedrado.ba.gov.br,fora do .gov.br
 2910404,Encruzilhada,BA,,www.encruzilhada.ba.gov.br,sem site no Wikidata
 2910503,Entre Rios,BA,,www.entrerios.ba.gov.br,sem site no Wikidata
@@ -1111,7 +1151,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2911105,Formosa do Rio Preto,BA,,www.formosadoriopreto.ba.gov.br,sem site no Wikidata
 2911204,Gandu,BA,,www.gandu.ba.gov.br,sem site no Wikidata
 2911253,Gavião,BA,,www.gaviao.ba.gov.br,sem site no Wikidata
-2911402,Glória,BA,,www.gloria.ba.gov.br,sem site no Wikidata
+2911402,Glória,BA,,gloria.ba.gov.br,sem site no Wikidata
 2911501,Gongogi,BA,,www.gongogi.ba.gov.br,sem site no Wikidata
 2911907,Iaçu,BA,,www.iacu.ba.gov.br,sem site no Wikidata
 2912004,Ibiassucê,BA,,www.ibiassuce.ba.gov.br,sem site no Wikidata
@@ -1130,7 +1170,7 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2914406,Iraquara,BA,,www.iraquara.ba.gov.br,sem site no Wikidata
 2914703,Itaberaba,BA,,www.itaberaba.ba.gov.br,sem site no Wikidata
 2915106,Itagi,BA,,www.itagi.ba.gov.br,sem site no Wikidata
-2915205,Itagibá,BA,,www.itagiba.ba.gov.br,sem site no Wikidata
+2915205,Itagibá,BA,,itagiba.ba.gov.br,sem site no Wikidata
 2915304,Itagimirim,BA,,www.itagimirim.ba.gov.br,sem site no Wikidata
 2915353,Itaguaçu da Bahia,BA,,www.itaguacudabahia.ba.gov.br,sem site no Wikidata
 2915403,Itaju do Colônia,BA,,www.itajudocolonia.ba.gov.br,sem site no Wikidata
@@ -1165,12 +1205,12 @@ ibge,municipio,uf,dominio_wikidata,dominio_usado,motivo
 2919009,Lajedinho,BA,,www.lajedinho.ba.gov.br,sem site no Wikidata
 2919405,Licínio de Almeida,BA,,www.liciniodealmeida.ba.gov.br,sem site no Wikidata
 2919603,Macajuba,BA,,www.macajuba.ba.gov.br,sem site no Wikidata
-2919702,Macarani,BA,,www.macarani.ba.gov.br,sem site no Wikidata
+2919702,Macarani,BA,,macarani.ba.gov.br,sem site no Wikidata
 2919900,Macururé,BA,,www.macurure.ba.gov.br,sem site no Wikidata
 2919959,Maetinga,BA,,www.maetinga.ba.gov.br,sem site no Wikidata
 2920106,Mairi,BA,,www.mairi.ba.gov.br,sem site no Wikidata
 2920205,Malhada,BA,,www.malhada.ba.gov.br,sem site no Wikidata
-2920304,Malhada de Pedras,BA,,www.malhadadepedras.ba.gov.br,sem site no Wikidata
+2920304,Malhada de Pedras,BA,,malhadadepedras.ba.gov.br,sem site no Wikidata
 2920403,Manoel Vitorino,BA,,www.manoelvitorino.ba.gov.br,sem site no Wikidata
 2920452,Mansidão,BA,,www.mansidao.ba.gov.br,sem site no Wikidata
 2920502,Maracás,BA,,www.maracas.ba.gov.br,sem site no Wikidata

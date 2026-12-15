@@ -81,7 +81,7 @@ Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de pes
 | Detalhe | Pontos |
 |---|---|
 | DMARC bloqueando e-mail falso: reject vale tudo, quarantine 40%, proporcional ao pct | +1,20 |
-| Content-Security-Policy na página: metade só com ela; tudo quando a política não libera script inline nem eval (CSP estrita) | +1,10 |
+| Content-Security-Policy na página | +1,10 |
 | Não mostra a versão do servidor nem do sistema do site | +0,95 |
 | TLS 1.3 | +0,90 |
 | jQuery atual: tudo a partir do 3.5 (antes tem XSS conhecido), 60% no 3.0 a 3.4, 20% no 2.x | +0,85 |
@@ -92,14 +92,17 @@ Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de pes
 | Sem rastreadores de terceiros (Google Analytics, pixel do Facebook...): cada um tira 30% | +0,65 |
 | SPF terminando em -all: recusa quem não está na lista | +0,60 |
 | HSTS cobrindo os subdomínios | +0,55 |
+| CSP sem unsafe-inline nem unsafe-eval | +0,50 |
 | Link para a política de privacidade / LGPD na página inicial | +0,48 |
 | Scripts de fora com SRI: o navegador recusa se alguém trocar o arquivo | +0,45 |
+| HSTS pronto para a lista de preload dos navegadores | +0,42 |
 | Referrer-Policy: não vaza o endereço da página para outros sites | +0,40 |
 | CAA no próprio domínio, sem depender do registro do estado | +0,38 |
 | DMARC mandando relatórios (rua=) | +0,36 |
 | Permissions-Policy: desliga câmera, microfone e afins que o site não usa | +0,34 |
 | TLS-RPT: recebe relatório quando o e-mail chega sem criptografia | +0,32 |
 | SPF dentro do limite de 10 consultas DNS (passou disso, quem recebe ignora o SPF) | +0,29 |
+| Cookies com SameSite (ou nenhum cookie na página inicial), proporcional à parte que tem | +0,30 |
 | Encarregado de dados (LGPD) indicado na página inicial | +0,28 |
 | Nenhuma imagem ou vídeo por http://: cada arquivo tira 10% | +0,26 |
 | Links para a própria prefeitura já com https://: cada um por http tira 10% | +0,23 |
@@ -111,7 +114,15 @@ Item cumprido vale 1, parcial vale 0,5 e não cumprido vale 0. Cada ponto de pes
 | Poucos cookies gravados só de abrir a página inicial: cada um tira 20% | +0,18 |
 | Servidores DNS em pelo menos dois provedores | +0,17 |
 | Site com IPv6 | +0,16 |
+| Não mostra nem o nome do software do servidor | +0,15 |
+| security.txt com validade (Expires) | +0,14 |
+| Redirecionamento para HTTPS permanente (301/308): o navegador nem tenta mais o HTTP | +0,13 |
 | Certificado vale com e sem www | +0,12 |
+| Cross-Origin-Resource-Policy: outro site não embute os arquivos da prefeitura | +0,11 |
+| DMARC com alinhamento estrito (adkim=s ou aspf=s) | +0,10 |
+| Cross-Origin-Embedder-Policy | +0,09 |
+| Mais de dois servidores DNS: metade com três, tudo com quatro ou mais | +0,08 |
+| CAA proíbe certificado curinga (*.dominio) | +0,07 |
 | CAA com iodef: avisa a prefeitura se alguém pedir certificado indevido | +0,06 |
 
 Cada detalhe vale um tanto diferente, do mais importante (DMARC bloqueando e-mail falso, 1,20) ao menos importante (CAA com iodef, 0,06). Não há dois detalhes com o mesmo valor: quando vários valiam 0,5 ou 0,25, configurações diferentes caíam no mesmo total por coincidência.
@@ -127,8 +138,9 @@ Vários detalhes são graduais e dão só parte dos pontos, para que "quase" e "
 - **Imagens e vídeos por `http://`**: cada arquivo tira 10%.
 - **DMARC**: `p=reject` vale tudo e `p=quarantine` 40%, os dois multiplicados pelo `pct` (reject com pct=50 dá metade).
 - **jQuery**: tudo a partir do 3.5, 60% do 3.0 ao 3.4, 20% no 2.x e nada no 1.x.
-- **CSP**: presente vale metade; quando a política não libera script inline nem eval (CSP estrita), vale tudo.
+- **Cookies com SameSite**: proporcional à parte dos cookies que tem.
 - **HSTS longo**: proporcional ao `max-age`, inteiro com 2 anos ou mais (1 ano dá metade).
+- **Servidores DNS**: mais de dois dá metade com três e tudo com quatro ou mais.
 
 Mesmo assim sobram empates: são, quase sempre, prefeituras no mesmo servidor ou na mesma plataforma de uma empresa, com o site montado igual. Aí não há diferença técnica a medir e quem decide é a população.
 
@@ -139,8 +151,6 @@ O DKIM é procurado nos seletores mais comuns (`google`, `selector1`, `default`,
 O jQuery é procurado no nome do arquivo (`jquery-1.12.4.min.js`), no `?ver=` do WordPress e no caminho de CDN (`/jquery/3.4.1/`). Quem carrega jQuery sem versão aparente não ganha o detalhe, porque não dá para saber se é antigo.
 
 `versao_exposta`, `email_tls` e `privacidade` são verificados e aparecem na página, mas têm peso 0 na nota base: contam só como detalhe. Um deles sem resposta também não tira a cidade do ranking oficial, porque não mexe na nota.
-
-Metodologia 6 (semana de 14/12): saíram os detalhes que repetiam outro (HSTS preload, COEP, CORP, DMARC estrito, DNS redundante, nome do software oculto, Expires do security.txt, redirecionamento permanente, SameSite dos cookies, CAA sem curinga, CSP estrita, que agora é a parte cheia do CSP). Os pódios das semanas anteriores foram conferidos e não mudam.
 
 Nas metodologias 3 e 4 (semana de 16/11), os detalhes descontavam da nota base. Isso derrubou as notas e foi desfeito na metodologia 5: a nota base voltou a ser a de antes e os detalhes passaram a somar. As semanas antigas não guardaram os detalhes, então nelas vale só a nota base.
 

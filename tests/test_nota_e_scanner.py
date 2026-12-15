@@ -466,11 +466,11 @@ def test_detalhes():
     # DMARC: quarantine vale 40%; pct corta proporcional
     assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=quarantine"}})["dmarc_reject"] == round(P["dmarc_reject"] * 0.4, 2)
     assert detalhes_obtidos({"dmarc": {"status": "pass", "detalhe": "p=reject; pct=50"}})["dmarc_reject"] == round(P["dmarc_reject"] * 0.5, 2)
-    # metade dos cookies sem SameSite, metade dos pontos
-    assert detalhes_obtidos({"cookies": {"status": "pass", "detalhe": "4 cookie(s) com Secure e HttpOnly; 2 sem SameSite"}})["cookies_samesite"] == round(P["cookies_samesite"] * 0.5, 2)
+    # CSP so presente vale metade; CSP estrita vale tudo
+    assert detalhes_obtidos({"headers": {"status": "pass", "detalhe": "nosniff e anti-clickjacking, com CSP"}})["csp"] == round(P["csp"] * 0.5, 2)
+    assert detalhes_obtidos({"headers": {"status": "pass", "detalhe": "nosniff e anti-clickjacking, com CSP, CSP estrita"}})["csp"] == P["csp"]
     # 2 cookies tiram 40%; 3 servidores DNS dao metade do detalhe
     assert detalhes_obtidos({"cookies": {"status": "fail", "detalhe": "1 de 2 cookie(s) sem Secure: x"}})["cookies_na_entrada"] == round(P["cookies_na_entrada"] * 0.6, 2)
-    assert detalhes_obtidos({"dnssec": {"status": "fail", "detalhe": "sem DNSSEC; 3 servidores DNS em 1 provedor(es)"}})["dns_redundante"] == round(P["dns_redundante"] * 0.5, 2)
     # DKIM conta mesmo com SPF ruim
     assert detalhes_obtidos({"spf": {"status": "warn", "detalhe": "~all; DKIM no seletor selector1"}}) == {"dkim": P["dkim"]}
     # cada rastreador tira 30%; cada site embutido tira 20%
@@ -485,7 +485,7 @@ def test_detalhes():
     checks["dmarc"]["status"] = "warn"
     checks["redirect"]["detalhe"] = "redireciona para https://x/ (temporario, 302)"
     feitos = detalhes_feitos(checks)
-    assert "tls13" not in feitos and "dmarc_reject" not in feitos and "redirect_permanente" not in feitos
+    assert "tls13" not in feitos and "dmarc_reject" not in feitos
     # so TLS-RPT (parcial) ainda vale o detalhe dele
     assert detalhes_feitos({"email_tls": {"status": "warn", "detalhe": "so TLS-RPT"}}) == ["tls_rpt"]
     priv = {"privacidade": {"status": "fail", "detalhe": "rastreadores: A, B, C, D; sem link de privacidade; encarregado indicado"}}

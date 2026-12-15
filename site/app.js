@@ -1781,9 +1781,10 @@ async function iniciar() {
     return;
   }
 
-  // nota igual: segue a ordem de desempate do podio (vem pronta do build), depois o nome
+  // a ordem de desempate do build ja e a do ranking (nota + detalhes, depois o desempate):
+  // por ela a lista bate com as posicoes. Quem nao esta no ranking vai depois, por nota.
   todos = decodificar(resumo).sort(
-    (a, b) => (b.nota ?? -1) - (a.nota ?? -1) || (a.ordem ?? 1e9) - (b.ordem ?? 1e9) || ordemAlfabetica(a.municipio, b.municipio),
+    (a, b) => (a.ordem ?? 1e9) - (b.ordem ?? 1e9) || (b.nota ?? -1) - (a.nota ?? -1) || ordemAlfabetica(a.municipio, b.municipio),
   );
   ranqueados = todos.filter((r) => r.acessivel && r.ranking);
   oficiais = todos.filter((r) => r.acessivel && r.oficial);

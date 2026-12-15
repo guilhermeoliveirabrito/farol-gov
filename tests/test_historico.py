@@ -111,12 +111,12 @@ def test_snapshot_antigo_nao_tem_pontos_de_detalhe():
 
 
 def test_consistencia_desempata_antes_da_populacao():
-    # media so das semanas que a cidade aparece; site fora do ar conta 0
+    # mesma janela pra todo mundo: semana fora da lista ou com site fora do ar conta 0
     semanas = [
         {"a": [80.0, "B", 1, 1, 2.0], "b": [None, None, None, None, None]},
         {"a": [90.0, "A", 1, 1, 2.0], "b": [90.0, "A", 1, 1, 2.0], "c": [50.0, "C", 2, 2, 0.0]},
     ]
-    assert historico.consistencia(semanas) == {"a": 87.0, "b": 46.0, "c": 50.0}
+    assert historico.consistencia(semanas) == {"a": 87.0, "b": 46.0, "c": 25.0}
     # mesmo total e mesmos itens: ganha quem foi melhor antes, mesmo com menos gente
     a = historico.chave(90.0, "ppp", 2.0, 1000, media=87.0)
     b = historico.chave(90.0, "ppp", 2.0, 500000, media=46.0)

@@ -133,15 +133,19 @@ def consistencia(anteriores):
     """Media de (nota + detalhes) nas ultimas semanas, por cidade.
 
     anteriores: avaliacoes (saida de avaliar_snapshot) da ultima varredura de cada
-    semana anterior, da mais antiga pra mais nova. Semana com o site fora do ar conta 0;
-    semana em que a cidade nem estava na lista nao conta."""
-    soma, n = defaultdict(float), defaultdict(int)
-    for aval in list(anteriores)[-SEMANAS_CONSISTENCIA:]:
+    semana anterior, da mais antiga pra mais nova. A janela tem sempre as mesmas semanas
+    pra todo mundo: semana com o site fora do ar ou sem a cidade na lista conta 0.
+    Assim quem esteve presente o tempo todo leva vantagem sobre quem entrou depois."""
+    janela = list(anteriores)[-SEMANAS_CONSISTENCIA:]
+    if not janela:
+        return {}
+    soma = defaultdict(float)
+    for aval in janela:
         for ibge, linha in aval.items():
-            n[ibge] += 1
             if linha[0] is not None:
                 soma[ibge] += linha[0] + (linha[4] or 0)
-    return {ibge: round(soma[ibge] / n[ibge], 2) for ibge in n}
+    ibges = set().union(*(aval.keys() for aval in janela))
+    return {ibge: round(soma[ibge] / len(janela), 2) for ibge in ibges}
 
 
 def detalhes_do_snapshot(snap, linha):

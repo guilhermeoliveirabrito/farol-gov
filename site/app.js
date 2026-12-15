@@ -1082,7 +1082,10 @@ function abrirFicha(r) {
         info.replaceChildren(detalhe);
         if (st !== "pass") info.append(detalhe ? ", " : "", linkCorrigir(check));
       });
-      avisos.replaceChildren(...(extra.a || []).filter((a) => AVISOS[a]).map((a) => el("p", { class: "avisos", text: AVISOS[a] })));
+      const compartilhado = extra.g
+        ? [el("p", { class: "avisos", text: `Esta cidade responde pelo mesmo endereço de internet que outras ${extra.g - 1} cidades. Quando o site é hospedado junto com outros, os resultados costumam ser iguais para todos.` })]
+        : [];
+      avisos.replaceChildren(...(extra.a || []).filter((a) => AVISOS[a]).map((a) => el("p", { class: "avisos", text: AVISOS[a] })), ...compartilhado);
       const hist = blocoHistorico(extra.h);
       if (hist) historicoCaixa.replaceChildren(hist);
       if (extra.m || r.variacao) mudancaCaixa.replaceChildren(el("p", { class: "mudanca" }, el("b", { text: "Desde a semana passada: " }), textoMudancas(extra.m) + "."));

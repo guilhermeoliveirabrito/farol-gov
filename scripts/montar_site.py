@@ -158,6 +158,11 @@ def resumir(dados, snapshots=(), populacao=None):
     linhas = []
     movidos = []
     por_uf = defaultdict(dict)
+    # quantas cidades respondem pelo mesmo IP (so o numero; a ficha diz que o site e compartilhado)
+    ips = defaultdict(int)
+    for _, (_, _, _, _, ip) in snap_agora["m"].items() if snap_agora else []:
+        if ip:
+            ips[ip] += 1
     for r in dados["resultados"]:
         checks = r.get("checks", {})
         # "-" = item que ainda nao existia quando essa varredura rodou
@@ -180,6 +185,9 @@ def resumir(dados, snapshots=(), populacao=None):
             # detalhes (pontos pequenos por cima da nota) que a cidade ja tem: {chave: pontos}
             "x": detalhes_obtidos(checks) if r.get("acessivel") else {},
         }
+        ip = snap_agora["m"].get(r["ibge"], [None] * 5)[4] if snap_agora else ""
+        if ip and ips[ip] > 1:
+            por_uf[r["uf"] or "XX"][r["ibge"]]["g"] = ips[ip]
         mudou = mudancas(snap_antes, snap_agora, r["ibge"]) if snap_antes else None
         if mudou:
             por_uf[r["uf"] or "XX"][r["ibge"]]["m"] = mudou

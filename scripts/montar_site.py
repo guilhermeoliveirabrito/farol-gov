@@ -55,6 +55,22 @@ def populacoes(raiz):
     return saida
 
 
+def _ip_da_cidade(snap, ibge):
+    entrada = (snap or {}).get("m", {}).get(ibge) or []
+    return entrada[4] if len(entrada) > 4 else ""
+
+
+def _desempates_com_hospedagem(semana, snap):
+    """Desempate de cada medalha; marca [criterio, atras, mesma_hospedagem] quando as duas
+    cidades respondem pelo mesmo IP (a nota vem do mesmo servidor)."""
+    saida = {}
+    for tipo, (criterio, atras) in semana["desempate"].items():
+        vencedora = semana[tipo][0]
+        ip_v, ip_a = _ip_da_cidade(snap, vencedora), _ip_da_cidade(snap, atras)
+        saida[tipo] = [criterio, atras, bool(ip_v) and ip_v == ip_a]
+    return saida
+
+
 def premios(tempo, populacao=None):
     """Podio de cada semana, medalhas de cada cidade e o hall da fama.
 
@@ -63,6 +79,8 @@ def premios(tempo, populacao=None):
     quase tudo ele dava sempre o mesmo podio.
     """
     saida = {"semanas": [], "oficial": {}}
+    # snapshot da ultima varredura de cada semana: dele sai o IP de cada cidade
+    snap_da_semana = {medalhas.semana_de(data): snap for data, snap, _ in tempo}
     for ranking in ("oficial",):
         semanas = medalhas.podios(tempo, ranking, populacao)
         por_cidade = defaultdict(list)
@@ -72,7 +90,7 @@ def premios(tempo, populacao=None):
                     por_cidade[ibge].append([i, tipo[0]])  # o, p, b
         saida["semanas"] = [{"s": s["semana"], "d": s["data"], "parcial": s["parcial"]} for s in semanas]
         saida[ranking] = {
-            "x": [s["desempate"] for s in semanas],
+            "x": [_desempates_com_hospedagem(s, snap_da_semana.get(s["semana"])) for s in semanas],
             "cidades": dict(por_cidade),
             "hall": medalhas.hall_da_fama(semanas)[:HALL_MAXIMO],
         }

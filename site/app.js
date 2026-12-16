@@ -1680,6 +1680,17 @@ function medalhasSecao(resumo) {
   $("medalhas").hidden = false;
 }
 
+// ---------- navegacao ----------
+
+// link so aparece se a secao dele ja tem conteudo (medalhas, movimento e evolucao
+// comecam escondidas e so aparecem quando tem dados)
+function navegacaoAtual() {
+  for (const a of document.querySelectorAll(".topo nav a, .barra nav a")) {
+    const alvo = $(a.getAttribute("href").slice(1));
+    a.hidden = !alvo || alvo.hidden;
+  }
+}
+
 // ---------- barra fixa ----------
 
 function barraFixa() {
@@ -1771,6 +1782,7 @@ function semDados() {
 }
 
 async function iniciar() {
+  navegacaoAtual();
   const pedidoSemSite = buscarJson("dados/sem_site.json").catch(() => []);
   let resumo;
   try {
@@ -1841,6 +1853,7 @@ async function iniciar() {
     evolucao(lista);
     if (resumo.anterior) movimento(resumo);
     medalhasSecao(resumo);
+    navegacaoAtual();
     abrirDoLink();
   });
 }

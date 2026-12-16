@@ -80,7 +80,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
 
 .topo { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .marca { display: flex; gap: 10px; align-items: center; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
-.topo nav { display: flex; gap: 28px; font-size: .94rem; }
+.topo nav { display: flex; gap: 28px; font-size: .94rem; min-width: 0; }
+.topo nav a { white-space: nowrap; }
 .topo nav a { text-decoration: none; color: var(--espuma); transition: color .2s; }
 .topo nav a:hover { color: var(--facho); }
 
@@ -598,7 +599,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
 
 @media (max-width: 640px) {
   .largura { padding-inline: 20px; }
-  .topo nav a:not(:last-child) { display: none; }
+  .topo nav { gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .topo nav::-webkit-scrollbar { display: none; }
   .mapa { height: 360px; }
   .linha { grid-template-columns: minmax(0, 1fr) 36px 52px 34px; gap: 10px; }
   .linha .uf, .linha .luzes { display: none; }

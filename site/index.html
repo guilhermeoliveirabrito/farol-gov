@@ -9,7 +9,8 @@
         content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#07182a">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1620" media="(prefers-color-scheme: dark)">
 
   <title>farol-gov: a segurança dos sites das prefeituras</title>
   <meta name="description" content="Observatório aberto da segurança dos sites e e-mails das prefeituras brasileiras: HTTPS, TLS, DNSSEC, SPF e DMARC, atualizado toda semana.">
@@ -26,7 +27,7 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" href="podio.xml" title="farol-gov: pódio da semana">
-  <link rel="preload" href="fontes/inter-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fontes/source-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="dados/resumo.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="estilo.css">
   <script src="app.js" defer></script>
@@ -34,10 +35,10 @@
 <body>
   <a class="pular" href="#cidades">Pular para a lista de cidades</a>
 
-  <div class="noite">
+  <div class="cabecalho">
     <header class="topo largura">
       <a class="marca" href="./">
-        <img src="favicon.svg" alt="" width="24" height="24">
+        <img src="favicon.svg" alt="" width="28" height="28">
         farol-gov
       </a>
       <nav aria-label="Seções">
@@ -52,11 +53,8 @@
       </nav>
     </header>
 
-    <section class="hero">
-      <canvas id="mapa" class="mapa" role="img" aria-label="Mapa do Brasil com um ponto por prefeitura, colorido pela nota. O facho de um farol gira sobre o mapa. A mesma informação está na lista de cidades."></canvas>
-      <div class="dica" id="dica" hidden></div>
-
-      <div class="hero-texto largura">
+    <section class="hero largura">
+      <div class="hero-texto">
         <h1 id="manchete">O site da sua prefeitura protege você?</h1>
         <p class="lead">
           Toda semana o farol-gov verifica a segurança dos sites e e-mails de
@@ -67,7 +65,7 @@
           <label for="busca" class="sr">Nome da sua cidade</label>
           <input id="busca" type="text" role="combobox" aria-expanded="false" aria-controls="sugestoes"
                  aria-autocomplete="list" placeholder="Digite o nome da sua cidade" autocomplete="off" spellcheck="false">
-          <svg class="lupa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <svg class="lupa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
           <ul id="sugestoes" class="sugestoes" role="listbox" aria-label="Cidades encontradas" hidden></ul>
         </div>
 
@@ -75,10 +73,14 @@
         <p class="aviso" id="aviso-amostra" hidden></p>
       </div>
 
-      <div class="legenda-mapa largura" id="legenda-mapa" hidden>
-        <ul class="chaves" id="chaves"></ul>
-        <p>O facho sai do Farol da Barra, em Salvador. Cada ponto é uma prefeitura.</p>
-      </div>
+      <figure class="mapa-figura">
+        <canvas id="mapa" class="mapa" role="img" aria-label="Mapa do Brasil com um ponto por prefeitura, colorido pela nota. A mesma informação está na lista de cidades."></canvas>
+        <div class="dica" id="dica" hidden></div>
+        <figcaption class="legenda-mapa" id="legenda-mapa" hidden>
+          <ul class="chaves" id="chaves"></ul>
+          <p>Cada ponto é uma prefeitura, colorido pelo conceito. Clique para ver a ficha.</p>
+        </figcaption>
+      </figure>
     </section>
   </div>
 

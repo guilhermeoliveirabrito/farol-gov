@@ -105,15 +105,14 @@ function conceitoDaNota(n) {
 const fmtData = (iso, opcoes = { day: "2-digit", month: "2-digit" }) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", opcoes);
 
-// seta de posicao em relacao a semana anterior: verde subiu, cinza igual, vermelha caiu
+// seta de posicao em relacao a semana anterior: triangulo verde subiu, traco cinza igual, vermelho caiu
 function seta(r, comTexto = false) {
   if (r.variacao == null) return comTexto ? el("span", { class: "seta nova", text: "sem comparação" }) : null;
   const v = r.variacao;
   const classe = v > 0 ? "sobe" : v < 0 ? "desce" : "igual";
-  const simbolo = v > 0 ? "↑" : v < 0 ? "↓" : "=";
   const texto = v === 0 ? (comTexto ? "mesma posição" : "") : num(Math.abs(v));
   const titulo = v > 0 ? `subiu ${num(v)} posições` : v < 0 ? `caiu ${num(-v)} posições` : "mesma posição da semana anterior";
-  return el("span", { class: `seta ${classe}`, title: titulo, "aria-label": titulo }, simbolo, texto && " ", texto, comTexto && v !== 0 ? (v > 0 ? " posições acima" : " posições abaixo") : null);
+  return el("span", { class: `seta ${classe}`, title: titulo, "aria-label": titulo }, el("i", { class: "tri", "aria-hidden": "true" }), texto, comTexto && v !== 0 ? (v > 0 ? " posições acima" : " posições abaixo") : null);
 }
 
 function selo(r) {
@@ -235,7 +234,7 @@ function decodificar(resumo) {
 }
 
 // ===================================================================
-// mapa: o facho do Farol da Barra girando sobre as prefeituras
+// mapa: um ponto por prefeitura, colorido pelo conceito
 // ===================================================================
 
 const Mapa = (() => {
@@ -243,20 +242,13 @@ const Mapa = (() => {
   const LARG = 42.4 * K; // de -74.2 a -31.8 de longitude
   const ALT = 39.8; // de 5.6 a -34.2 de latitude
   const proj = (lon, lat) => [(lon + 74.2) * K, 5.6 - lat];
-  const FAROL = proj(-38.5325, -13.0104); // Farol da Barra, Salvador
-  const VOLTA = 10000; // ms por volta completa
-  const VOLTA_INICIAL = 2600; // a primeira volta e mais rapida e vai revelando o mapa
   const TAU = Math.PI * 2;
 
-  let canvas, ctx, cores;
+  let canvas, ctx, cores, tema;
   let pontos = [];
   let grade = new Map();
   let escala = 1, dx = 0, dy = 0, largCss = 0, altCss = 0, largo = true;
-  let angulo = -Math.PI / 2;
-  let inicioAng = angulo;
-  let inicio = 0, ultimo = 0, percorrido = 0;
-  let modo = "ronda", alvo = null, destaque = -1;
-  let rodando = false, visivel = true, quadro = 0;
+  let alvo = null, destaque = -1;
   // a parte que nao muda (graticulado + pontos) fica pre-desenhada aqui
   let fundo = null;
   // filtro por conceito (clicando na legenda): so esses pontos ficam acesos
@@ -266,7 +258,13 @@ const Mapa = (() => {
 
   const tx = (x) => dx + x * escala;
   const ty = (y) => dy + y * escala;
-  const jaRevelado = (p) => percorrido >= TAU || (p.ang - inicioAng + TAU * 2) % TAU <= percorrido;
+
+  function lerTema() {
+    const css = getComputedStyle(document.documentElement);
+    const v = (n) => css.getPropertyValue(n).trim();
+    cores = { A: v("--cA"), B: v("--cB"), C: v("--cC"), D: v("--cD"), F: v("--cF"), X: v("--cX"), sem: v("--sem") };
+    tema = { linha: v("--linha"), texto: v("--suave"), tinta: v("--tinta"), fundo: v("--fundo") };
+  }
 
   function preparar(lista, semSite) {
     pontos = [];
@@ -284,7 +282,6 @@ const Mapa = (() => {
     // ficar sempre por cima nas regioes densas
     const mistura = (p) => Math.imul(Number(p.ibge), 2654435761) >>> 0;
     pontos.sort((a, b) => (b.cor === "sem") - (a.cor === "sem") || mistura(a) - mistura(b));
-    for (const p of pontos) p.ang = Math.atan2(p.y - FAROL[1], p.x - FAROL[0]);
 
     grade = new Map();
     pontos.forEach((p, i) => {
@@ -303,11 +300,9 @@ const Mapa = (() => {
     canvas.height = Math.round(altCss * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // no desktop o mapa ocupa o lado direito; no celular, a caixa inteira
-    largo = largCss >= 900;
-    const area = largo
-      ? { x: largCss * 0.48, y: 60, w: largCss * 0.47, h: altCss - 150 }
-      : { x: 10, y: 10, w: largCss - 20, h: altCss - 20 };
+    // margem pros rotulos das coordenadas (so quando ha espaco)
+    largo = largCss >= 420;
+    const area = largo ? { x: 6, y: 8, w: largCss - 44, h: altCss - 30 } : { x: 4, y: 4, w: largCss - 8, h: altCss - 8 };
     escala = Math.min(area.w / LARG, area.h / ALT);
     dx = area.x + (area.w - LARG * escala) / 2;
     dy = area.y + (area.h - ALT * escala) / 2;
@@ -339,7 +334,7 @@ const Mapa = (() => {
     const original = ctx;
     ctx = f;
     graticulado();
-    ctx.globalAlpha = 0.85;
+    ctx.globalAlpha = 0.9;
     pontosBase(() => true);
     ctx.globalAlpha = 1;
     ctx = original;
@@ -367,66 +362,33 @@ const Mapa = (() => {
 
   function graticulado() {
     ctx.save();
-    ctx.strokeStyle = "rgba(199, 212, 224, 0.06)";
+    ctx.strokeStyle = tema.linha;
     ctx.lineWidth = 1;
-    ctx.fillStyle = "rgba(199, 212, 224, 0.3)";
-    ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.fillStyle = tema.texto;
+    ctx.font = "11px 'Public Sans', system-ui, sans-serif";
     ctx.beginPath();
     for (let lat = 5; lat >= -30; lat -= 5) {
-      const y = ty(5.6 - lat);
+      const y = Math.round(ty(5.6 - lat)) + 0.5;
       ctx.moveTo(tx(0), y);
       ctx.lineTo(tx(LARG), y);
-      if (largo) ctx.fillText(lat === 0 ? "0°" : `${Math.abs(lat)}°S`, tx(LARG) + 10, y + 4);
+      if (largo) ctx.fillText(lat === 0 ? "0°" : `${Math.abs(lat)}°S`, tx(LARG) + 6, y + 4);
     }
     for (let lon = -70; lon <= -35; lon += 5) {
-      const x = tx((lon + 74.2) * K);
+      const x = Math.round(tx((lon + 74.2) * K)) + 0.5;
       ctx.moveTo(x, ty(0));
       ctx.lineTo(x, ty(ALT));
-      if (largo) ctx.fillText(`${Math.abs(lon)}°O`, x - 12, ty(ALT) + 18);
+      if (largo) ctx.fillText(`${Math.abs(lon)}°O`, x - 12, ty(ALT) + 16);
     }
     ctx.stroke();
     ctx.restore();
   }
 
-  function facho(abertura, forca) {
-    const fx = tx(FAROL[0]);
-    const fy = ty(FAROL[1]);
-    const raio = 40 * escala;
-    const grad = ctx.createRadialGradient(fx, fy, 0, fx, fy, raio);
-    grad.addColorStop(0, `rgba(255, 207, 107, ${0.3 * forca})`);
-    grad.addColorStop(0.35, `rgba(255, 207, 107, ${0.1 * forca})`);
-    grad.addColorStop(1, "rgba(255, 207, 107, 0)");
-    ctx.save();
-    // o facho fica dentro da carta, sem invadir o texto
-    ctx.beginPath();
-    ctx.rect(tx(0) - 30, 0, largCss, altCss);
-    ctx.clip();
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(fx, fy);
-    ctx.arc(fx, fy, raio, angulo - abertura, angulo + abertura * 0.12);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function desenhar(agora) {
+  function desenhar() {
     ctx.clearRect(0, 0, largCss, altCss);
-    const apontando = modo === "aponta" && alvo;
     const r = raioPonto;
 
-    // fundo pronto; na primeira volta ele aparece so no setor que o facho ja varreu
     ctx.save();
-    if (percorrido < TAU && !reduzirMovimento) {
-      const fx = tx(FAROL[0]);
-      const fy = ty(FAROL[1]);
-      ctx.beginPath();
-      ctx.moveTo(fx, fy);
-      ctx.arc(fx, fy, Math.hypot(largCss, altCss), inicioAng, inicioAng + percorrido);
-      ctx.closePath();
-      ctx.clip();
-    }
-    ctx.globalAlpha = apontando ? 0.6 : camadaFiltro ? 0.16 : 1;
+    ctx.globalAlpha = alvo ? 0.4 : camadaFiltro ? 0.14 : 1;
     ctx.drawImage(fundo, 0, 0, largCss, altCss);
     if (camadaFiltro) {
       ctx.globalAlpha = 1;
@@ -434,94 +396,29 @@ const Mapa = (() => {
     }
     ctx.restore();
 
-    facho(apontando ? 0.09 : 0.34, apontando ? 1.4 : 1);
-
-    // brilho so nos pontos por onde o facho acabou de passar
-    if (!reduzirMovimento && !apontando) {
-      for (const p of pontos) {
-        if (p.cor === "sem" || (filtroCor && p.cor !== filtroCor)) continue;
-        const atraso = (angulo - p.ang + TAU * 4) % TAU;
-        if (atraso > 1 || !jaRevelado(p)) continue;
-        const g = Math.exp(-atraso / 0.4);
-        ctx.globalAlpha = 0.5 * g;
-        ctx.fillStyle = cores[p.cor];
-        ctx.beginPath();
-        ctx.arc(tx(p.x), ty(p.y), r * (1 + 1.3 * g), 0, TAU);
-        ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // o farol
-    const fx = tx(FAROL[0]);
-    const fy = ty(FAROL[1]);
-    ctx.fillStyle = "rgba(255, 207, 107, 0.22)";
-    ctx.beginPath();
-    ctx.arc(fx, fy, r * 4.2, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#ffcf6b";
-    ctx.beginPath();
-    ctx.arc(fx, fy, r * 1.8, 0, TAU);
-    ctx.fill();
-
-    // cidade escolhida: anel pulsando
-    if (apontando) {
+    // cidade escolhida: ponto cheio com um anel em volta
+    if (alvo) {
       const x = tx(alvo.x);
       const y = ty(alvo.y);
-      const pulso = reduzirMovimento ? 0.5 : (Math.sin(agora / 260) + 1) / 2;
-      ctx.strokeStyle = `rgba(255, 207, 107, ${0.95 - pulso * 0.55})`;
+      ctx.fillStyle = cores[alvo.cor];
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.8, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = tema.tinta;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(x, y, r * (3 + pulso * 3.5), 0, TAU);
+      ctx.arc(x, y, r * 3.6, 0, TAU);
       ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(x, y, r * 1.7, 0, TAU);
-      ctx.fill();
     }
 
     const d = pontos[destaque];
     if (d) {
-      ctx.strokeStyle = "#fff";
+      ctx.strokeStyle = tema.tinta;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(tx(d.x), ty(d.y), r + 3, 0, TAU);
       ctx.stroke();
     }
-  }
-
-  function passo(agora) {
-    quadro = 0;
-    const dt = Math.min(64, agora - (ultimo || agora));
-    ultimo = agora;
-
-    if (modo === "aponta" && alvo) {
-      // gira pelo caminho mais curto ate a cidade
-      const desejado = Math.atan2(alvo.y - FAROL[1], alvo.x - FAROL[0]);
-      const delta = ((desejado - angulo + Math.PI * 3) % TAU) - Math.PI;
-      angulo += delta * Math.min(1, dt / 140);
-    } else if (percorrido < TAU) {
-      const t = Math.min(1, (agora - inicio) / VOLTA_INICIAL);
-      const novo = TAU * (1 - (1 - t) ** 3);
-      angulo += novo - percorrido;
-      percorrido = novo;
-    } else {
-      angulo += (TAU * dt) / VOLTA;
-    }
-    angulo = (angulo + TAU) % TAU;
-
-    desenhar(agora);
-    agendar();
-  }
-
-  function agendar() {
-    if (rodando && visivel && !document.hidden && !quadro) quadro = requestAnimationFrame(passo);
-  }
-
-  function parar() {
-    if (quadro) cancelAnimationFrame(quadro);
-    quadro = 0;
-    ultimo = 0;
   }
 
   function pontoNoMouse(ev) {
@@ -545,18 +442,14 @@ const Mapa = (() => {
     return melhor;
   }
 
-  function redesenharSeParado() {
-    if (!quadro) desenhar(performance.now());
-  }
-
   function ligarEventos(aoEscolher) {
     const dica = $("dica");
-    const hero = canvas.parentElement;
+    const base = canvas.parentElement;
     canvas.addEventListener("mousemove", (ev) => {
       const i = pontoNoMouse(ev);
       if (i !== destaque) {
         destaque = i;
-        redesenharSeParado();
+        desenhar();
       }
       const p = pontos[i];
       if (!p) {
@@ -564,20 +457,20 @@ const Mapa = (() => {
         canvas.style.cursor = "";
         return;
       }
-      const base = hero.getBoundingClientRect();
+      const caixaBase = base.getBoundingClientRect();
       const caixa = canvas.getBoundingClientRect();
       let linha2 = "sem site cadastrado";
       if (p.r) linha2 = p.r.nota != null ? `nota ${fmtNota(p.r.nota)}, conceito ${p.r.conceito}` : "não respondeu";
       dica.replaceChildren(el("strong", { text: p.r ? p.r.municipio : p.nome }), ` ${p.r ? p.r.uf : p.uf}`, el("br"), el("span", { text: linha2 }));
-      dica.style.left = caixa.left - base.left + tx(p.x) + "px";
-      dica.style.top = caixa.top - base.top + ty(p.y) + "px";
+      dica.style.left = caixa.left - caixaBase.left + tx(p.x) + "px";
+      dica.style.top = caixa.top - caixaBase.top + ty(p.y) + "px";
       dica.hidden = false;
       canvas.style.cursor = p.r ? "pointer" : "";
     });
     canvas.addEventListener("mouseleave", () => {
       dica.hidden = true;
       destaque = -1;
-      redesenharSeParado();
+      desenhar();
     });
     canvas.addEventListener("click", (ev) => {
       const p = pontos[pontoNoMouse(ev)];
@@ -592,17 +485,9 @@ const Mapa = (() => {
       canvas.hidden = true;
       return false;
     }
-    const css = getComputedStyle(document.documentElement);
-    const v = (n) => css.getPropertyValue(n).trim();
-    cores = { A: v("--cA"), B: v("--cB"), C: v("--cC"), D: v("--cD"), F: v("--cF"), X: "#5f7489", sem: "#203a55" };
-
+    lerTema();
     dimensionar();
-    inicioAng = angulo;
-    inicio = performance.now();
-    if (reduzirMovimento) percorrido = TAU;
-    rodando = !reduzirMovimento;
-    desenhar(inicio);
-    agendar();
+    desenhar();
 
     let pendente = false;
     new ResizeObserver(() => {
@@ -611,16 +496,15 @@ const Mapa = (() => {
       requestAnimationFrame(() => {
         pendente = false;
         dimensionar();
-        desenhar(performance.now());
+        desenhar();
       });
     }).observe(canvas);
-
-    // nao gasta bateria animando o que ninguem esta vendo
-    new IntersectionObserver((e) => {
-      visivel = e[0].isIntersecting;
-      visivel ? agendar() : parar();
-    }).observe(canvas);
-    document.addEventListener("visibilitychange", () => (document.hidden ? parar() : agendar()));
+    // tema claro/escuro do sistema muda sem recarregar a pagina
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      lerTema();
+      dimensionar();
+      desenhar();
+    });
 
     ligarEventos(aoEscolher);
     return true;
@@ -628,31 +512,19 @@ const Mapa = (() => {
 
   function apontar(r) {
     alvo = pontos.find((p) => p.r === r) || null;
-    if (!alvo) return;
-    modo = "aponta";
-    percorrido = TAU;
-    if (reduzirMovimento) {
-      angulo = Math.atan2(alvo.y - FAROL[1], alvo.x - FAROL[0]);
-      desenhar(performance.now());
-      return;
-    }
-    rodando = true;
-    agendar();
+    if (alvo) desenhar();
   }
 
   function ronda() {
-    modo = "ronda";
     alvo = null;
-    if (reduzirMovimento) return desenhar(performance.now());
-    rodando = true;
-    agendar();
+    desenhar();
   }
 
   // null mostra todos
   function filtrar(cor) {
     filtroCor = cor;
     prepararFiltro();
-    redesenharSeParado();
+    desenhar();
   }
 
   return { iniciar, apontar, ronda, filtrar };
@@ -916,7 +788,7 @@ function blocoDetalhes(r, obtidos) {
         return el(
           "li",
           { class: estado },
-          el("span", { class: "marca", "aria-label": { feito: "tem", parte: "tem em parte", falta: "não tem" }[estado], text: { feito: "✓", parte: "◐", falta: "–" }[estado] }),
+          el("span", { class: "marca", "aria-label": { feito: "tem", parte: "tem em parte", falta: "não tem" }[estado], text: "" }),
           el("span", { class: "texto-detalhe", text: texto }),
           el("span", { class: "pontos-detalhe", text: estado === "parte" ? `+${fmtPontos(ganho)} de ${fmtPontos(pontos)}` : `+${fmtPontos(pontos)}` }),
         );
@@ -977,7 +849,7 @@ function blocoCaminho(r, obtidos) {
           {},
           el("span", { class: "caminho-nome" }, o.nome, o.base ? el("span", { class: "caminho-base", text: " (nota base)" }) : null),
           el("span", { class: "caminho-ganho", text: `+${fmtPontos(Math.round(o.ganho * 100) / 100)}` }),
-          el("span", { class: "caminho-pos", text: nova < r.posBr ? `${num(r.posBr)}º → ${num(nova)}º` : "mesma posição" }),
+          el("span", { class: "caminho-pos", text: nova < r.posBr ? `de ${num(r.posBr)}º para ${num(nova)}º` : "mesma posição" }),
           o.check ? linkCorrigir(o.check) : null,
         );
       }),
@@ -1554,7 +1426,7 @@ function movimento(resumo) {
       "button",
       { type: "button", class: "mov-linha" },
       el("span", { class: "mov-nome" }, r.municipio, el("span", { class: "uf", text: r.uf })),
-      el("span", { class: "mov-pos", text: `${num(antes)}º → ${num(r.posBr)}º` }),
+      el("span", { class: "mov-pos", text: `${num(antes)}º para ${num(r.posBr)}º` }),
       seta(r),
       resumo.mov ? el("span", { class: "mov-motivo", text: textoMudancas(resumo.mov[r.ibge]) }) : null,
     );
@@ -1607,10 +1479,8 @@ function podio(semana, porIbge, atual) {
       el("div", { class: "bloco", title: titulo(tipo) }, el("span", { class: "lugar", text: `${lugar}º` }), el("span", { class: "sr", text: NOME_MEDALHA[tipo] })),
     );
   };
-  // prata na esquerda, ouro no meio, bronze na direita, como num podio de verdade
+  // a ordem de leitura (1o, 2o, 3o) vem do CSS; aqui so montamos os tres
   const lista = el("ol", { class: "podio", "aria-label": "Pódio" }, degrau("prata", "medio"), degrau("ouro", "alto"), degrau("bronze", "baixo"));
-  // os degraus sobem quando o podio aparece (bronze, prata, ouro); trocar de semana repete
-  quandoAparecer(lista, () => lista.classList.add("pronto"));
   return lista;
 }
 
@@ -1695,7 +1565,7 @@ function navegacaoAtual() {
 
 function barraFixa() {
   const barra = $("barra");
-  const hero = document.querySelector(".noite");
+  const hero = document.querySelector(".cabecalho");
   if (!barra || !hero || !("IntersectionObserver" in window)) return;
   const focaveis = barra.querySelectorAll("a, button");
   new IntersectionObserver(([e]) => {
@@ -1771,7 +1641,7 @@ function legendaMapa(semSite) {
     return b;
   });
   const chaves = botoes.map((b) => el("li", {}, b));
-  if (semSite) chaves.push(el("li", { class: "sem-site" }, bolinha("#203a55"), `sem site cadastrado (${num(semSite)})`));
+  if (semSite) chaves.push(el("li", { class: "sem-site" }, bolinha("var(--sem)"), `sem site cadastrado (${num(semSite)})`));
   $("chaves").replaceChildren(...chaves);
   $("legenda-mapa").hidden = false;
 }

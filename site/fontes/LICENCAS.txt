@@ -1,8 +1,13 @@
 Fontes usadas na pagina
 
-Inter e Inter Display (inter.woff, inter-semibold.woff, inter-display.woff)
-Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-Subconjunto com os caracteres latinos.
+Source Serif 4 (source-serif-400.woff2, source-serif-600.woff2)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+https://github.com/adobe-fonts/source-serif
 
+Public Sans (public-sans-400.woff2, public-sans-600.woff2)
+Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+https://github.com/uswds/public-sans
+
+Subconjunto com os caracteres latinos, via Fontsource.
 Distribuidas sob a SIL Open Font License, versao 1.1:
 https://openfontlicense.org

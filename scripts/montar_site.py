@@ -460,6 +460,8 @@ def montar(raiz, saida):
             html = index.read_text(encoding="utf-8")
             frase = manchete(resumo)
             if frase:
+                # "e-mail" nao pode quebrar no hifen na manchete
+                frase = frase.replace("e-mail", '<span class="junto">e-mail</span>')
                 html = html.replace(PERGUNTA, f'<h1 id="manchete">{frase}</h1>')
             html = html.replace(TOTAL, f'<strong id="n-total">{numero_br(resumo["total"])}</strong>')
             html = html.replace("</head>", f"  {json_ld(resumo)}\n</head>", 1)

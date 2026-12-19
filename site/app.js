@@ -1603,8 +1603,8 @@ function podio(semana, porIbge, atual) {
       "li",
       { class: `degrau ${tipo} ${altura}` },
       el("div", { class: "podio-nomes" }, ...nomes),
-      // o icone ja diz o metal; o nome dele fica pro leitor de tela e pro title
-      el("div", { class: "bloco", title: titulo(tipo) }, icone(tipo), el("span", { class: "lugar", text: `${lugar}º` }), el("span", { class: "sr", text: NOME_MEDALHA[tipo] })),
+      // a cor do degrau diz o metal; o nome dele fica pro leitor de tela e pro title
+      el("div", { class: "bloco", title: titulo(tipo) }, el("span", { class: "lugar", text: `${lugar}º` }), el("span", { class: "sr", text: NOME_MEDALHA[tipo] })),
     );
   };
   // prata na esquerda, ouro no meio, bronze na direita, como num podio de verdade

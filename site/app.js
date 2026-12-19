@@ -1183,7 +1183,6 @@ function iniciarBusca() {
         }),
       );
     }
-    lista.classList.toggle("nova", lista.hidden);
     lista.hidden = false;
     input.setAttribute("aria-expanded", "true");
     marcar(-1);

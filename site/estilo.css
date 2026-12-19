@@ -89,7 +89,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.005
 
 .cabecalho { border-bottom: 1px solid var(--linha); }
 .topo { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.marca { display: flex; gap: 10px; align-items: center; font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; color: var(--tinta); text-decoration: none; }
+.marca { display: flex; white-space: nowrap; gap: 10px; align-items: center; font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; color: var(--tinta); text-decoration: none; }
 .marca:hover { color: var(--tinta); }
 .marca img { display: block; border-radius: 6px; }
 .topo nav { display: flex; gap: 26px; font-size: .92rem; min-width: 0; }
@@ -351,7 +351,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.005
 .podio-cidade { background: none; border: 0; padding: 4px 0; cursor: pointer; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .podio-cidade:hover b { text-decoration: underline; }
 .podio-cidade b { font-family: var(--titulo); font-weight: 600; font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
-.podio-cidade span { color: var(--suave); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.podio-cidade span { color: var(--suave); font-size: .86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .podio-desempate { color: var(--suave); font-size: .88rem; margin: 20px 0 0; max-width: 68ch; }
 .podio-desempate:empty { display: none; }
 .frase-desempate { display: block; }
@@ -547,7 +547,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.005
 /* ---------------- telas menores ---------------- */
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 32px 40px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 40px; }
   .mapa { height: 420px; }
   .estados-grade { grid-template-columns: 1fr; gap: 36px; }
   .itens li { grid-template-columns: 1fr 72px; gap: 10px 20px; }
@@ -559,7 +559,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.005
 
 @media (max-width: 640px) {
   .largura { padding-inline: 20px; }
-  .topo nav { gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .topo { flex-wrap: wrap; height: auto; padding-block: 14px 8px; row-gap: 6px; }
+  .topo nav { width: 100%; gap: 18px; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; }
   .topo nav::-webkit-scrollbar { display: none; }
   .mapa { height: 340px; }
   .linha { grid-template-columns: minmax(0, 1fr) 34px 52px 34px; gap: 10px; }
@@ -571,9 +572,11 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.005
   .hall-medalhas { grid-column: 2; grid-row: 2; display: flex; gap: 12px; }
   .hall-medalhas > span:empty { display: none; }
   .hall-pontos { grid-column: 3; grid-row: 1; }
-  .podio { gap: 10px; }
-  .podio-cidade b { font-size: 1rem; }
-  .degrau .bloco .lugar { font-size: 1.7rem; }
+  .podio { grid-template-columns: 1fr; gap: 14px; }
+  .degrau { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; }
+  .degrau .bloco { order: -1; }
+  .degrau .bloco .lugar { font-size: 1.8rem; }
+  .podio-nomes { margin-top: 0; }
   .legenda-luzes { display: none; }
   .esqueleto { grid-template-columns: minmax(0, 1fr) 52px; }
   .esqueleto span:nth-child(2) { display: none; }

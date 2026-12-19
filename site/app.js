@@ -1597,24 +1597,10 @@ function barraFixa() {
 
 // ---------- topo ----------
 
-function contarAte(elemento, valor) {
-  if (reduzirMovimento) {
-    elemento.textContent = num(valor);
-    return;
-  }
-  const inicio = performance.now();
-  const passo = (agora) => {
-    const t = Math.min(1, (agora - inicio) / 1400);
-    elemento.textContent = num(Math.round(valor * (1 - (1 - t) ** 3)));
-    if (t < 1) requestAnimationFrame(passo);
-  };
-  requestAnimationFrame(passo);
-}
-
 function cabecalho(resumo) {
   const data = new Date(resumo.gerado_em).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
   const responderam = todos.filter((r) => r.acessivel).length;
-  contarAte($("n-total"), resumo.total);
+  $("n-total").textContent = num(resumo.total);
   $("meta").textContent = `Última varredura em ${data}. ${num(responderam)} sites responderam.`;
   if (resumo.amostra) {
     $("aviso-amostra").textContent = `Resultado de teste com uma amostra de ${num(resumo.amostra)} sites. Os números ainda não representam o país.`;

@@ -108,10 +108,12 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03e
   width: 100%; font: inherit; font-size: 1.08rem; color: #0f1d2b;
   background: #fff; border: 0; border-radius: 14px; padding: 18px 20px 18px 54px;
   box-shadow: 0 0 0 0 rgb(255 207 107 / 0%);
-  transition: box-shadow .25s, width .45s cubic-bezier(.2, .8, .2, 1), border-radius .45s;
+  transition: box-shadow .25s, width .6s cubic-bezier(.34, 1.4, .5, 1), border-radius .5s;
 }
 .busca input::placeholder { color: #6b7a89; transition: opacity .25s .15s; }
-.lupa { position: absolute; left: 18px; top: 50%; margin-top: -11px; color: #0f1d2b; pointer-events: none; transition: color .25s; }
+.lupa { position: absolute; left: 18px; top: 50%; margin-top: -11px; color: #0f1d2b; pointer-events: none; transition: transform .6s cubic-bezier(.34, 1.4, .5, 1); }
+/* aberta, a lupa da uma inclinadinha e assenta; fechada, volta inclinada */
+.busca input:not(:focus):placeholder-shown ~ .lupa { transform: rotate(-12deg); }
 /* fechada (sem foco e vazia): so a lupa, um botao redondo; abre ao clicar ou digitar */
 .busca input:not(:focus):placeholder-shown { width: 58px; padding-right: 0; border-radius: 29px; cursor: pointer; color: transparent; }
 .busca input:not(:focus):placeholder-shown::placeholder { opacity: 0; transition-delay: 0s; }
